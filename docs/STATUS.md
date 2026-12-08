@@ -6,6 +6,7 @@ _Last updated: 2026-12-08_
 Episode 1 of Dirk ("Meet Dirk") rendered end to end from `episode.json` with one command, so the format can be tested on TikTok/Reels/Shorts. Done = MP4 that Jeffrey approves.
 
 ## Done (recent)
+- 2026-12-08 Marleen (second character): copper-red short hair, plum cardigan, earrings, cava glass that stays level (rig `hold`, locked left arm). Kitchen anchor `counter` so she shows in the wide shot. Look test: `episodes/test-marleen`.
 - 2026-12-08 Look test approved (kitchen + Dirk, clean flat low-poly); face pass (outlined walrus moustache).
 - 2026-12-08 Engine: humanoid rig (sit/stand, arm poses, face states, blinks, mouth from voice envelope), character/char-relative shots, captions with stressed word, set registry.
 - 2026-12-08 Sets: kitchen, garden with koterij (6 levels), rain, `bird-plank` beat.
@@ -19,7 +20,7 @@ Episode 1 of Dirk ("Meet Dirk") rendered end to end from `episode.json` with one
 1. Fish Audio provider in `tools/voice.mjs` (Jeffrey adds the API key to `~/.kb/fish.env`).
 2. Lip sync and acting: mouth is a loudness envelope; consider visemes once the real voice is in.
 3. Word timing: proportional estimate now; switch to faster-whisper alignment when the real voice is in.
-4. Marleen (second character), then episodes 2–5 as a batch.
+4. Episodes 2–5 as a batch (Marleen look waiting for Jeffrey's OK). Marleen's voice: needs a second voice (Fish).
 5. GitHub remote once Jeffrey creates the repo.
 
 ## Blocked / waiting on

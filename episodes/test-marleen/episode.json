@@ -1,0 +1,16 @@
+{
+  "id": "test-marleen",
+  "series": "dirk",
+  "title": "Look test: Marleen",
+  "format": "9:16",
+  "voice": { "provider": "say", "voice": "Grandpa (English (UK))", "rate": 150 },
+  "defaults": { "set": "kitchen", "cast": [{ "id": "marleen", "at": "stand" }] },
+  "lines": [
+    { "duration": 1.5, "shot": "close" },
+    { "duration": 1.5, "shot": "face", "face": "happy" },
+    { "duration": 1.5, "shot": "medium", "pose": "palms-up" },
+    { "duration": 1.5, "shot": "full" },
+    { "duration": 1.5, "shot": "wide", "cast": [{ "id": "dirk", "at": "seat" }, { "id": "marleen", "at": "counter" }], "speaker": "marleen" },
+    { "duration": 1.5, "shot": "close", "cast": [{ "id": "marleen", "at": "seat-side" }], "speaker": "marleen" }
+  ]
+}

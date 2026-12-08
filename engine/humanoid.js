@@ -6,7 +6,10 @@ import { hash, lerp } from './kit.js';
 
 export const FACES = ['flat', 'wide', 'closed', 'side', 'frown', 'happy'];
 
-// spec: { skin, skinDark, shirt, sleeve?, vest?, pants, shoes, belly (0..1), hair: {style, color}, glasses, extras(kit, head) }
+// spec: { skin, skinDark, shirt, sleeve?, vest?, cardigan?, pants, shoes, belly (0..1), hair: {style, color, brow}, glasses,
+//         lips?, nose? (scale), armL? {sit?, stand?: {sh, el}} (left arm locked, right-arm convention, e.g. holding a glass),
+//         extras(kit, head, rig) }
+// The returned rig has hands.R / hands.L (groups at the hands) and hold(side, obj, {upright}) for props like a glass.
 export function buildHumanoid(kit, spec, stance = 'stand', seed = 1) {
   const { add, box, cyl, group, mat } = kit;
   const S = { belly: 0.5, sleeve: spec.shirt, skinDark: spec.skin, shoes: '#3b2a20', ...spec };
@@ -33,12 +36,17 @@ export function buildHumanoid(kit, spec, stance = 'stand', seed = 1) {
   add(new THREE.SphereGeometry(0.25, 7, 5), top, [0, 0.23, 0.02 + 0.06 * S.belly], undefined, [1, 0.85, 0.8 + 0.3 * S.belly], torso);
   if (S.vest) {
     add(cyl(0.215, 0.265, 0.48, 7), S.vest, [0, 0.34, 0], undefined, undefined, torso);
-    add(box(0.012, 0.4, 0.012), S.vestLine ?? '#1f3329', [0, 0.38, 0.262], [-0.12, 0, 0], undefined, torso);
+    if (S.cardigan) {   // open front: blouse strip, button band on one side
+      add(box(0.075, 0.42, 0.012), S.shirt, [0, 0.37, 0.258], [-0.12, 0, 0], undefined, torso);
+      add(box(0.012, 0.42, 0.016), S.vestLine ?? '#1f3329', [0.044, 0.37, 0.26], [-0.12, 0, 0], undefined, torso);
+      add(box(0.012, 0.42, 0.016), S.vestLine ?? '#1f3329', [-0.044, 0.37, 0.26], [-0.12, 0, 0], undefined, torso);
+      for (let i = 0; i < 3; i++) add(box(0.022, 0.022, 0.012), S.buttons ?? '#e8dcc0', [0.06, 0.24 + i * 0.1, 0.258 - i * 0.012], undefined, undefined, torso);
+    } else add(box(0.012, 0.4, 0.012), S.vestLine ?? '#1f3329', [0, 0.38, 0.262], [-0.12, 0, 0], undefined, torso);
   }
   for (const sx of [-1, 1]) add(box(0.07, 0.035, 0.05), S.shirt, [sx * 0.04, 0.64, 0.15], [0.3, 0, sx * -0.5], undefined, torso);
 
   // arms: shoulder -> elbow -> hand
-  const arms = {};
+  const arms = {}, hands = {};
   for (const [side, sx] of [['R', -1], ['L', 1]]) {
     const sh = group(torso, [sx * 0.255, 0.56, 0]);
     add(new THREE.SphereGeometry(0.075, 7, 5), top, [0, 0, 0], undefined, undefined, sh);
@@ -46,8 +54,9 @@ export function buildHumanoid(kit, spec, stance = 'stand', seed = 1) {
     const el = group(sh, [0, -0.27, 0]);
     add(new THREE.SphereGeometry(0.058, 7, 5), S.sleeve, [0, 0, 0], undefined, undefined, el);
     add(cyl(0.056, 0.048, 0.28, 7), S.sleeve, [0, -0.14, 0], undefined, undefined, el);
-    add(box(0.09, 0.11, 0.05), S.skin, [0, -0.33, 0], undefined, undefined, el);
-    arms[side] = { sh, el };
+    const hand = group(el, [0, -0.33, 0]);
+    add(box(0.09, 0.11, 0.05), S.skin, [0, 0, 0], undefined, undefined, hand);
+    arms[side] = { sh, el }; hands[side] = hand;
   }
 
   // neck + head
@@ -68,9 +77,10 @@ export function buildHumanoid(kit, spec, stance = 'stand', seed = 1) {
     H(box(0.03, 0.022, 0.006), '#f3efe6', [sx * 0.058, 0.025, 0.147]);                          // eye white
     eyes.push(H(box(0.016, 0.018, 0.01), '#1d1d1d', [sx * 0.058, 0.025, 0.151]));              // pupil
     lids.push(H(box(0.034, 0.024, 0.008), S.skinDark, [sx * 0.058, 0.03, 0.156]));             // eyelid (scaled per face)
-    brows.push(H(box(0.042, 0.012, 0.012), hair.brow ?? hair.color ?? '#555', [sx * 0.058, 0.058, 0.15]));
+    brows.push(H(box(0.042, S.browH ?? 0.012, 0.012), hair.brow ?? hair.color ?? '#555', [sx * 0.058, 0.058, 0.15]));
   }
-  H(new THREE.CylinderGeometry(0.014, 0.03, 0.07, 4), S.skinDark, [0, 0, 0.17], [-0.35, Math.PI / 4, 0], [1, 1, 0.8]); // nose
+  const n = S.nose ?? 1;
+  H(new THREE.CylinderGeometry(0.014, 0.03, 0.07, 4), S.skinDark, [0, -0.005 * (1 - n), 0.162 + 0.008 * n], [-0.35, Math.PI / 4, 0], [n, n, 0.8 * n]); // nose
   if (S.glasses) {
     for (const sx of [-1, 1]) {
       for (const [x, y, w, h] of [[0, 0.025, 0.075, 0.008], [0, -0.025, 0.075, 0.008], [-0.036, 0, 0.008, 0.05], [0.036, 0, 0.008, 0.05]])
@@ -79,9 +89,15 @@ export function buildHumanoid(kit, spec, stance = 'stand', seed = 1) {
     }
     H(box(0.04, 0.008, 0.01), S.glasses, [0, 0.035, 0.165]);
   }
-  const mouth = H(box(0.05, 0.008, 0.012), '#5a2a24', [0, -0.106, 0.138]);
+  const mouth = H(box(S.lips ? 0.056 : 0.05, S.lips ? 0.011 : 0.008, 0.012), S.lips ?? '#5a2a24', [0, -0.106, 0.138]);
   mouth.castShadow = false;
-  S.extras?.(kit, head);
+
+  // props: hold(side, obj, {upright}) parents obj to a hand; upright props stay level whatever the arm does
+  const upright = [];
+  const _q = new THREE.Quaternion(), _r = new THREE.Quaternion();
+  function hold(side, obj, { upright: up = false } = {}) { hands[side].add(obj); if (up) upright.push(obj); return obj; }
+  const rig = { root, head, hands, hold, stance };
+  S.extras?.(kit, head, rig);
 
   // ---------------------------------------------------------------- per-frame update
   // st: { t, from, to, k (pose blend, may overshoot), face, mouth 0..1, nod 0..1 }
@@ -95,6 +111,8 @@ export function buildHumanoid(kit, spec, stance = 'stand', seed = 1) {
   };
   function update(st) {
     const A = resolvePose(st.from ?? BASE[stance], stance), Bp = resolvePose(st.to ?? BASE[stance], stance), k = st.k ?? 1;
+    const lock = S.armL?.[stance];
+    if (lock) A.L = Bp.L = { sh: [lock.sh[0], -lock.sh[1], -lock.sh[2]], el: [lock.el[0], -lock.el[1], -lock.el[2]] };
     for (const side of ['R', 'L']) {
       const a = A[side], b = Bp[side], { sh, el } = arms[side];
       sh.rotation.set(lerp(a.sh[0], b.sh[0], k), lerp(a.sh[1], b.sh[1], k), lerp(a.sh[2], b.sh[2], k));
@@ -114,7 +132,12 @@ export function buildHumanoid(kit, spec, stance = 'stand', seed = 1) {
     brows.forEach((b, i) => { b.position.y = 0.058 + f.brow; b.rotation.z = (i ? -1 : 1) * f.browRot; });
     const m = Math.min(1, Math.max(0, st.mouth ?? 0));
     mouth.scale.y = 1 + m * 3.2; mouth.position.y = -0.106 - m * 0.012;
+    if (upright.length) {
+      root.updateWorldMatrix(true, true); root.getWorldQuaternion(_r);
+      for (const o of upright) { o.parent.getWorldQuaternion(_q); o.quaternion.copy(_q.invert().multiply(_r)); }
+    }
   }
+  rig.update = update;
   update({ t: 0 });
-  return { root, head, update, stance };
+  return rig;
 }

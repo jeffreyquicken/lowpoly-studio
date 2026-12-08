@@ -9,7 +9,8 @@ Deterministic low-poly character episodes for a short-form channel (first series
 
 ## Layout
 - `engine/`: `main.js` (drawFrame(t), camera shots, cast placement), `humanoid.js` (rig, face states, mouth), `poses.js`, `captions.js`, `timeline.js`, `kit.js` (geometry helpers), `registry.js` (all characters + sets)
-- `characters/<id>.js`: a spec for `buildHumanoid` (colours, hair, glasses, extras). Export `meta` + `build(kit, stance)`.
+- `characters/<id>.js`: a spec for `buildHumanoid` (colours, hair, glasses, cardigan, lips, nose, locked left arm, extras). Export `meta` + `build(kit, stance)`. Cast: `dirk`, `marleen` (always holds cava in her left hand: `rig.hold('L', obj, {upright: true})`).
+- `episodes/test-<name>/`: silent look-test episodes (one still per shot), not for publishing.
 - `sets/<id>.js`: export `meta` (anchors, shots, beats, params) + `build(kit)` -> `{group, bg, anchors, shots, update(t, params, beat)}`
 - `episodes/<id>/`: `episode.json` (source), `timings.json` (generated), `audio/` (generated, ignored), `out/` (stills + mp4)
 - `tools/`: `ep.mjs` (all steps), `validate.mjs`, `voice.mjs`, `render.mjs`

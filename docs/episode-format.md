@@ -30,5 +30,5 @@
 | `beat` | | Set animation: `{"name": "bird-plank", "at": 0.2}` (seconds after line start). |
 
 ## Sets
-- **kitchen**: anchors `seat` (sit), `seat-side` (sit), `stand`. Shots `wide`, `table`.
+- **kitchen**: anchors `seat` (sit), `seat-side` (sit), `stand`, `counter` (stand, background of `wide`). Shots `wide`, `table`.
 - **garden**: anchors `stand`, `by-koterij`. Shots `wide`, `koterij`, `pan-koterij` (pans from the house to the koterij). Beat `bird-plank`. Param `koterij`.
