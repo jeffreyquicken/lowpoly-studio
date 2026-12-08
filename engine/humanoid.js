@@ -1,0 +1,120 @@
+// Generic low-poly humanoid: body, clothes, arm joints, a face with states and a talking mouth.
+// A character file only supplies a spec (colours, proportions, hair, extras like glasses or a moustache).
+import * as THREE from 'three';
+import { resolvePose, BASE } from './poses.js';
+import { hash, lerp } from './kit.js';
+
+export const FACES = ['flat', 'wide', 'closed', 'side', 'frown', 'happy'];
+
+// spec: { skin, skinDark, shirt, sleeve?, vest?, pants, shoes, belly (0..1), hair: {style, color}, glasses, extras(kit, head) }
+export function buildHumanoid(kit, spec, stance = 'stand', seed = 1) {
+  const { add, box, cyl, group, mat } = kit;
+  const S = { belly: 0.5, sleeve: spec.shirt, skinDark: spec.skin, shoes: '#3b2a20', ...spec };
+  const root = new THREE.Group();
+  const hips = group(root, [0, stance === 'sit' ? 0.5 : 0.9, 0]);
+
+  // legs
+  add(box(0.36, 0.16, 0.26), S.pants, [0, 0.04, 0], undefined, undefined, hips);
+  for (const sx of [-1, 1]) {
+    if (stance === 'sit') {
+      add(box(0.15, 0.14, 0.45), S.pants, [sx * 0.11, 0.03, 0.18], undefined, undefined, hips);
+      add(box(0.13, 0.45, 0.14), S.pants, [sx * 0.11, -0.23, 0.38], undefined, undefined, hips);
+      add(box(0.13, 0.08, 0.24), S.shoes, [sx * 0.11, -0.46, 0.43], undefined, undefined, hips);
+    } else {
+      add(box(0.14, 0.84, 0.15), S.pants, [sx * 0.1, -0.44, 0], undefined, undefined, hips);
+      add(box(0.13, 0.08, 0.26), S.shoes, [sx * 0.1, -0.86, 0.05], undefined, undefined, hips);
+    }
+  }
+
+  // torso (pivot at the hips, so lean tips the whole upper body)
+  const torso = group(hips);
+  const top = S.vest ?? S.shirt;
+  add(cyl(0.2, 0.25, 0.56, 7), S.shirt, [0, 0.36, 0], undefined, undefined, torso);
+  add(new THREE.SphereGeometry(0.25, 7, 5), top, [0, 0.23, 0.02 + 0.06 * S.belly], undefined, [1, 0.85, 0.8 + 0.3 * S.belly], torso);
+  if (S.vest) {
+    add(cyl(0.215, 0.265, 0.48, 7), S.vest, [0, 0.34, 0], undefined, undefined, torso);
+    add(box(0.012, 0.4, 0.012), S.vestLine ?? '#1f3329', [0, 0.38, 0.262], [-0.12, 0, 0], undefined, torso);
+  }
+  for (const sx of [-1, 1]) add(box(0.07, 0.035, 0.05), S.shirt, [sx * 0.04, 0.64, 0.15], [0.3, 0, sx * -0.5], undefined, torso);
+
+  // arms: shoulder -> elbow -> hand
+  const arms = {};
+  for (const [side, sx] of [['R', -1], ['L', 1]]) {
+    const sh = group(torso, [sx * 0.255, 0.56, 0]);
+    add(new THREE.SphereGeometry(0.075, 7, 5), top, [0, 0, 0], undefined, undefined, sh);
+    add(cyl(0.062, 0.058, 0.27, 7), S.sleeve, [0, -0.135, 0], undefined, undefined, sh);
+    const el = group(sh, [0, -0.27, 0]);
+    add(new THREE.SphereGeometry(0.058, 7, 5), S.sleeve, [0, 0, 0], undefined, undefined, el);
+    add(cyl(0.056, 0.048, 0.28, 7), S.sleeve, [0, -0.14, 0], undefined, undefined, el);
+    add(box(0.09, 0.11, 0.05), S.skin, [0, -0.33, 0], undefined, undefined, el);
+    arms[side] = { sh, el };
+  }
+
+  // neck + head
+  add(cyl(0.07, 0.08, 0.1, 6), S.skin, [0, 0.69, 0.01], undefined, undefined, torso);
+  const head = group(torso, [0, 0.86, 0.02]);
+  const H = (geo, c, p, r, s) => add(geo, c, p, r, s, head);
+  H(new THREE.IcosahedronGeometry(0.16, 1), S.skin, [0, 0, 0], undefined, [1, 1.12, 0.95]);
+  const hair = S.hair ?? { style: 'none' };
+  if (hair.style === 'bald-rim') {
+    H(cyl(0.162, 0.158, 0.09, 10, true, 0.55 * Math.PI, 0.9 * Math.PI), new THREE.MeshLambertMaterial({ color: hair.color, flatShading: true, side: THREE.DoubleSide }), [0, -0.01, -0.005], [0, Math.PI, 0]);
+  } else if (hair.style === 'short' || hair.style === 'bob') {
+    H(new THREE.SphereGeometry(0.172, 8, 5, 0, Math.PI * 2, 0, Math.PI * 0.5), hair.color, [0, 0.025, -0.01], [-0.25, 0, 0], [1, 1.1, 1.02]);
+    if (hair.style === 'bob') for (const sx of [-1, 1]) H(box(0.05, 0.2, 0.2), hair.color, [sx * 0.15, -0.04, -0.03]);
+  }
+  const eyes = [], lids = [], brows = [];
+  for (const sx of [-1, 1]) {
+    H(box(0.04, 0.07, 0.05), S.skinDark, [sx * 0.158, -0.01, 0], [0, 0, sx * -0.15]);          // ears
+    H(box(0.03, 0.022, 0.006), '#f3efe6', [sx * 0.058, 0.025, 0.147]);                          // eye white
+    eyes.push(H(box(0.016, 0.018, 0.01), '#1d1d1d', [sx * 0.058, 0.025, 0.151]));              // pupil
+    lids.push(H(box(0.034, 0.024, 0.008), S.skinDark, [sx * 0.058, 0.03, 0.156]));             // eyelid (scaled per face)
+    brows.push(H(box(0.042, 0.012, 0.012), hair.brow ?? hair.color ?? '#555', [sx * 0.058, 0.058, 0.15]));
+  }
+  H(new THREE.CylinderGeometry(0.014, 0.03, 0.07, 4), S.skinDark, [0, 0, 0.17], [-0.35, Math.PI / 4, 0], [1, 1, 0.8]); // nose
+  if (S.glasses) {
+    for (const sx of [-1, 1]) {
+      for (const [x, y, w, h] of [[0, 0.025, 0.075, 0.008], [0, -0.025, 0.075, 0.008], [-0.036, 0, 0.008, 0.05], [0.036, 0, 0.008, 0.05]])
+        H(box(w, h, 0.01), S.glasses, [sx * 0.058 + x, 0.025 + y, 0.162]);
+      H(box(0.006, 0.006, 0.15), S.glasses, [sx * 0.098, 0.03, 0.08]);
+    }
+    H(box(0.04, 0.008, 0.01), S.glasses, [0, 0.035, 0.165]);
+  }
+  const mouth = H(box(0.05, 0.008, 0.012), '#5a2a24', [0, -0.106, 0.138]);
+  mouth.castShadow = false;
+  S.extras?.(kit, head);
+
+  // ---------------------------------------------------------------- per-frame update
+  // st: { t, from, to, k (pose blend, may overshoot), face, mouth 0..1, nod 0..1 }
+  const FACE = {
+    flat:   { open: 0.45, brow: 0, browRot: 0, look: 0 },
+    wide:   { open: 1.0, brow: 0.012, browRot: 0, look: 0 },
+    closed: { open: 0.0, brow: -0.002, browRot: 0, look: 0 },
+    side:   { open: 0.45, brow: 0, browRot: 0, look: 0.007 },
+    frown:  { open: 0.5, brow: -0.006, browRot: 0.28, look: 0 },
+    happy:  { open: 0.3, brow: 0.006, browRot: -0.15, look: 0 },
+  };
+  function update(st) {
+    const A = resolvePose(st.from ?? BASE[stance], stance), Bp = resolvePose(st.to ?? BASE[stance], stance), k = st.k ?? 1;
+    for (const side of ['R', 'L']) {
+      const a = A[side], b = Bp[side], { sh, el } = arms[side];
+      sh.rotation.set(lerp(a.sh[0], b.sh[0], k), lerp(a.sh[1], b.sh[1], k), lerp(a.sh[2], b.sh[2], k));
+      el.rotation.set(lerp(a.el[0], b.el[0], k), lerp(a.el[1], b.el[1], k), lerp(a.el[2], b.el[2], k));
+      sh.position.y = 0.56 + lerp(A.raise, Bp.raise, k);
+    }
+    const t = st.t;
+    torso.rotation.x = lerp(A.lean, Bp.lean, k) + 0.01 * Math.sin(t * 1.3);
+    torso.scale.y = 1 + 0.006 * Math.sin(t * 1.7);
+    head.rotation.set(0.03 + 0.09 * (st.nod ?? 0), 0.04 * Math.sin(t * 0.45 + seed), lerp(A.tilt, Bp.tilt, k) + 0.015 * Math.sin(t * 0.7));
+    // face + blinks (seeded, ~every 3.5 s)
+    const f = FACE[st.face] ?? FACE.flat;
+    const cyc = Math.floor(t / 3.5), b0 = cyc * 3.5 + 0.4 + hash(cyc, seed) * 2.4;
+    const open = t > b0 && t < b0 + 0.13 ? 0 : f.open;
+    lids.forEach((l, i) => { const h = Math.max(0.0005, (1 - open) * 0.024); l.scale.y = h / 0.024; l.position.y = 0.036 - h / 2; });
+    eyes.forEach((e, i) => { e.position.x = (i ? 1 : -1) * 0.058 + f.look; });
+    brows.forEach((b, i) => { b.position.y = 0.058 + f.brow; b.rotation.z = (i ? -1 : 1) * f.browRot; });
+    const m = Math.min(1, Math.max(0, st.mouth ?? 0));
+    mouth.scale.y = 1 + m * 3.2; mouth.position.y = -0.106 - m * 0.012;
+  }
+  update({ t: 0 });
+  return { root, head, update, stance };
+}

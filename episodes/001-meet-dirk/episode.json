@@ -1,0 +1,18 @@
+{
+  "id": "001-meet-dirk",
+  "series": "dirk",
+  "title": "Meet Dirk",
+  "format": "9:16",
+  "voice": { "provider": "say", "voice": "Grandpa (English (UK))", "rate": 150 },
+  "defaults": { "set": "kitchen", "cast": ["dirk"], "params": { "koterij": 3 } },
+  "lines": [
+    { "say": "My name is Dirk. Fifty-eight. Belgian.", "stress": "Dirk.", "shot": "close" },
+    { "say": "I have a wife, a son, and a company car.", "stress": "car.", "shot": "wide", "pose": "palms-up" },
+    { "say": "I also have a koterij. I built it myself.", "speak": "I also have a kotteray. I built it myself.", "stress": "koterij.",
+      "set": "garden", "cast": [{ "id": "dirk", "at": "by-koterij" }], "shot": "pan-koterij", "pose": "point" },
+    { "say": "We have six governments. Nobody knows how many ministers.", "stress": "six", "shot": "medium", "pose": "finger-up" },
+    { "say": "But it's fine.", "stress": "fine.", "shot": "close", "pose": "shrug" },
+    { "say": "Allez.", "speak": "Allay.", "pauseBefore": 1.0, "shot": "face", "pauseAfter": 0.8 },
+    { "duration": 3.2, "shot": "koterij", "cast": [], "beat": { "name": "bird-plank", "at": 0.2 } }
+  ]
+}

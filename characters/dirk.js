@@ -1,0 +1,29 @@
+// Dirk, 58, Flemish. Bald with a grey rim, square glasses, grey walrus moustache, green fleece vest.
+import * as THREE from 'three';
+import { buildHumanoid } from '../engine/humanoid.js';
+
+export const meta = { name: 'dirk', label: 'Dirk' };
+
+const SPEC = {
+  skin: '#e3b296', skinDark: '#c98f74', shirt: '#a9c3da', vest: '#2f4a3c', vestLine: '#1f3329',
+  pants: '#5b5f6a', shoes: '#3b2a20', belly: 0.7, glasses: '#2a2a2a',
+  hair: { style: 'bald-rim', color: '#b9b3aa', brow: '#9a948b' },
+  extras: walrusMoustache,
+};
+
+export function build(kit, stance, seed = 11) { return buildHumanoid(kit, SPEC, stance, seed); }
+
+// Two extruded halves that follow the face, with a dark outline so it reads at phone size.
+function walrusMoustache(kit, head) {
+  const MO = '#857d73', LINE = '#3a342e', HAIR = '#655d54';
+  const half = new THREE.Shape([[0, -0.034], [0.03, -0.036], [0.062, -0.046], [0.084, -0.07], [0.09, -0.102], [0.074, -0.094], [0.058, -0.084], [0.036, -0.08], [0.016, -0.08], [0, -0.074]].map(([x, y]) => new THREE.Vector2(x, y)));
+  const geo = new THREE.ExtrudeGeometry(half, { depth: 0.03, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.004, bevelSegments: 1 });
+  for (const sx of [-1, 1]) {
+    const g = new THREE.Group(); g.position.set(sx * -0.002, 0, 0.142); g.rotation.y = sx * 0.32; g.scale.x = sx; head.add(g);
+    const m = new THREE.Mesh(geo, kit.mat(MO)); m.receiveShadow = true; g.add(m);
+    g.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 35), new THREE.LineBasicMaterial({ color: LINE })));
+    for (const [x, y] of [[0.028, -0.048], [0.058, -0.058]]) {
+      const st = new THREE.Mesh(kit.box(0.003, 0.022, 0.003), kit.mat(HAIR)); st.position.set(x, y - 0.01, 0.04); st.rotation.z = -0.35 - x * 4; g.add(st);
+    }
+  }
+}

@@ -1,0 +1,38 @@
+# lowpoly-studio
+
+Deterministic low-poly character episodes for a short-form channel (first series: Dirk, Belgian deadpan): `episode.json` + voice -> 9:16 MP4. Prototype.
+
+## Stack
+- three.js 0.170 (vendored via npm, no CDN), plain ES modules in the browser, no bundler
+- Node tools: zod (validation), Playwright 1.57 + headless Chromium (frames), ffmpeg (audio + encode)
+- Voice: macOS `say` as stand-in; Fish Audio API planned (`tools/voice.mjs`, provider `fish`)
+
+## Layout
+- `engine/`: `main.js` (drawFrame(t), camera shots, cast placement), `humanoid.js` (rig, face states, mouth), `poses.js`, `captions.js`, `timeline.js`, `kit.js` (geometry helpers), `registry.js` (all characters + sets)
+- `characters/<id>.js`: a spec for `buildHumanoid` (colours, hair, glasses, extras). Export `meta` + `build(kit, stance)`.
+- `sets/<id>.js`: export `meta` (anchors, shots, beats, params) + `build(kit)` -> `{group, bg, anchors, shots, update(t, params, beat)}`
+- `episodes/<id>/`: `episode.json` (source), `timings.json` (generated), `audio/` (generated, ignored), `out/` (stills + mp4)
+- `tools/`: `ep.mjs` (all steps), `validate.mjs`, `voice.mjs`, `render.mjs`
+- `docs/STATUS.md`: current state and next steps. Read first. `docs/episode-format.md`: every episode.json field.
+- `docs/decisions/`: why things are the way they are.
+
+## Commands
+- Setup: `npm install` (Playwright browser: use the cached headless shell, don't run `playwright install`):
+  `export CHROME=$(find ~/Library/Caches/ms-playwright -name chrome-headless-shell -type f | head -1)`
+- Episode (validate -> voice -> stills): `node tools/ep.mjs episodes/<id>`; add `--mp4` for the video
+- Single steps: `node tools/validate.mjs episodes/<id>`, `node tools/voice.mjs episodes/<id> [--force]`, `node tools/render.mjs episodes/<id> --stills [--times 1,2] | --mp4`
+- Preview in a browser: `npx http-server .` (or any static server at the repo root), open `/engine/index.html?ep=episodes/<id>`, click to play with voice; `&t=12.5` for a still
+
+## Conventions
+- Every frame is a pure function of t: no state carried between frames, randomness only via seeded `rand`/`hash`.
+- New character or set = one file + one line in `engine/registry.js`; meta lists must match what build() returns (validate.mjs checks episodes against meta).
+- Episodes never contain code. If an episode needs something new (pose, beat, shot, prop), add it to the engine/set, not the episode.
+- Captions show `say`; TTS gets `speak` when pronunciation differs.
+
+## Gotchas
+- Pages must be served over http (ES modules + importmap); `file://` fails. `tools/render.mjs` starts its own server.
+- Frames render fast (~15 ms each); ffmpeg 9.1 AAC hangs at 192k on mono audio, so the encode upmixes to stereo (`-ac 2`).
+
+## Don't
+- Don't commit secrets: API keys live in `~/.kb/*.env` (Fish: `~/.kb/fish.env`).
+- Don't recreate existing shows or characters; this is an original series.

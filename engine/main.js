@@ -1,0 +1,115 @@
+// Episode renderer. Every frame comes from drawFrame(t); nothing depends on the previous frame.
+// URL: /engine/index.html?ep=episodes/<id>   (&t=12.5 for a single still, otherwise click to play with voice)
+import * as THREE from 'three';
+import { makeKit, easeOutBack, smooth, lerp } from './kit.js';
+import { CHARACTERS, SETS } from './registry.js';
+import { resolveTimeline } from './timeline.js';
+import { drawCaption } from './captions.js';
+
+const W = 1080, H = 1920, FPS = 30;
+const qs = new URLSearchParams(location.search);
+const ep = qs.get('ep');
+const episode = await fetch(`/${ep}/episode.json`).then(r => r.json());
+const timings = await fetch(`/${ep}/timings.json`).then(r => r.json());
+const L = resolveTimeline(episode, timings);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(50, W / H, 0.05, 80);
+const kit = makeKit(1234);
+
+// sets used in this episode, each at its own spot in the world; only the active one is visible
+const sets = {};
+[...new Set(L.map(l => l.set))].forEach((name, i) => {
+  const s = SETS[name].build(kit); s.group.position.x = i * 60; s.group.visible = false; scene.add(s.group); sets[name] = s;
+});
+// one rig per (character, stance)
+const rigs = {};
+const rigFor = (id, stance) => {
+  const k = `${id}|${stance}`;
+  if (!rigs[k]) { const r = CHARACTERS[id].build(kit, stance); r.root.visible = false; scene.add(r.root); rigs[k] = r; }
+  return rigs[k];
+};
+const anchorOf = (l, c, j) => { const set = sets[l.set]; return set.anchors[c.at ?? Object.keys(set.anchors)[j]]; };
+L.forEach(l => l.cast.forEach((c, j) => rigFor(c.id, anchorOf(l, c, j).stance)));
+
+const CHAR_SHOT = {               // relative to the speaker's head: distance, side offset, height offset, look-at offset, fov
+  face:   { d: 1.05, dx: 0.04, dy: -0.01, ly: -0.02, fov: 30 },
+  close:  { d: 1.2,  dx: 0.1,  dy: -0.03, ly: -0.09, fov: 38 },
+  medium: { d: 2.0,  dx: 0.5,  dy: -0.11, ly: -0.24, fov: 46 },
+  full:   { d: 3.6,  dx: 0.6,  dy: -0.35, ly: -0.6,  fov: 50 },
+};
+const v3 = (a) => new THREE.Vector3(...a);
+const lineAt = (t) => { let i = 0; while (i + 1 < L.length && t >= L[i + 1].start) i++; return i; };
+
+function drawFrame(t) {
+  const i = lineAt(t), l = L[i], prev = i > 0 ? L[i - 1] : null;
+  const next = L[i + 1]?.start ?? timings.duration;
+  const u = Math.min(1, Math.max(0, (t - l.start) / Math.max(0.001, next - l.start)));
+  const set = sets[l.set];
+  for (const [n, s] of Object.entries(sets)) s.group.visible = n === l.set;
+  scene.background = new THREE.Color(set.bg);
+  scene.fog = set.fog ? new THREE.Fog(...set.fog) : null;
+
+  // characters
+  Object.values(rigs).forEach(r => { r.root.visible = false; });
+  const frame = Math.min(timings.env.length - 1, Math.max(0, Math.round(t * FPS)));
+  let speakerRig = null;
+  l.cast.forEach((c, j) => {
+    const a = anchorOf(l, c, j), r = rigFor(c.id, a.stance);
+    r.root.visible = true;
+    r.root.position.copy(set.group.position).add(v3(a.pos)); r.root.rotation.set(0, a.ry ?? 0, 0);
+    const speaking = c.id === l.speaker;
+    if (speaking) speakerRig = r;
+    const t0 = Math.max(l.start, l.stressT - 0.35), dur = Math.max(0.15, l.stressT - t0);
+    const from = speaking && prev && prev.set === l.set && prev.speaker === c.id ? prev.pose : 'rest';
+    r.update({
+      t, from, to: speaking ? l.pose : 'rest', k: easeOutBack((t - t0) / dur),
+      face: speaking ? l.face : 'flat',
+      mouth: speaking && t >= l.start && t <= l.end + 0.05 ? timings.env[frame] : 0,
+      nod: speaking && l.stress ? Math.max(0, 1 - Math.abs(t - l.stressT - 0.08) / 0.18) : 0,
+    });
+  });
+  if (!speakerRig && l.cast[0]) speakerRig = rigFor(l.cast[0].id, anchorOf(l, l.cast[0], 0).stance);
+
+  set.update(t, l.params, l.beat ? { name: l.beat.name, t: t - (l.start + (l.beat.at ?? 0)) } : null);
+  scene.updateMatrixWorld(true);
+
+  // camera
+  let pos, look, fov;
+  const s = set.shots[l.shot];
+  if (s) {
+    const a = s.from ?? s, b = s.to ?? s, k = smooth(u / (s.over ?? 1));
+    pos = v3(a.pos).lerp(v3(b.pos), k).add(set.group.position);
+    look = v3(a.look).lerp(v3(b.look), k).add(set.group.position);
+    fov = lerp(a.fov, b.fov, k);
+  } else {
+    const p = CHAR_SHOT[l.shot] ?? CHAR_SHOT.medium;
+    const head = speakerRig.head.getWorldPosition(new THREE.Vector3());
+    const ry = speakerRig.root.rotation.y, fwd = new THREE.Vector3(Math.sin(ry), 0, Math.cos(ry)), right = new THREE.Vector3(Math.cos(ry), 0, -Math.sin(ry));
+    pos = head.clone().addScaledVector(fwd, p.d).addScaledVector(right, p.dx).add(new THREE.Vector3(0, p.dy, 0));
+    look = head.clone().add(new THREE.Vector3(0, p.ly, 0)); fov = p.fov;
+  }
+  if (!s?.from) pos = look.clone().add(pos.clone().sub(look).multiplyScalar(1 - 0.05 * u));   // slow push-in
+  camera.fov = fov; camera.position.copy(pos); camera.lookAt(look); camera.updateProjectionMatrix();
+
+  renderer.render(scene, camera);
+  ctx.drawImage(renderer.domElement, 0, 0, W, H);
+  if (!qs.has('nocap')) drawCaption(ctx, W, H, l, t);
+}
+
+const out = document.getElementById('c'), ctx = out.getContext('2d');
+Object.assign(window, { drawFrame, DURATION: timings.duration, FPS, LINES: L.map(({ i, start, end, stressT, shot, set, words }) => ({ i, start, end, stressT, shot, set, words: words.length > 0 })) });
+drawFrame(+(qs.get('t') ?? 0));
+window.ready = true;
+
+// interactive preview: click to play with the voice
+const audio = new Audio(`/${ep}/audio/voice.wav`);
+out.addEventListener('click', () => {
+  if (!audio.paused) { audio.pause(); return; }
+  audio.play();
+  const loop = () => { if (audio.paused) return; drawFrame(audio.currentTime); requestAnimationFrame(loop); };
+  loop();
+});

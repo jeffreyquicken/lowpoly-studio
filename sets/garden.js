@@ -1,0 +1,141 @@
+// Back garden in the rain: brick row house, terrace, hedge, and Dirk's koterij.
+// Param `koterij` (1..6): every level adds another self-built extension. Beat `bird-plank`: a bird lands, a plank falls.
+import * as THREE from 'three';
+import { smooth, hash } from '../engine/kit.js';
+
+export const meta = {
+  name: 'garden',
+  anchors: ['stand', 'by-koterij'],
+  shots: ['wide', 'koterij', 'pan-koterij'],
+  beats: ['bird-plank'],
+  params: ['koterij'],
+};
+
+export function build(kit) {
+  const { add, box, cyl, tex, texMat, group, DEG } = kit;
+  const G = new THREE.Group();
+  const A = (geo, m, p, r, s, parent = G) => add(geo, m, p, r, s, parent);
+
+  const grassTex = tex(32, 32, (g, w, h, rand) => {
+    g.fillStyle = '#5d7d3c'; g.fillRect(0, 0, 32, 32);
+    for (let i = 0; i < 60; i++) { g.fillStyle = rand() < 0.5 ? '#4e6c32' : '#6b8c46'; g.fillRect(rand() * 32 | 0, rand() * 32 | 0, 1, 2); }
+  }, [14, 12]);
+  const brickTex = tex(32, 32, (g) => {
+    g.fillStyle = '#8f8a82'; g.fillRect(0, 0, 32, 32);
+    for (let r = 0; r < 4; r++) for (let c = -1; c < 3; c++) { g.fillStyle = (r + c) % 3 ? '#9c4a32' : '#8a3f2b'; g.fillRect(c * 16 + (r % 2) * 8 + 1, r * 8 + 1, 14, 6); }
+  }, [10, 8]);
+  const tileTex = tex(32, 32, (g) => { g.fillStyle = '#9b9890'; g.fillRect(0, 0, 32, 32); g.fillStyle = '#86837c'; g.fillRect(0, 15, 32, 2); g.fillRect(15, 0, 2, 32); }, [8, 3]);
+  const plankTex = (base, dark) => tex(32, 32, (g) => { g.fillStyle = base; g.fillRect(0, 0, 32, 32); g.fillStyle = dark; for (let x = 0; x < 32; x += 8) g.fillRect(x, 0, 1, 32); }, [3, 2]);
+  const blockTex = tex(32, 32, (g) => { g.fillStyle = '#a8a59d'; g.fillRect(0, 0, 32, 32); g.fillStyle = '#8b8880'; for (let y = 0; y < 32; y += 10) g.fillRect(0, y, 32, 1); for (let y = 0; y < 32; y += 10) for (let x = (y / 10 % 2) * 8; x < 32; x += 16) g.fillRect(x, y, 1, 10); }, [3, 2]);
+  const corrTex = tex(16, 16, (g) => { g.fillStyle = '#5f8a6a'; g.fillRect(0, 0, 16, 16); g.fillStyle = '#4c7357'; for (let x = 0; x < 16; x += 4) g.fillRect(x, 0, 2, 16); }, [6, 3]);
+
+  // ground, terrace, house
+  A(new THREE.PlaneGeometry(14, 12), texMat(grassTex), [0, 0, 1], [-90 * DEG, 0, 0]);
+  A(new THREE.PlaneGeometry(8, 2.2), texMat(tileTex), [-0.5, 0.005, -2.0], [-90 * DEG, 0, 0]);
+  for (const [x, z, r] of [[-1.1, 0.8, 0.35], [0.9, 1.6, 0.25], [-0.2, -1.5, 0.3]]) A(cyl(r, r, 0.01, 9), new THREE.MeshLambertMaterial({ color: '#4a5560', flatShading: true }), [x, 0.012, z]);
+  A(box(9, 5.5, 0.3), texMat(brickTex), [-1.0, 2.75, -3.2]);
+  A(box(0.95, 2.1, 0.08), '#e9e3d6', [-2.2, 1.05, -3.03]);                      // back door
+  A(box(0.8, 1.95, 0.05), '#6a3b2a', [-2.2, 1.0, -2.99]);
+  A(new THREE.PlaneGeometry(1.2, 1.0), new THREE.MeshBasicMaterial({ color: '#f3cd7f' }), [-0.4, 1.6, -3.04]);   // lit kitchen window
+  for (const [x, y, w, h] of [[0, 0.5, 1.3, 0.07], [0, -0.5, 1.3, 0.07], [-0.62, 0, 0.07, 1.0], [0.62, 0, 0.07, 1.0], [0, 0, 0.05, 1.0]]) A(box(w, h, 0.06), '#f0ece2', [-0.4 + x, 1.6 + y, -3.02]);
+  A(box(9.2, 0.12, 0.2), '#5a5a5a', [-1.0, 5.4, -3.0]);                          // gutter
+  A(box(0.08, 5.3, 0.08), '#5a5a5a', [-4.6, 2.7, -2.95]);
+  // hedge + fence
+  A(box(0.7, 1.7, 7), '#355a2a', [-4.4, 0.85, 0.2]);
+  for (let i = 0; i < 9; i++) A(box(0.9, 1.6, 0.05), i % 2 ? '#7a5a3a' : '#6f5134', [5.0, 0.8, -2.6 + i * 0.92], [0, 90 * DEG, 0]);
+  // plastic garden chair
+  const ch = group(G, [-1.8, 0, -1.4], [0, 25 * DEG, 0]);
+  A(box(0.48, 0.04, 0.45), '#f2f2ee', [0, 0.42, 0], undefined, undefined, ch); A(box(0.48, 0.42, 0.04), '#f2f2ee', [0, 0.68, -0.22], [-0.15, 0, 0], undefined, ch);
+  for (const [a, b] of [[-0.21, -0.19], [0.21, -0.19], [-0.21, 0.19], [0.21, 0.19]]) A(box(0.04, 0.42, 0.04), '#e4e4df', [a, 0.21, b], undefined, undefined, ch);
+
+  // ---------------------------------------------------------------- the koterij (stacked extensions)
+  const K = group(G, [2.6, 0, -2.2]);
+  const levels = [];
+  const lvl = () => { const g = group(K); levels.push(g); return g; };
+  const L1 = lvl();                                   // 1: the original shed, cream planks, green corrugated roof
+  A(box(2.2, 2.1, 1.9), texMat(plankTex('#e2d6b4', '#bfb293')), [0, 1.05, 0], undefined, undefined, L1);
+  A(box(2.5, 0.06, 2.3), texMat(corrTex), [0, 2.2, 0.05], [0.12, 0, 0], undefined, L1);
+  A(box(0.8, 1.8, 0.05), '#6b4a30', [-0.45, 0.9, 0.96], undefined, undefined, L1);
+  A(box(0.05, 0.05, 0.05), '#d8c060', [-0.15, 0.95, 0.99], undefined, undefined, L1);
+  A(box(0.55, 0.45, 0.05), '#a9c2d4', [0.55, 1.35, 0.96], undefined, undefined, L1);
+  const plank = A(box(2.3, 0.12, 0.04), '#c9b98e', [0, 2.06, 1.0], undefined, undefined, L1);   // fascia plank (falls in the beat)
+  const L2 = lvl();                                   // 2: grey block side extension, flat roof
+  A(box(1.3, 1.8, 1.6), texMat(blockTex), [1.75, 0.9, 0.1], undefined, undefined, L2);
+  A(box(1.45, 0.06, 1.75), '#3d3d3d', [1.75, 1.83, 0.1], undefined, undefined, L2);
+  A(box(0.4, 0.35, 0.05), '#a9c2d4', [1.75, 1.2, 0.91], undefined, undefined, L2);
+  const L3 = lvl();                                   // 3: second floor in dark wood, slightly crooked
+  A(box(1.4, 1.0, 1.4), texMat(plankTex('#7a5636', '#5f4128')), [-0.2, 2.75, -0.1], [0, 0.04, 0.02], undefined, L3);
+  A(box(1.6, 0.06, 1.6), '#8a3f2b', [-0.2, 3.3, -0.1], [0.1, 0.04, 0.02], undefined, L3);
+  A(box(0.35, 0.35, 0.04), '#a9c2d4', [-0.2, 2.8, 0.62], undefined, undefined, L3);
+  const L4 = lvl();                                   // 4: veranda with a see-through roof on four posts
+  for (const x of [-1.0, 0.9]) A(box(0.08, 2.0, 0.08), '#e9e3d6', [x, 1.0, 2.0], undefined, undefined, L4);
+  A(box(2.3, 0.04, 1.2), new THREE.MeshLambertMaterial({ color: '#cfe0e6', transparent: true, opacity: 0.55 }), [0, 2.02, 1.45], [-0.08, 0, 0], undefined, L4);
+  const L5 = lvl();                                   // 5: satellite dish + stove pipe + Belgian flag
+  A(new THREE.SphereGeometry(0.28, 8, 4, 0, Math.PI * 2, 0, Math.PI * 0.35), new THREE.MeshLambertMaterial({ color: '#e6e6e6', flatShading: true, side: THREE.DoubleSide }), [1.75, 2.15, 0.6], [1.2, 0, 0.4], undefined, L5);
+  A(cyl(0.07, 0.07, 0.9, 7), '#3a3a3a', [-0.75, 3.55, -0.3], undefined, undefined, L5);
+  A(cyl(0.015, 0.015, 1.2, 4), '#ddd', [0.4, 3.9, -0.3], undefined, undefined, L5);
+  ['#111', '#f2c618', '#d8232a'].forEach((c, i) => A(box(0.14, 0.3, 0.01), c, [0.48 + i * 0.14, 4.32, -0.3], undefined, undefined, L5));
+  const L6 = lvl();                                   // 6: a little tower. Of course.
+  A(box(0.7, 0.9, 0.7), texMat(plankTex('#e2d6b4', '#bfb293')), [-0.2, 3.8, -0.1], undefined, undefined, L6);
+  A(new THREE.ConeGeometry(0.6, 0.6, 4), '#8a3f2b', [-0.2, 4.55, -0.1], [0, 45 * DEG, 0], undefined, L6);
+
+  // bird (for the bird-plank beat)
+  const bird = group(G);
+  A(new THREE.IcosahedronGeometry(0.09, 0), '#3a3a3a', [0, 0, 0], undefined, [1.3, 1, 1], bird);
+  A(new THREE.IcosahedronGeometry(0.055, 0), '#2a2a2a', [0.1, 0.07, 0], undefined, undefined, bird);
+  A(new THREE.ConeGeometry(0.02, 0.06, 4), '#e0a020', [0.16, 0.06, 0], [0, 0, -90 * DEG], undefined, bird);
+  const wings = [-1, 1].map(s => A(box(0.14, 0.01, 0.1), '#444', [0, 0.02, s * 0.07], undefined, undefined, bird));
+
+  // rain: deterministic streaks around the camera area
+  const N = 700, rainPos = new Float32Array(N * 6), seeds = [];
+  for (let i = 0; i < N; i++) seeds.push([hash(i, 3) * 10 - 4, hash(i, 5) * 6, hash(i, 7) * 9 - 3]);
+  const rainGeo = new THREE.BufferGeometry(); rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
+  const rain = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ color: '#c9d3dc', transparent: true, opacity: 0.55 }));
+  rain.frustumCulled = false; G.add(rain);
+
+  // lights: grey overcast day
+  G.add(new THREE.HemisphereLight('#d6dde4', '#6c7a58', 1.5));
+  const sun = new THREE.DirectionalLight('#e8eef2', 1.1); sun.position.set(-3, 7, 5); sun.target.position.set(1, 0, -1);
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7 }); sun.shadow.bias = -0.0008;
+  G.add(sun, sun.target);
+  G.fog = null;
+
+  const ROOF = [2.6 + 0.2, 2.32, -2.2 + 0.9];   // bird landing spot on the shed roof edge (set coords)
+  return {
+    group: G, bg: '#9aa6b0', fog: ['#9aa6b0', 6, 22],
+    anchors: {
+      stand: { pos: [0.2, 0, 0.6], ry: 0, stance: 'stand' },
+      'by-koterij': { pos: [1.2, 0, 0.3], ry: -12 * DEG, stance: 'stand' },
+    },
+    shots: {
+      wide: { pos: [0.6, 1.7, 6.4], look: [1.0, 1.4, -1.5], fov: 55 },
+      koterij: { pos: [1.2, 1.7, 6.2], look: [2.8, 1.9, -2.0], fov: 44 },
+      'pan-koterij': { over: 0.55, from: { pos: [-1.2, 1.6, 4.2], look: [-1.5, 1.4, -2.5], fov: 48 }, to: { pos: [1.2, 1.6, 4.8], look: [2.4, 1.8, -2.0], fov: 52 } },
+    },
+    update(t, params, beat) {
+      const n = Math.max(1, Math.min(6, Math.round(params.koterij ?? 1)));
+      levels.forEach((g, i) => { g.visible = i < n; });
+      for (let i = 0; i < N; i++) {                                   // rain falls 7 m/s, wraps every 6 m
+        const [x, y0, z] = seeds[i], y = ((y0 - t * 7) % 6 + 6) % 6;
+        rainPos.set([x, y, z, x - 0.02, y + 0.25, z], i * 6);
+      }
+      rainGeo.attributes.position.needsUpdate = true;
+      // beat: bird flies in (0..1.2 s), lands, then the plank falls (1.6..2.4 s)
+      const bt = beat?.name === 'bird-plank' ? beat.t : null;
+      bird.visible = bt !== null && bt > 0;
+      plank.position.set(0, 2.06, 1.0); plank.rotation.set(0, 0, 0);
+      if (bt !== null && bt > 0) {
+        const f = smooth(bt / 1.2);
+        bird.position.set(ROOF[0] + (1 - f) * 3.5, ROOF[1] + (1 - f) * 1.8 + Math.sin(f * Math.PI) * 0.3, ROOF[2]);
+        bird.rotation.y = Math.PI;
+        const flap = bt < 1.2 ? Math.sin(bt * 40) * 0.8 : (bt > 1.4 && bt < 1.55 ? 0.6 : 0);
+        wings.forEach((w, i) => { w.rotation.x = (i ? 1 : -1) * flap; });
+        if (bt > 1.6) {
+          const p = Math.min(1, (bt - 1.6) / 0.6);
+          plank.position.set(0.3 * p, 2.06 - 2.0 * p * p, 1.0 + 0.35 * p);
+          plank.rotation.set(0.4 * p, 0, -1.2 * p * p);
+        }
+      }
+    },
+  };
+}

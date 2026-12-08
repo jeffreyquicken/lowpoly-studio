@@ -1,0 +1,31 @@
+# Status
+
+_Last updated: 2026-12-08_
+
+## Goal (current phase)
+Episode 1 of Dirk ("Meet Dirk") rendered end to end from `episode.json` with one command, so the format can be tested on TikTok/Reels/Shorts. Done = MP4 that Jeffrey approves.
+
+## Done (recent)
+- 2026-12-08 Look test approved (kitchen + Dirk, clean flat low-poly); face pass (outlined walrus moustache).
+- 2026-12-08 Engine: humanoid rig (sit/stand, arm poses, face states, blinks, mouth from voice envelope), character/char-relative shots, captions with stressed word, set registry.
+- 2026-12-08 Sets: kitchen, garden with koterij (6 levels), rain, `bird-plank` beat.
+- 2026-12-08 Tools: validate (zod + registry), voice (macOS `say` stand-in, per-line cache, envelope + word times), stills + contact sheet, MP4 (Playwright -> ffmpeg pipe), `ep.mjs` one command.
+- 2026-12-08 Episode 001-meet-dirk rendered: `episodes/001-meet-dirk/out/001-meet-dirk.mp4` (23 s, 1080x1920, stand-in voice). Render + encode ~20 s.
+
+## In progress
+- Waiting for Jeffrey's review of episode 1.
+
+## Next
+1. Fish Audio provider in `tools/voice.mjs` (Jeffrey adds the API key to `~/.kb/fish.env`).
+2. Lip sync and acting: mouth is a loudness envelope; consider visemes once the real voice is in.
+3. Word timing: proportional estimate now; switch to faster-whisper alignment when the real voice is in.
+4. Marleen (second character), then episodes 2–5 as a batch.
+5. GitHub remote once Jeffrey creates the repo.
+
+## Blocked / waiting on
+- Fish Audio API key: Jeffrey.
+- GitHub repo: Jeffrey creates it (empty, private) and adds it to the token.
+
+## Open questions
+- Final voice: Fish clone of Jeffrey's voice vs stock Fish voice.
+- Channel handle (@dirk.notes / @dirk.is.belgian / ...): availability not checked.
