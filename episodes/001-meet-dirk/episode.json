@@ -3,16 +3,22 @@
   "series": "dirk",
   "title": "Meet Dirk",
   "format": "9:16",
-  "voice": { "provider": "say", "voice": "Grandpa (English (UK))", "rate": 150 },
+  "voice": { "provider": "say", "voice": "Grandpa (English (UK))", "rate": 162 },
   "defaults": { "set": "kitchen", "cast": ["dirk"], "params": { "koterij": 3 } },
   "lines": [
-    { "say": "My name is Dirk. Fifty-eight. Belgian.", "stress": "Dirk.", "shot": "close" },
-    { "say": "I have a wife, a son, and a company car.", "stress": "car.", "shot": "wide", "pose": "palms-up" },
-    { "say": "I also have a koterij. I built it myself.", "speak": "I also have a kotteray. I built it myself.", "stress": "koterij.",
+    { "say": "My name is Dirk. I am Belgian. I was born with a brick in my stomach.", "stress": "brick", "shot": "close" },
+    { "say": "So I built a koterij. It's a shed, glued to the house. With love. And without a permit.",
+      "speak": "So I built a kotteray. It's a shed, glued to the house. With love. And without a permit.", "stress": "permit.",
       "set": "garden", "cast": [{ "id": "dirk", "at": "by-koterij" }], "shot": "pan-koterij", "pose": "point" },
-    { "say": "We have six governments. Nobody knows how many ministers.", "stress": "six", "shot": "medium", "pose": "finger-up" },
+    { "say": "We have six governments. I asked all six for a permit. Each one sent me to the next one. I'm on my third lap.",
+      "stress": "third", "shot": "medium", "pose": "finger-up" },
+    { "say": "My wife, Marleen. She says apéro starts at four.", "speak": "My wife, Marleen. She says, ah-pay-roh starts at four.", "stress": "four.",
+      "set": "kitchen", "cast": [{ "id": "dirk", "at": "seat" }, { "id": "marleen", "at": "counter" }], "shot": "wide" },
+    { "say": "It's half past two. On a Tuesday.", "stress": "Tuesday.", "pauseBefore": 0.5, "shot": "face", "face": "side" },
+    { "say": "I also have a company car. I don't need a car. But a raise would go to the six governments.", "stress": "six",
+      "shot": "table", "pose": "palms-up" },
     { "say": "But it's fine.", "stress": "fine.", "shot": "close", "pose": "shrug" },
     { "say": "Allez.", "speak": "Allay.", "pauseBefore": 1.0, "shot": "face", "pauseAfter": 0.8 },
-    { "duration": 3.2, "shot": "koterij", "cast": [], "beat": { "name": "bird-plank", "at": 0.2 } }
+    { "duration": 3.2, "set": "garden", "shot": "koterij", "cast": [], "beat": { "name": "bird-plank", "at": 0.2 } }
   ]
 }
