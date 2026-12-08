@@ -9,7 +9,7 @@ Episode 1 of Dirk ("Meet Dirk") rendered end to end from `episode.json` with one
 - 2026-12-08 Look test approved (kitchen + Dirk, clean flat low-poly); face pass (outlined walrus moustache).
 - 2026-12-08 Engine: humanoid rig (sit/stand, arm poses, face states, blinks, mouth from voice envelope), character/char-relative shots, captions with stressed word, set registry.
 - 2026-12-08 Sets: kitchen, garden with koterij (6 levels), rain, `bird-plank` beat.
-- 2026-12-08 Tools: validate (zod + registry), voice (macOS `say` stand-in, per-line cache, envelope + word times), stills + contact sheet, MP4 (Playwright -> ffmpeg pipe), `ep.mjs` one command.
+- 2026-12-08 Tools: validate (zod + registry), voice (macOS `say` stand-in, per-line cache, envelope + word times), stills + contact sheet, MP4 (JPEG frames -> ffmpeg), `ep.mjs` one command.
 - 2026-12-08 Episode 001-meet-dirk rendered: `episodes/001-meet-dirk/out/001-meet-dirk.mp4` (23 s, 1080x1920, stand-in voice). Render + encode ~20 s.
 
 ## In progress
