@@ -3,7 +3,7 @@ import * as THREE from 'three';
 
 export const meta = {
   name: 'kitchen',
-  anchors: ['seat', 'seat-side', 'stand', 'counter'],
+  anchors: ['seat', 'seat-side', 'stand', 'counter', 'window'],
   shots: ['wide', 'table'],
   beats: [],
   params: [],
@@ -120,6 +120,7 @@ export function build(kit) {
       seat: { pos: [0, 0, -0.28], ry: 0, stance: 'sit' },
       'seat-side': { pos: [0.95, 0, 0.35], ry: -90 * DEG, stance: 'sit' },
       stand: { pos: [-1.2, 0, 0.5], ry: 20 * DEG, stance: 'stand' },
+      window: { pos: [-1.0, 0, -0.7], ry: 25 * DEG, stance: 'stand' },    // by the window, visible in the wide shot
       counter: { pos: [0.85, 0, -1.05], ry: -20 * DEG, stance: 'stand' },   // in front of the counter, visible in the wide shot
     },
     shots: {

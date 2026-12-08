@@ -1,0 +1,141 @@
+{
+  "id": "test-cast",
+  "series": "dirk",
+  "title": "Look test: Kevin, Jean-Luc, Joost",
+  "format": "9:16",
+  "voice": {
+    "provider": "say",
+    "voice": "Grandpa (English (UK))",
+    "rate": 150
+  },
+  "defaults": {
+    "set": "kitchen",
+    "cast": [
+      "dirk"
+    ],
+    "params": {
+      "koterij": 3
+    }
+  },
+  "lines": [
+    {
+      "duration": 1.5,
+      "shot": "close",
+      "cast": [
+        {
+          "id": "kevin",
+          "at": "stand"
+        }
+      ],
+      "speaker": "kevin"
+    },
+    {
+      "duration": 1.5,
+      "shot": "full",
+      "cast": [
+        {
+          "id": "kevin",
+          "at": "stand"
+        }
+      ],
+      "speaker": "kevin",
+      "pose": "palms-up"
+    },
+    {
+      "duration": 1.5,
+      "shot": "close",
+      "cast": [
+        {
+          "id": "jeanluc",
+          "at": "stand"
+        }
+      ],
+      "speaker": "jeanluc"
+    },
+    {
+      "duration": 1.5,
+      "shot": "full",
+      "cast": [
+        {
+          "id": "jeanluc",
+          "at": "stand"
+        }
+      ],
+      "speaker": "jeanluc",
+      "pose": "palms-up"
+    },
+    {
+      "duration": 1.5,
+      "shot": "close",
+      "cast": [
+        {
+          "id": "joost",
+          "at": "stand"
+        }
+      ],
+      "speaker": "joost"
+    },
+    {
+      "duration": 1.5,
+      "shot": "full",
+      "cast": [
+        {
+          "id": "joost",
+          "at": "stand"
+        }
+      ],
+      "speaker": "joost",
+      "pose": "palms-up"
+    },
+    {
+      "duration": 1.5,
+      "shot": "wide",
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "seat"
+        },
+        {
+          "id": "marleen",
+          "at": "counter"
+        },
+        {
+          "id": "kevin",
+          "at": "window"
+        }
+      ],
+      "speaker": "dirk"
+    },
+    {
+      "duration": 1.5,
+      "shot": "table",
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "seat"
+        },
+        {
+          "id": "jeanluc",
+          "at": "seat-side"
+        }
+      ],
+      "speaker": "jeanluc"
+    },
+    {
+      "duration": 1.5,
+      "shot": "wide",
+      "set": "garden",
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "stand"
+        },
+        {
+          "id": "joost",
+          "at": "by-koterij"
+        }
+      ],
+      "speaker": "joost"
+    }
+  ]
+}

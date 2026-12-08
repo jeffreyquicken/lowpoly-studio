@@ -8,12 +8,14 @@ export const FACES = ['flat', 'wide', 'closed', 'side', 'frown', 'happy'];
 
 // spec: { skin, skinDark, shirt, sleeve?, vest?, cardigan?, pants, shoes, belly (0..1), hair: {style, color, brow}, glasses,
 //         lips?, nose? (scale), armL? {sit?, stand?: {sh, el}} (left arm locked, right-arm convention, e.g. holding a glass),
-//         extras(kit, head, rig) }
+//         height? (scale), width? (torso x/z scale), cardigan?: true | 'jacket' (lapels), tie?, extras(kit, head, rig) }
+// rig.torso is there for extras on the body (lanyard, scarf); rig.ticks: functions (t) called every frame (smoke).
 // The returned rig has hands.R / hands.L (groups at the hands) and hold(side, obj, {upright}) for props like a glass.
 export function buildHumanoid(kit, spec, stance = 'stand', seed = 1) {
   const { add, box, cyl, group, mat } = kit;
   const S = { belly: 0.5, sleeve: spec.shirt, skinDark: spec.skin, shoes: '#3b2a20', ...spec };
   const root = new THREE.Group();
+  root.scale.setScalar(S.height ?? 1);
   const hips = group(root, [0, stance === 'sit' ? 0.5 : 0.9, 0]);
 
   // legs
@@ -31,6 +33,7 @@ export function buildHumanoid(kit, spec, stance = 'stand', seed = 1) {
 
   // torso (pivot at the hips, so lean tips the whole upper body)
   const torso = group(hips);
+  const W = S.width ?? 1; torso.scale.set(W, 1, W);
   const top = S.vest ?? S.shirt;
   add(cyl(0.2, 0.25, 0.56, 7), S.shirt, [0, 0.36, 0], undefined, undefined, torso);
   add(new THREE.SphereGeometry(0.25, 7, 5), top, [0, 0.23, 0.02 + 0.06 * S.belly], undefined, [1, 0.85, 0.8 + 0.3 * S.belly], torso);
@@ -40,7 +43,11 @@ export function buildHumanoid(kit, spec, stance = 'stand', seed = 1) {
       add(box(0.075, 0.42, 0.012), S.shirt, [0, 0.37, 0.258], [-0.12, 0, 0], undefined, torso);
       add(box(0.012, 0.42, 0.016), S.vestLine ?? '#1f3329', [0.044, 0.37, 0.26], [-0.12, 0, 0], undefined, torso);
       add(box(0.012, 0.42, 0.016), S.vestLine ?? '#1f3329', [-0.044, 0.37, 0.26], [-0.12, 0, 0], undefined, torso);
-      for (let i = 0; i < 3; i++) add(box(0.022, 0.022, 0.012), S.buttons ?? '#e8dcc0', [0.06, 0.24 + i * 0.1, 0.258 - i * 0.012], undefined, undefined, torso);
+      if (S.cardigan === 'jacket') {
+        for (const sx of [-1, 1]) add(box(0.06, 0.2, 0.02), S.vestLine ?? S.vest, [sx * 0.065, 0.52, 0.235], [-0.12, 0, sx * 0.35], undefined, torso);   // lapels
+        add(box(0.022, 0.022, 0.012), S.buttons ?? '#222', [0.06, 0.28, 0.266], undefined, undefined, torso);
+      } else for (let i = 0; i < 3; i++) add(box(0.022, 0.022, 0.012), S.buttons ?? '#e8dcc0', [0.06, 0.24 + i * 0.1, 0.258 - i * 0.012], undefined, undefined, torso);
+      if (S.tie) { add(box(0.035, 0.3, 0.01), S.tie, [0, 0.45, 0.268], [-0.12, 0, 0], undefined, torso); add(box(0.045, 0.04, 0.02), S.tie, [0, 0.61, 0.25], undefined, undefined, torso); }
     } else add(box(0.012, 0.4, 0.012), S.vestLine ?? '#1f3329', [0, 0.38, 0.262], [-0.12, 0, 0], undefined, torso);
   }
   for (const sx of [-1, 1]) add(box(0.07, 0.035, 0.05), S.shirt, [sx * 0.04, 0.64, 0.15], [0.3, 0, sx * -0.5], undefined, torso);
@@ -61,12 +68,14 @@ export function buildHumanoid(kit, spec, stance = 'stand', seed = 1) {
 
   // neck + head
   add(cyl(0.07, 0.08, 0.1, 6), S.skin, [0, 0.69, 0.01], undefined, undefined, torso);
-  const head = group(torso, [0, 0.86, 0.02]);
+  const head = group(torso, [0, 0.86, 0.02]); head.scale.set(1 / W, 1, 1 / W);
   const H = (geo, c, p, r, s) => add(geo, c, p, r, s, head);
   H(new THREE.IcosahedronGeometry(0.16, 1), S.skin, [0, 0, 0], undefined, [1, 1.12, 0.95]);
   const hair = S.hair ?? { style: 'none' };
   if (hair.style === 'bald-rim') {
     H(cyl(0.162, 0.158, 0.09, 10, true, 0.55 * Math.PI, 0.9 * Math.PI), new THREE.MeshLambertMaterial({ color: hair.color, flatShading: true, side: THREE.DoubleSide }), [0, -0.01, -0.005], [0, Math.PI, 0]);
+  } else if (hair.style === 'slick') {   // flat cap of hair, lower at the front than 'short'
+    H(new THREE.SphereGeometry(0.172, 8, 5, 0, Math.PI * 2, 0, Math.PI * 0.5), hair.color, [0, 0.015, -0.02], [-0.5, 0, 0], [1.02, 1.0, 1.04]);
   } else if (hair.style === 'short' || hair.style === 'bob') {
     H(new THREE.SphereGeometry(0.172, 8, 5, 0, Math.PI * 2, 0, Math.PI * 0.5), hair.color, [0, 0.025, -0.01], [-0.25, 0, 0], [1, 1.1, 1.02]);
     if (hair.style === 'bob') for (const sx of [-1, 1]) H(box(0.05, 0.2, 0.2), hair.color, [sx * 0.15, -0.04, -0.03]);
@@ -96,7 +105,8 @@ export function buildHumanoid(kit, spec, stance = 'stand', seed = 1) {
   const upright = [];
   const _q = new THREE.Quaternion(), _r = new THREE.Quaternion();
   function hold(side, obj, { upright: up = false } = {}) { hands[side].add(obj); if (up) upright.push(obj); return obj; }
-  const rig = { root, head, hands, hold, stance };
+  const ticks = [];
+  const rig = { root, head, torso, hands, hold, ticks, stance };
   S.extras?.(kit, head, rig);
 
   // ---------------------------------------------------------------- per-frame update
@@ -132,6 +142,7 @@ export function buildHumanoid(kit, spec, stance = 'stand', seed = 1) {
     brows.forEach((b, i) => { b.position.y = 0.058 + f.brow; b.rotation.z = (i ? -1 : 1) * f.browRot; });
     const m = Math.min(1, Math.max(0, st.mouth ?? 0));
     mouth.scale.y = 1 + m * 3.2; mouth.position.y = -0.106 - m * 0.012;
+    for (const f of ticks) f(t);
     if (upright.length) {
       root.updateWorldMatrix(true, true); root.getWorldQuaternion(_r);
       for (const o of upright) { o.parent.getWorldQuaternion(_q); o.quaternion.copy(_q.invert().multiply(_r)); }
