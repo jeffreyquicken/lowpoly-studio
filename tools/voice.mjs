@@ -7,7 +7,7 @@ import { mkdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { homedir } from 'node:os';
-import { load, validate } from './validate.mjs';
+import { load, validate, Episode, sentences } from './validate.mjs';
 
 const SR = 48000, FPS = 30;
 
@@ -50,25 +50,29 @@ function wordTimes(text, s, e) {
 export function makeVoice(dir, force = false) {
   const ep = load(dir), errs = validate(ep);
   if (errs.length) throw new Error('episode invalid:\n  ' + errs.join('\n  '));
-  const v = ep.voice, prov = providers[v.provider];
+  const v = ep.voice, prov = providers[v.provider], T = Episode.parse(ep).timing;
   const cache = resolve(dir, 'audio', 'cache'); mkdirSync(cache, { recursive: true });
   const parts = [], lines = [];
   let t = 0.4; parts.push(new Int16Array(Math.round(SR * 0.4)));
   ep.lines.forEach((ln, i) => {
-    const pb = ln.pauseBefore ?? 0; if (pb) { parts.push(new Int16Array(Math.round(SR * pb))); t += pb; }
+    // the line (and its shot) starts before pauseBefore: cut first, then the silence, then the words
+    const start = t, silence = (s) => { if (s > 0) { parts.push(new Int16Array(Math.round(SR * s))); t += s; } };
+    silence(ln.pauseBefore ?? 0);
     if (ln.say) {
-      const text = ln.speak ?? ln.say;
-      const key = createHash('sha1').update(JSON.stringify([v.provider, v.voice, v.rate, v.reference, text])).digest('hex').slice(0, 12);
-      const wav = join(cache, `${key}.wav`);
-      if (force || !existsSync(wav)) { console.log(`  synth line ${i + 1}: ${text}`); prov(text, v, wav); }
-      const clip = trimSilence(pcm(wav)), d = clip.length / SR;
-      parts.push(clip);
-      lines.push({ start: +t.toFixed(3), end: +(t + d).toFixed(3), words: wordTimes(ln.say, t + 0.03, t + d - 0.05) });
-      t += d;
-      const pa = ln.pauseAfter ?? 0.35; parts.push(new Int16Array(Math.round(SR * pa))); t += pa;
+      const shown = sentences(ln.say), spoken = sentences(ln.speak ?? ln.say), words = [];
+      spoken.forEach((text, k) => {
+        const key = createHash('sha1').update(JSON.stringify([v.provider, v.voice, v.rate, v.reference, text])).digest('hex').slice(0, 12);
+        const wav = join(cache, `${key}.wav`);
+        if (force || !existsSync(wav)) { console.log(`  synth line ${i + 1}.${k + 1}: ${text}`); prov(text, v, wav); }
+        const clip = trimSilence(pcm(wav)), d = clip.length / SR;
+        parts.push(clip); words.push(...wordTimes(shown[k], t + 0.03, t + d - 0.05)); t += d;
+        if (k < spoken.length - 1) silence(/(\.\.\.|…)$/.test(shown[k]) ? T.beatGap : T.sentenceGap);
+      });
+      lines.push({ start: +start.toFixed(3), end: +t.toFixed(3), words });
+      silence(ln.pauseAfter ?? T.lineGap);
     } else {
-      lines.push({ start: +t.toFixed(3), end: +(t + ln.duration).toFixed(3), words: [] });
-      parts.push(new Int16Array(Math.round(SR * ln.duration))); t += ln.duration;
+      silence(ln.duration);
+      lines.push({ start: +start.toFixed(3), end: +t.toFixed(3), words: [] });
     }
   });
   parts.push(new Int16Array(Math.round(SR * 0.3))); t += 0.3;

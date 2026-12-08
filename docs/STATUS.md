@@ -6,6 +6,7 @@ _Last updated: 2026-12-08_
 Episode 1 of Dirk ("Meet Dirk") rendered end to end from `episode.json` with one command, so the format can be tested on TikTok/Reels/Shorts. Done = MP4 that Jeffrey approves.
 
 ## Done (recent)
+- 2026-12-08 Comic timing: each sentence synthesised separately, gaps set in `episode.timing` (sentence 0.45 s, `...` beat 1.0 s, line 0.65 s); shots cut in before `pauseBefore`. Ep 1 rewritten (brick in the stomach, permit laps, apéro, company car), 52 s.
 - 2026-12-08 Kevin, Jean-Luc, Joost: full cast built. Rig: height/width, jacket with lapels, 'slick' hair, `rig.torso`, `rig.ticks` (cigarette smoke). Kitchen anchor `window`. Look test: `episodes/test-cast`.
 - 2026-12-08 Marleen (second character): copper-red short hair, plum cardigan, earrings, cava glass that stays level (rig `hold`, locked left arm). Kitchen anchor `counter` so she shows in the wide shot. Look test: `episodes/test-marleen`.
 - 2026-12-08 Look test approved (kitchen + Dirk, clean flat low-poly); face pass (outlined walrus moustache).

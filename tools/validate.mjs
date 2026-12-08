@@ -25,8 +25,13 @@ export const Episode = z.object({
   id: z.string(), series: z.string(), title: z.string(), format: z.literal('9:16').default('9:16'),
   voice: z.object({ provider: z.enum(['say', 'fish']), voice: z.string().optional(), rate: z.number().optional(), reference: z.string().optional() }),
   defaults: z.object({ set: z.string(), cast: z.array(CastEntry).default([]), params: z.record(z.number()).optional() }),
+  // silences (s): between sentences inside a line, after a sentence ending in "..." (a beat), after each line
+  timing: z.object({ sentenceGap: z.number().min(0).default(0.45), beatGap: z.number().min(0).default(1.0), lineGap: z.number().min(0).default(0.65) }).strict().default({}),
   lines: z.array(Line).min(1),
 }).strict();
+
+// Sentences are synthesised separately so the pauses between them are ours, not the TTS engine's.
+export const sentences = (text) => text.trim().split(/(?<=[.!?…])\s+/).filter(Boolean);
 
 export function validate(ep) {
   const errs = [];
@@ -53,6 +58,7 @@ export function validate(ep) {
     if (ln.face && !FACES.includes(ln.face)) errs.push(`${at}: unknown face "${ln.face}" (have: ${FACES.join(', ')})`);
     if (ln.beat && !m.beats.includes(ln.beat.name)) errs.push(`${at}: set "${set}" has no beat "${ln.beat.name}" (have: ${m.beats.join(', ') || 'none'})`);
     for (const p of Object.keys(ln.params ?? {})) if (!m.params.includes(p)) errs.push(`${at}: set "${set}" has no param "${p}"`);
+    if (ln.say && ln.speak && sentences(ln.say).length !== sentences(ln.speak).length) errs.push(`${at}: "say" and "speak" must have the same number of sentences`);
     if (ln.stress && ln.say && !ln.say.toLowerCase().includes(ln.stress.toLowerCase())) errs.push(`${at}: stress word "${ln.stress}" is not in the line`);
   });
   return errs;

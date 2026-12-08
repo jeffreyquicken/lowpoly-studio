@@ -31,6 +31,7 @@ Deterministic low-poly character episodes for a short-form channel (first series
 - Captions show `say`; TTS gets `speak` when pronunciation differs.
 
 ## Gotchas
+- Telegram `sendVideo` needs `width`, `height` (and ideally `duration`, `thumbnail`), otherwise the app shows a 9:16 video squished.
 - Pages must be served over http (ES modules + importmap); `file://` fails. `tools/render.mjs` starts its own server.
 - Frames render fast (~15 ms each); ffmpeg 9.1 AAC hangs at 192k on mono audio, so the encode upmixes to stereo (`-ac 2`).
 
