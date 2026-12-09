@@ -1,0 +1,9 @@
+{
+  "id": "test-profile", "series": "dirk", "title": "Profile picture", "format": "9:16",
+  "voice": { "provider": "say", "voice": "Grandpa (English (UK))", "rate": 150 },
+  "defaults": { "set": "kitchen", "cast": [{ "id": "dirk", "at": "seat" }] },
+  "lines": [
+    { "duration": 1.5, "shot": "close" },
+    { "duration": 1.5, "shot": "medium" }
+  ]
+}
