@@ -1,0 +1,155 @@
+{
+  "id": "003-not-aware",
+  "series": "dirk",
+  "title": "I was not aware",
+  "format": "9:16",
+  "voice": {
+    "provider": "say",
+    "voice": "Grandpa (English (UK))",
+    "rate": 150
+  },
+  "defaults": {
+    "set": "kitchen",
+    "cast": [
+      {
+        "id": "dirk",
+        "at": "seat"
+      }
+    ],
+    "params": {
+      "koterij": 3
+    }
+  },
+  "lines": [
+    {
+      "say": "Around our minister of Justice, there are a lot of investigations. Every time, she says: I was not aware.",
+      "stress": "aware.",
+      "shot": "close",
+      "ambience": {
+        "id": "kitchen-room",
+        "gain": -30
+      }
+    },
+    {
+      "say": "She is the minister of Justice... So now, this is the law.",
+      "stress": "law.",
+      "shot": "close",
+      "pose": "finger-up",
+      "sfx": [
+        {
+          "id": "paper-stamp",
+          "word": "law.",
+          "gain": -12
+        }
+      ]
+    },
+    {
+      "say": "This morning, the inspector from the town came. For the koterij.",
+      "speak": "This morning, the inspector from the town came. For the kotteray.",
+      "stress": "koterij.",
+      "set": "garden",
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "by-koterij"
+        }
+      ],
+      "params": {
+        "koterij": 4
+      },
+      "shot": "pan-koterij",
+      "ambience": {
+        "id": "garden-birds",
+        "gain": -24
+      }
+    },
+    {
+      "say": "I said: I was not aware.",
+      "stress": "aware.",
+      "shot": "medium",
+      "pose": "shrug"
+    },
+    {
+      "say": "He said: sir... you are standing in it.",
+      "stress": "in",
+      "shot": "full",
+      "face": "side"
+    },
+    {
+      "say": "So now there is an investigation around me too. Marleen says: good... Now you can become minister.",
+      "stress": "minister.",
+      "set": "kitchen",
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "seat"
+        },
+        {
+          "id": "marleen",
+          "at": "counter"
+        }
+      ],
+      "shot": "wide",
+      "ambience": {
+        "id": "kitchen-room",
+        "gain": -30
+      },
+      "sfx": [
+        {
+          "id": "cava-pop",
+          "word": "good",
+          "gain": -14
+        }
+      ]
+    },
+    {
+      "say": "Allez.",
+      "speak": "Allay.",
+      "pauseBefore": 1.0,
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "seat"
+        }
+      ],
+      "shot": "face",
+      "pauseAfter": 0.6
+    },
+    {
+      "duration": 3.5,
+      "set": "garden",
+      "shot": "koterij",
+      "cast": [],
+      "beat": {
+        "name": "bird-plank",
+        "at": 0.2
+      },
+      "ambience": {
+        "id": "garden-birds",
+        "gain": -24
+      },
+      "sfx": [
+        {
+          "id": "bird-flutter",
+          "beat": 0,
+          "gain": -10
+        },
+        {
+          "id": "bird-chirp",
+          "beat": 1.25,
+          "gain": -12
+        },
+        {
+          "id": "plank-thud",
+          "beat": 2.4,
+          "gain": -8
+        }
+      ]
+    }
+  ],
+  "music": {
+    "id": "music-ukulele",
+    "gain": -20,
+    "duck": true
+  }
+}
