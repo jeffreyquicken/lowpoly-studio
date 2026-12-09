@@ -1,5 +1,5 @@
 // Back garden in the rain: brick row house, terrace, hedge, and Dirk's koterij.
-// Param `koterij` (1..6): every level adds another self-built extension. Beat `bird-plank`: a bird lands, a plank falls.
+// Param `koterij` (1..6): every level adds another self-built extension. Param `split` (0/1): the front is painted half white, half brown (the Belgian compromise). Beat `bird-plank`: a bird lands, a plank falls.
 import * as THREE from 'three';
 import { smooth, hash } from '../engine/kit.js';
 
@@ -8,7 +8,7 @@ export const meta = {
   anchors: ['stand', 'by-koterij'],
   shots: ['wide', 'koterij', 'pan-koterij'],
   beats: ['bird-plank'],
-  params: ['koterij'],
+  params: ['koterij', 'split'],
 };
 
 export function build(kit) {
@@ -59,6 +59,15 @@ export function build(kit) {
   A(box(0.05, 0.05, 0.05), '#d8c060', [-0.15, 0.95, 0.99], undefined, undefined, L1);
   A(box(0.55, 0.45, 0.05), '#a9c2d4', [0.55, 1.35, 0.96], undefined, undefined, L1);
   const plank = A(box(2.3, 0.12, 0.04), '#c9b98e', [0, 2.06, 1.0], undefined, undefined, L1);   // fascia plank (falls in the beat)
+  // split paint job: left half white, right half brown (front of the shed, its left side, front of the block extension)
+  const paint = group(K);
+  const whiteM = texMat(plankTex('#f6f4ee', '#dcd8cc')), brownM = texMat(plankTex('#6e4a2e', '#563a23'));
+  A(new THREE.PlaneGeometry(1.1, 2.1), whiteM, [-0.55, 1.05, 0.953], undefined, undefined, paint);
+  A(new THREE.PlaneGeometry(1.1, 2.1), brownM, [0.55, 1.05, 0.953], undefined, undefined, paint);
+  A(new THREE.PlaneGeometry(1.9, 2.1), whiteM, [-1.103, 1.05, 0], [0, -90 * DEG, 0], undefined, paint);
+  A(new THREE.PlaneGeometry(1.3, 1.8), brownM, [1.75, 0.9, 0.903], undefined, undefined, paint);
+  A(box(0.03, 2.1, 0.01), '#2b2b2b', [0, 1.05, 0.956], undefined, undefined, paint);   // the border
+  A(box(0.8, 1.8, 0.01), '#f2f0e8', [-0.45, 0.9, 0.99], undefined, undefined, paint);   // the door is on the white side
   const L2 = lvl();                                   // 2: grey block side extension, flat roof
   A(box(1.3, 1.8, 1.6), texMat(blockTex), [1.75, 0.9, 0.1], undefined, undefined, L2);
   A(box(1.45, 0.06, 1.75), '#3d3d3d', [1.75, 1.83, 0.1], undefined, undefined, L2);
@@ -115,6 +124,7 @@ export function build(kit) {
     update(t, params, beat) {
       const n = Math.max(1, Math.min(6, Math.round(params.koterij ?? 1)));
       levels.forEach((g, i) => { g.visible = i < n; });
+      paint.visible = (params.split ?? 0) >= 1; paint.children[3].visible = n >= 2;
       for (let i = 0; i < N; i++) {                                   // rain falls 7 m/s, wraps every 6 m
         const [x, y0, z] = seeds[i], y = ((y0 - t * 7) % 6 + 6) % 6;
         rainPos.set([x, y, z, x - 0.02, y + 0.25, z], i * 6);

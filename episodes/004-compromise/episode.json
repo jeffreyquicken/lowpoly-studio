@@ -1,0 +1,139 @@
+{
+  "id": "004-compromise",
+  "series": "dirk",
+  "title": "The Belgian compromise",
+  "format": "9:16",
+  "voice": {
+    "provider": "say",
+    "voice": "Grandpa (English (UK))",
+    "rate": 150
+  },
+  "defaults": {
+    "set": "kitchen",
+    "cast": [
+      {
+        "id": "dirk",
+        "at": "seat"
+      }
+    ],
+    "params": {
+      "koterij": 4,
+      "split": 1
+    }
+  },
+  "lines": [
+    {
+      "say": "In Belgium, when two people disagree, we make a compromise. Nobody is happy... That is how you know it is fair.",
+      "stress": "fair.",
+      "shot": "close",
+      "ambience": {
+        "id": "kitchen-room",
+        "gain": -30
+      }
+    },
+    {
+      "say": "Marleen wanted the koterij white. I wanted brown.",
+      "speak": "Marleen wanted the kotteray white. I wanted brown.",
+      "stress": "brown.",
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "seat"
+        },
+        {
+          "id": "marleen",
+          "at": "counter"
+        }
+      ],
+      "shot": "wide"
+    },
+    {
+      "say": "We negotiated for five hundred and forty-one days.",
+      "stress": "forty-one",
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "seat"
+        }
+      ],
+      "shot": "medium",
+      "pose": "finger-up"
+    },
+    {
+      "say": "Result.",
+      "stress": "Result.",
+      "set": "garden",
+      "cast": [],
+      "shot": "koterij",
+      "pauseAfter": 1.4,
+      "ambience": {
+        "id": "garden-birds",
+        "gain": -24
+      }
+    },
+    {
+      "say": "Marleen is not happy. I am not happy... The koterij is not happy.",
+      "speak": "Marleen is not happy. I am not happy... The kotteray is not happy.",
+      "stress": "koterij",
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "by-koterij"
+        }
+      ],
+      "shot": "medium",
+      "pose": "shrug"
+    },
+    {
+      "say": "Very fair.",
+      "stress": "fair.",
+      "shot": "close"
+    },
+    {
+      "say": "Only the bird is happy.",
+      "stress": "bird",
+      "cast": [],
+      "shot": "koterij",
+      "beat": {
+        "name": "bird-plank",
+        "at": 0
+      },
+      "pauseAfter": 1.6,
+      "sfx": [
+        {
+          "id": "bird-flutter",
+          "beat": 0,
+          "gain": -10
+        },
+        {
+          "id": "bird-chirp",
+          "beat": 1.25,
+          "gain": -12
+        },
+        {
+          "id": "plank-thud",
+          "beat": 2.4,
+          "gain": -8
+        }
+      ]
+    },
+    {
+      "say": "Allez.",
+      "speak": "Allay.",
+      "pauseBefore": 0.4,
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "by-koterij"
+        }
+      ],
+      "shot": "face",
+      "pauseAfter": 0.6
+    }
+  ],
+  "music": {
+    "id": "music-ukulele",
+    "gain": -20,
+    "duck": true
+  }
+}

@@ -36,7 +36,7 @@
 
 ## Sets
 - **kitchen**: anchors `seat` (sit), `seat-side` (sit), `stand`, `counter` and `window` (stand, both visible in `wide`). Shots `wide`, `table`.
-- **garden**: anchors `stand`, `by-koterij`. Shots `wide`, `koterij`, `pan-koterij` (pans from the house to the koterij). Beat `bird-plank`. Param `koterij`.
+- **garden**: anchors `stand`, `by-koterij`. Shots `wide`, `koterij`, `pan-koterij` (pans from the house to the koterij). Beat `bird-plank`. Params `koterij` (1..6), `split` (1 = front painted half white, half brown).
 
 ## Timing
 Each sentence is synthesised on its own and joined with our own silences, so comic timing is in the JSON, not up to the TTS:

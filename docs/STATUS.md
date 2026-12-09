@@ -6,6 +6,7 @@ _Last updated: 2026-12-09_
 Episode 1 of Dirk ("Meet Dirk") rendered end to end from `episode.json` with one command, so the format can be tested on TikTok/Reels/Shorts. Done = MP4 that Jeffrey approves.
 
 ## Done (recent)
+- 2026-12-09 Episode 004-compromise (koterij painted half white, half brown; "only the bird is happy"): `say` stand-in, stills checked, not watched end to end. Garden param `split`. Needs an ElevenLabs take.
 - 2026-12-09 Episode 003-not-aware (minister of Justice "I was not aware" -> koterij inspector, Marleen punchline): 42 s, `say` stand-in, koterij 4, stills checked, not watched end to end. Needs an ElevenLabs take.
 - 2026-12-09 Episode 002-jeanlucs-plan (budget talks, Jean-Luc naps in Dirk's chair): 31.5 s, ElevenLabs v4 take + "Allez." sign-off (now a series rule in the bible), stills checked, not watched end to end. Engine: cast entries take `face` (non-speakers), speaker outside the cast = voice-over.
 - 2026-12-09 Voice provider `take`: one ElevenLabs v4 take (designed Flemish voice, Flemish-English script with phonetic `speak`) aligned with faster-whisper (105/106 words). Ep 1 re-rendered with it: 46.9 s.
