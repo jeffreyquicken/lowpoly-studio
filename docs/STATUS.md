@@ -6,7 +6,7 @@ _Last updated: 2026-12-09_
 Episode 1 of Dirk ("Meet Dirk") rendered end to end from `episode.json` with one command, so the format can be tested on TikTok/Reels/Shorts. Done = MP4 that Jeffrey approves.
 
 ## Done (recent)
-- 2026-12-09 Episode 002-jeanlucs-plan (budget talks, Jean-Luc naps in Dirk's chair): 33 s, `say` stand-in voice, stills checked, not watched end to end. Engine: cast entries take `face` (non-speakers), speaker outside the cast = voice-over.
+- 2026-12-09 Episode 002-jeanlucs-plan (budget talks, Jean-Luc naps in Dirk's chair): 31.5 s, ElevenLabs v4 take + "Allez." sign-off (now a series rule in the bible), stills checked, not watched end to end. Engine: cast entries take `face` (non-speakers), speaker outside the cast = voice-over.
 - 2026-12-09 Voice provider `take`: one ElevenLabs v4 take (designed Flemish voice, Flemish-English script with phonetic `speak`) aligned with faster-whisper (105/106 words). Ep 1 re-rendered with it: 46.9 s.
 - 2026-12-09 Sound (decision 0002): library `assets/sfx/` (25 sounds, CC0 from Openverse + 1 earshot), `tools/sfx-fetch.mjs` (Openverse search/add/credits), `tools/sfx-gen.mjs` (earshot), episode fields `sfx`/`ambience`/`music`, `tools/mix.mjs` (placement on word/beat times, ducking, -14 LUFS), `out/credits.txt`. Ep 1 has music, ambience and 12 cues; end beat 4.0 s. Not listened to yet.
 - 2026-12-08 Comic timing: each sentence synthesised separately, gaps set in `episode.timing` (sentence 0.45 s, `...` beat 1.0 s, line 0.65 s); shots cut in before `pauseBefore`. Ep 1 rewritten (brick in the stomach, permit laps, apéro, company car), 52 s.
@@ -19,7 +19,7 @@ Episode 1 of Dirk ("Meet Dirk") rendered end to end from `episode.json` with one
 - 2026-12-08 Episode 001-meet-dirk rendered: `episodes/001-meet-dirk/out/001-meet-dirk.mp4` (23 s, 1080x1920, stand-in voice). Render + encode ~20 s.
 
 ## In progress
-- Waiting for Jeffrey's review of episode 1 and 2. Ep 2 needs an ElevenLabs take (v4 voice) to replace the stand-in.
+- Waiting for Jeffrey's review of episode 1 and 2.
 
 ## Next
 0. Jeffrey listens to ep 1 with sound: levels (tick at 33.5 s, hammer under "So I built", end beat), music choice (ukulele vs pizzicato).
