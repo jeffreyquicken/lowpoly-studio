@@ -4,9 +4,8 @@
   "title": "Jean-Luc's plan",
   "format": "9:16",
   "voice": {
-    "provider": "say",
-    "voice": "Grandpa (English (UK))",
-    "rate": 150
+    "provider": "take",
+    "take": "takes/dirk-002.mp3"
   },
   "defaults": {
     "set": "kitchen",
@@ -19,7 +18,7 @@
   },
   "lines": [
     {
-      "say": "The government must find ten billion euro. My brother-in-law Jean-Luc has a plan.",
+      "say": "The government must find ten billion euro. My brother-in-law, Jean-Luc... has a plan.",
       "stress": "plan.",
       "cast": [
         {
@@ -31,7 +30,8 @@
       "ambience": {
         "id": "kitchen-room",
         "gain": -30
-      }
+      },
+      "speak": "De government must find ten billion euro. My brother-in-law, Jean-Luc... has a plan."
     },
     {
       "say": "Jean-Luc has not worked since 2003. He has a bad back.",
@@ -47,10 +47,11 @@
         }
       ],
       "speaker": "dirk",
-      "shot": "wide"
+      "shot": "wide",
+      "speak": "Jean-Luc has not worked since two tousand tree. He has a bad back."
     },
     {
-      "say": "Except for padel. For padel, his back is fine.",
+      "say": "Except for padel. For padel... his back is fine.",
       "stress": "fine.",
       "cast": [
         {
@@ -59,7 +60,8 @@
         }
       ],
       "speaker": "dirk",
-      "shot": "close"
+      "shot": "close",
+      "speak": "Except for padel. For padel... his back is fine."
     },
     {
       "say": "So I asked him: how do we find ten billion?",
@@ -76,19 +78,20 @@
       ],
       "speaker": "dirk",
       "shot": "medium",
-      "pose": "palms-up"
+      "pose": "palms-up",
+      "speak": "So I asked him: how do we find ten billion?"
     },
     {
-      "say": "He said: Dirk, you work too much. That is the problem.",
+      "say": "He said: Dirk. You work too much. That is the problem.",
       "stress": "much.",
       "shot": "close",
       "pose": "finger-up",
-      "face": "side"
+      "face": "side",
+      "speak": "He said: \"Dirrk. You work too much. Dat is de problem.\""
     },
     {
-      "say": "Then he took a nap. In my chair.",
+      "say": "Then he took a nap... In my chair.",
       "stress": "chair.",
-      "pauseBefore": 0.4,
       "cast": [
         {
           "id": "jeanluc",
@@ -104,10 +107,12 @@
           "at": 0,
           "gain": -14
         }
-      ]
+      ],
+      "speak": "Den he took a nap... In my chair."
     },
     {
-      "duration": 2.5,
+      "say": "Allez.",
+      "speak": "Allez.",
       "cast": [
         {
           "id": "dirk",
@@ -116,13 +121,7 @@
       ],
       "speaker": "dirk",
       "shot": "face",
-      "sfx": [
-        {
-          "id": "tick",
-          "at": 1.2,
-          "gain": -8
-        }
-      ]
+      "pauseAfter": 0.6
     }
   ],
   "music": {
