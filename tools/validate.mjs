@@ -36,7 +36,8 @@ const Line = z.object({
 }).strict();
 export const Episode = z.object({
   id: z.string(), series: z.string(), title: z.string(), format: z.literal('9:16').default('9:16'),
-  voice: z.object({ provider: z.enum(['say', 'fish']), voice: z.string().optional(), rate: z.number().optional(), reference: z.string().optional() }),
+  // provider "take": one recorded/generated take for the whole episode (`take`: path relative to the episode dir), aligned with faster-whisper
+  voice: z.object({ provider: z.enum(['say', 'fish', 'take']), voice: z.string().optional(), rate: z.number().optional(), reference: z.string().optional(), take: z.string().optional() }),
   defaults: z.object({ set: z.string(), cast: z.array(CastEntry).default([]), params: z.record(z.number()).optional() }),
   // silences (s): between sentences inside a line, after a sentence ending in "..." (a beat), after each line
   timing: z.object({ sentenceGap: z.number().min(0).default(0.45), beatGap: z.number().min(0).default(1.0), lineGap: z.number().min(0).default(0.65) }).strict().default({}),
@@ -58,6 +59,7 @@ export function validate(ep) {
   if (usesSound && !manifest) errs.push(`sound used but no manifest at ${MANIFEST()} (build the library with tools/sfx-fetch.mjs / sfx-gen.mjs)`);
   const checkId = (where, id) => { if (manifest && !manifest[id]) errs.push(`${where}: unknown sound id "${id}" (not in manifest)`); };
   if (e.music) checkId('music', e.music.id);
+  if (e.voice?.provider === 'take' && !e.voice.take) errs.push('voice: provider "take" needs "take" (audio file, relative to the episode)');
   e.lines.forEach((ln, i) => {
     const at = `line ${i + 1}`;
     set = ln.set ?? set; cast = ln.cast ?? cast;

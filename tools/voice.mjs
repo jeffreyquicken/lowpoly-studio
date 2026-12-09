@@ -1,10 +1,12 @@
 // Voice step: text-to-speech per line -> audio/voice.wav + timings.json (line + word times, mouth envelope).
 // Usage: node tools/voice.mjs episodes/<id> [--force]
-// Providers: "say" (macOS built-in, stand-in voice) and "fish" (Fish Audio API, to be added).
+// Providers: "say" (macOS built-in, stand-in voice), "fish" (Fish Audio API, to be added) and "take"
+// (one recorded or ElevenLabs-generated take for the whole episode: word times from faster-whisper, the take's own pauses are kept).
 // Clips are cached by (provider, voice, rate, text) so re-runs only synthesise changed lines.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { resolve, join } from 'node:path';
+import { resolve, join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { homedir } from 'node:os';
 import { load, validate, Episode, sentences } from './validate.mjs';
@@ -26,7 +28,7 @@ const providers = {
 };
 
 // decode any audio file to mono Int16 PCM at 48 kHz
-const pcm = (file) => { const b = execFileSync('ffmpeg', ['-loglevel', 'error', '-i', file, '-f', 's16le', '-ac', '1', '-ar', String(SR), '-']); return new Int16Array(b.buffer, b.byteOffset, b.length / 2); };
+const pcm = (file) => { const b = execFileSync('ffmpeg', ['-loglevel', 'error', '-i', file, '-f', 's16le', '-ac', '1', '-ar', String(SR), '-'], { maxBuffer: 1 << 30 }); return new Int16Array(b.buffer, b.byteOffset, b.length / 2); };
 function trimSilence(x, thr = 300) {
   let a = 0, b = x.length - 1;
   while (a < b && Math.abs(x[a]) < thr) a++;
@@ -50,6 +52,7 @@ function wordTimes(text, s, e) {
 export function makeVoice(dir, force = false) {
   const ep = load(dir), errs = validate(ep);
   if (errs.length) throw new Error('episode invalid:\n  ' + errs.join('\n  '));
+  if (ep.voice.provider === 'take') return makeFromTake(dir, ep, force);
   const v = ep.voice, prov = providers[v.provider], T = Episode.parse(ep).timing;
   const cache = resolve(dir, 'audio', 'cache'); mkdirSync(cache, { recursive: true });
   const parts = [], lines = [];
@@ -75,8 +78,14 @@ export function makeVoice(dir, force = false) {
       lines.push({ start: +start.toFixed(3), end: +t.toFixed(3), words: [] });
     }
   });
-  parts.push(new Int16Array(Math.round(SR * 0.3))); t += 0.3;
+  parts.push(new Int16Array(Math.round(SR * 0.3)));
+  return finish(dir, parts, lines);
+}
+
+// join the parts -> audio/voice.wav, mouth envelope -> timings.json
+function finish(dir, parts, lines) {
   const all = new Int16Array(parts.reduce((a, p) => a + p.length, 0)); let o = 0; for (const p of parts) { all.set(p, o); o += p.length; }
+  mkdirSync(resolve(dir, 'audio'), { recursive: true });
   writeFileSync(resolve(dir, 'audio', 'voice.wav'), wavBytes(all));
   // mouth envelope: RMS per video frame, normalised to the 95th percentile of voiced frames
   const hop = SR / FPS, rms = [];
@@ -87,6 +96,87 @@ export function makeVoice(dir, force = false) {
   writeFileSync(resolve(dir, 'timings.json'), JSON.stringify(timings, null, 0).replace(/("env":)/, '\n$1'));
   console.log(`✓ voice: ${timings.duration}s, ${lines.length} lines -> ${dir}/audio/voice.wav + timings.json`);
   return timings;
+}
+
+// ---- provider "take": one audio file for all spoken lines ----
+// Whisper words are cached next to the take (<take>.words.json, commit it). Aligner: ASR_PYTHON (default /tmp/asr/bin/python,
+// a Python 3.12 venv with faster-whisper; see skills/explainer setup).
+const HERE = dirname(fileURLToPath(import.meta.url));
+function asrWords(takeFile, force) {
+  const cache = takeFile.replace(/\.[^.]+$/, '') + '.words.json';
+  if (!force && existsSync(cache)) return JSON.parse(readFileSync(cache, 'utf8'));
+  const f32 = join(dirname(cache), '.asr.f32');
+  execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', takeFile, '-ac', '1', '-ar', '16000', '-f', 'f32le', f32]);
+  const py = process.env.ASR_PYTHON ?? '/tmp/asr/bin/python';
+  if (!existsSync(py)) throw new Error(`no aligner at ${py}: uv venv -p 3.12 /tmp/asr && VIRTUAL_ENV=/tmp/asr uv pip install faster-whisper`);
+  console.log('  aligning take with faster-whisper …');
+  execFileSync(py, ['-I', join(HERE, 'asr.py'), f32, cache], { stdio: ['ignore', 'ignore', 'inherit'] });
+  execFileSync('rm', ['-f', f32]);
+  return JSON.parse(readFileSync(cache, 'utf8'));
+}
+const lev = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; };
+const nrm = (w) => String(w).toLowerCase().normalize('NFD').replace(/[^\p{L}\p{N}]/gu, '');
+// global alignment of script tokens to whisper words; returns for each token the index of its whisper word or -1
+function alignTokens(toks, words) {
+  const A = toks.map(nrm), B = words.map(w => nrm(w.w)), n = A.length, m = B.length;
+  const sim = (a, b) => a === b ? 2 : (a && b && (a.startsWith(b) || b.startsWith(a) || lev(a, b) <= Math.max(1, Math.floor(Math.max(a.length, b.length) / 2.5)))) ? 1 : -1;
+  const S = Array.from({ length: n + 1 }, () => new Float64Array(m + 1));
+  for (let i = 1; i <= n; i++) S[i][0] = -i; for (let j = 1; j <= m; j++) S[0][j] = -j * 0.5;
+  for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++) S[i][j] = Math.max(S[i - 1][j - 1] + sim(A[i - 1], B[j - 1]), S[i - 1][j] - 1, S[i][j - 1] - 0.5);
+  const map = new Array(n).fill(-1); let i = n, j = m;
+  while (i > 0 && j > 0) {
+    if (S[i][j] === S[i - 1][j - 1] + sim(A[i - 1], B[j - 1])) { if (sim(A[i - 1], B[j - 1]) > 0) map[i - 1] = j - 1; i--; j--; }
+    else if (S[i][j] === S[i - 1][j] - 1) i--; else j--;
+  }
+  return map;
+}
+function makeFromTake(dir, ep, force) {
+  const takeFile = resolve(dir, ep.voice.take);
+  if (!existsSync(takeFile)) throw new Error(`take not found: ${takeFile}`);
+  const words = asrWords(takeFile, force), audio = pcm(takeFile), dur = audio.length / SR;
+  const spoken = ep.lines.map((ln, i) => ({ ln, i })).filter(x => x.ln.say);
+  const toks = spoken.flatMap(({ ln, i }) => ln.say.split(/\s+/).filter(Boolean).map(w => ({ w, line: i })));
+  const map = alignTokens(toks.map(t => t.w), words);
+  const hit = map.filter(x => x >= 0).length;
+  console.log(`  take: ${dur.toFixed(2)} s, ${words.length} whisper words, ${hit}/${toks.length} script words matched`);
+  if (hit < toks.length * 0.75) throw new Error('take does not match the script (under 75 % of words matched): is "say" what was spoken?');
+  // times per token in take time; unmatched tokens interpolated between matched neighbours
+  toks.forEach((t, k) => { if (map[k] >= 0) { t.s = words[map[k]].s; t.e = words[map[k]].e; } });
+  // unmatched run between matched neighbours: spread over the unmatched whisper words in between if any (misheard words),
+  // else over the gap
+  toks.forEach((t, k) => { if (t.s !== undefined) return;
+    let a = k - 1; while (a >= 0 && toks[a].s === undefined) a--; let b = k + 1; while (b < toks.length && toks[b].s === undefined) b++;
+    const wa = a >= 0 ? map[a] + 1 : 0, wb = b < toks.length ? map[b] - 1 : words.length - 1;
+    const [t0, t1] = wb >= wa ? [words[wa].s, words[wb].e] : [a >= 0 ? toks[a].e : 0, b < toks.length ? toks[b].s : dur];
+    const n = b - a - 1, q = (t1 - t0) / n, p = k - a - 1;
+    t.s = t0 + q * p; t.e = t0 + q * (p + 1); });
+  // whisper often dates a word that follows a pause too early (it glues it to the previous phrase): if a word starts
+  // more than 0.6 s before the next one, move it up against the next word
+  // (a gap after it, or the word stretched over the pause: far longer than its letters need)
+  for (let k = toks.length - 2; k >= 0; k--) { const t = toks[k], gap = toks[k + 1].s - t.e, len = nrm(t.w).length;
+    const stretched = t.e - t.s >= Math.max(0.55, 0.1 * len + 0.35);
+    if ((gap > 0.6 || stretched) && !/[.,!?;:…]$/.test(t.w)) { const d = Math.min(t.e - t.s, 0.08 * len + 0.15); t.e = toks[k + 1].s - 0.03; t.s = t.e - d; } }
+  // per spoken line: first/last word; take segment boundaries just before each line's first word
+  const span = spoken.map(({ i }) => { const ws = toks.filter(t => t.line === i); return { i, ws, s: ws[0].s, e: ws.at(-1).e }; });
+  span.forEach((x, k) => { x.cut = k === 0 ? 0 : Math.max(span[k - 1].e + 0.05, x.s - 0.15); });
+  span.forEach((x, k) => { x.cutEnd = k + 1 < span.length ? span[k + 1].cut : dur; });
+  const parts = [new Int16Array(Math.round(SR * 0.4))], lines = []; let t = 0.4;
+  ep.lines.forEach((ln, i) => {
+    const start = t;
+    if (ln.say) {
+      const x = span.find(y => y.i === i), off = t - x.cut;
+      parts.push(audio.subarray(Math.round(x.cut * SR), Math.round(x.cutEnd * SR))); t += x.cutEnd - x.cut;
+      lines.push({ start: +start.toFixed(3), end: +(x.e + off).toFixed(3), words: x.ws.map(w => ({ w: w.w, s: +(w.s + off).toFixed(3), e: +(w.e + off).toFixed(3) })) });
+      const next = ep.lines[i + 1];
+      if (next && !next.say && ln.pauseAfter) { parts.push(new Int16Array(Math.round(SR * ln.pauseAfter))); t += ln.pauseAfter; }
+    } else {
+      parts.push(new Int16Array(Math.round(SR * ln.duration))); t += ln.duration;
+      lines.push({ start: +start.toFixed(3), end: +t.toFixed(3), words: [] });
+    }
+  });
+  parts.push(new Int16Array(Math.round(SR * 0.3)));
+  return finish(dir, parts, lines);
 }
 
 if (process.argv[1].endsWith('voice.mjs')) {

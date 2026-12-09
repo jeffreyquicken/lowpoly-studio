@@ -4,9 +4,8 @@
   "title": "Meet Dirk",
   "format": "9:16",
   "voice": {
-    "provider": "say",
-    "voice": "Grandpa (English (UK))",
-    "rate": 152
+    "provider": "take",
+    "take": "takes/dirk-v4.mp3"
   },
   "defaults": {
     "set": "kitchen",
@@ -32,11 +31,12 @@
           "word": "brick",
           "gain": -18
         }
-      ]
+      ],
+      "speak": "My name is Dirrk. I am Belgian... I was born wit a brick in my stomach."
     },
     {
-      "say": "So I built a koterij. It's a shed, glued to the house. With love... And without a permit.",
-      "speak": "So I built a kotteray. It's a shed, glued to the house. With love... And without a permit.",
+      "say": "So I have built a koterij. It is a shed, glued against the house. With love... And without a permit.",
+      "speak": "So I have built a kotteray. It is a shed, glued against de house. Wit love... And wizout a pairmit.",
       "stress": "permit.",
       "set": "garden",
       "cast": [
@@ -62,14 +62,14 @@
       ]
     },
     {
-      "say": "We have six governments. I asked all six for a permit. Each one sent me to the next one... I'm on my third lap.",
+      "say": "We have six governments. I have asked them all six for a permit. Each one sends me to the next one... I am on my third lap.",
       "stress": "third",
       "shot": "medium",
       "pose": "finger-up",
       "sfx": [
         {
           "id": "paper-stamp",
-          "at": 2.859,
+          "at": 3.31,
           "gain": -10
         },
         {
@@ -77,12 +77,13 @@
           "word": "third",
           "gain": -10
         }
-      ]
+      ],
+      "speak": "We have zix governments. I have asked dem all zix for a pairmit. Each one sends me to de next one... I am on my tird lap."
     },
     {
-      "say": "My wife, Marleen. She says apéro starts at four.",
-      "speak": "My wife, Marleen. She says, ah-pay-roh starts at four.",
-      "stress": "four.",
+      "say": "My wife, Marleen. She says, apéro is at four o'clock.",
+      "speak": "My wife, Marleen. She says, ah-pay-roh is at four o'clock.",
+      "stress": "four",
       "set": "kitchen",
       "cast": [
         {
@@ -107,7 +108,7 @@
         },
         {
           "id": "cava-pour",
-          "at": 5.2,
+          "at": 4.45,
           "dur": 2,
           "gain": -22,
           "fadeOut": 0.8
@@ -115,7 +116,7 @@
       ]
     },
     {
-      "say": "It's half past two... On a Tuesday.",
+      "say": "It is half past two... On a Tuesday.",
       "stress": "Tuesday.",
       "pauseBefore": 0.8,
       "shot": "face",
@@ -123,13 +124,13 @@
       "sfx": [
         {
           "id": "tick",
-          "at": 2.6,
+          "at": 1.74,
           "gain": -8
         }
       ]
     },
     {
-      "say": "I also have a company car. I don't need a car... But a raise would go to the six governments.",
+      "say": "I have also a company car. I don't need a car... But a raise, that goes to the six governments.",
       "stress": "six",
       "shot": "table",
       "pose": "palms-up",
@@ -139,10 +140,11 @@
           "word": "car.",
           "gain": -16
         }
-      ]
+      ],
+      "speak": "I have also a company car. I don't need a car... But a raise, dat goes to de zix governments."
     },
     {
-      "say": "But it's fine.",
+      "say": "But it is fine.",
       "stress": "fine.",
       "shot": "close",
       "pose": "shrug",
