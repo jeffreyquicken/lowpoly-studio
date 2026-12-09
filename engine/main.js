@@ -67,7 +67,7 @@ function drawFrame(t) {
     const from = speaking && prev && prev.set === l.set && prev.speaker === c.id ? prev.pose : 'rest';
     r.update({
       t, from, to: speaking ? l.pose : 'rest', k: easeOutBack((t - t0) / dur),
-      face: speaking ? l.face : 'flat',
+      face: speaking ? l.face : (c.face ?? 'flat'),
       mouth: speaking && t >= l.start && t <= l.end + 0.05 ? timings.env[frame] : 0,
       nod: speaking && l.stress ? Math.max(0, 1 - Math.abs(t - l.stressT - 0.08) / 0.18) : 0,
     });

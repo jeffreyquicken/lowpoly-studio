@@ -24,8 +24,8 @@
 | `pauseBefore` / `pauseAfter` | | Silence around the line (s). The shot cuts in at the start of `pauseBefore` (cut, beat, then the words). Default after: `timing.lineGap`. |
 | `stress` | | The word that lands: caption turns yellow, pose lands, head nods. Must be in `say` (with punctuation as written). |
 | `set` | yes | `kitchen`, `garden` (see `sets/*.js` meta). |
-| `cast` | yes | `["dirk"]` or `[{"id": "dirk", "at": "by-koterij"}]`. Without `at`, the n-th cast member gets the set's n-th anchor. `[]` = nobody. |
-| `speaker` | yes | Who talks (mouth, pose, face). Default: first in cast. |
+| `cast` | yes | `["dirk"]` or `[{"id": "dirk", "at": "by-koterij"}]`. Without `at`, the n-th cast member gets the set's n-th anchor. `[]` = nobody. A cast entry can set `face` for someone who is not speaking (`{"id": "jeanluc", "at": "seat", "face": "closed"}`). |
+| `speaker` | yes | Who talks (mouth, pose, face). Default: first in cast. A speaker who is not in the cast is a voice-over: nobody's mouth moves and character shots frame the first cast member. |
 | `shot` | | Character shots: `face`, `close`, `medium` (default), `full`. Set shots: per set (`wide`, `table`, `koterij`, `pan-koterij`). |
 | `pose` | | `rest` (default), `palms-up`, `shrug`, `point`, `finger-up`, `arms-crossed`, `lean`. Speaker only. |
 | `face` | | `flat` (default), `wide`, `closed`, `side`, `frown`, `happy`. |

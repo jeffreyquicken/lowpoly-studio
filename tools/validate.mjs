@@ -9,7 +9,7 @@ import { POSE_NAMES } from '../engine/poses.js';
 import { FACES } from '../engine/humanoid.js';
 import { norm } from '../engine/timeline.js';
 
-const CastEntry = z.union([z.string(), z.object({ id: z.string(), at: z.string().optional() })]);
+const CastEntry = z.union([z.string(), z.object({ id: z.string(), at: z.string().optional(), face: z.string().optional() })]);
 // Sound (docs/decisions/0002-sound.md). Exactly one of at/word/beat per cue.
 const Sfx = z.object({
   id: z.string(), at: z.number().min(0).optional(), word: z.string().optional(), beat: z.number().optional(),
@@ -73,6 +73,7 @@ export function validate(ep) {
     cast.forEach((c, j) => {
       const id = typeof c === 'string' ? c : c.id, anchor = typeof c === 'string' ? m.anchors[j] : (c.at ?? m.anchors[j]);
       if (!CHARACTERS[id]) errs.push(`${at}: unknown character "${id}" (have: ${Object.keys(CHARACTERS).join(', ')})`);
+      if (typeof c !== 'string' && c.face && !FACES.includes(c.face)) errs.push(`${at}: unknown face "${c.face}" for ${id} (have: ${FACES.join(', ')})`);
       if (!m.anchors.includes(anchor)) errs.push(`${at}: set "${set}" has no anchor "${anchor}" for ${id} (have: ${m.anchors.join(', ')})`);
     });
     if (ln.pose && !POSE_NAMES.includes(ln.pose)) errs.push(`${at}: unknown pose "${ln.pose}" (have: ${POSE_NAMES.join(', ')})`);

@@ -1,0 +1,133 @@
+{
+  "id": "002-jeanlucs-plan",
+  "series": "dirk",
+  "title": "Jean-Luc's plan",
+  "format": "9:16",
+  "voice": {
+    "provider": "say",
+    "voice": "Grandpa (English (UK))",
+    "rate": 150
+  },
+  "defaults": {
+    "set": "kitchen",
+    "cast": [
+      "dirk"
+    ],
+    "params": {
+      "koterij": 3
+    }
+  },
+  "lines": [
+    {
+      "say": "The government must find ten billion euro. My brother-in-law Jean-Luc has a plan.",
+      "stress": "plan.",
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "seat"
+        }
+      ],
+      "shot": "close",
+      "ambience": {
+        "id": "kitchen-room",
+        "gain": -30
+      }
+    },
+    {
+      "say": "Jean-Luc has not worked since 2003. He has a bad back.",
+      "stress": "back.",
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "seat"
+        },
+        {
+          "id": "jeanluc",
+          "at": "window"
+        }
+      ],
+      "speaker": "dirk",
+      "shot": "wide"
+    },
+    {
+      "say": "Except for padel. For padel, his back is fine.",
+      "stress": "fine.",
+      "cast": [
+        {
+          "id": "jeanluc",
+          "at": "window"
+        }
+      ],
+      "speaker": "dirk",
+      "shot": "close"
+    },
+    {
+      "say": "So I asked him: how do we find ten billion?",
+      "stress": "billion?",
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "seat"
+        },
+        {
+          "id": "jeanluc",
+          "at": "window"
+        }
+      ],
+      "speaker": "dirk",
+      "shot": "medium",
+      "pose": "palms-up"
+    },
+    {
+      "say": "He said: Dirk, you work too much. That is the problem.",
+      "stress": "much.",
+      "shot": "close",
+      "pose": "finger-up",
+      "face": "side"
+    },
+    {
+      "say": "Then he took a nap. In my chair.",
+      "stress": "chair.",
+      "pauseBefore": 0.4,
+      "cast": [
+        {
+          "id": "jeanluc",
+          "at": "seat",
+          "face": "closed"
+        }
+      ],
+      "speaker": "dirk",
+      "shot": "medium",
+      "sfx": [
+        {
+          "id": "chair-creak",
+          "at": 0,
+          "gain": -14
+        }
+      ]
+    },
+    {
+      "duration": 2.5,
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "stand"
+        }
+      ],
+      "speaker": "dirk",
+      "shot": "face",
+      "sfx": [
+        {
+          "id": "tick",
+          "at": 1.2,
+          "gain": -8
+        }
+      ]
+    }
+  ],
+  "music": {
+    "id": "music-ukulele",
+    "gain": -20,
+    "duck": true
+  }
+}
