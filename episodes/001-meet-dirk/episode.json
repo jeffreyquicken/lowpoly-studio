@@ -21,7 +21,18 @@
     {
       "say": "My name is Dirk. I am Belgian... I was born with a brick in my stomach.",
       "stress": "brick",
-      "shot": "close"
+      "shot": "close",
+      "ambience": {
+        "id": "kitchen-room",
+        "gain": -30
+      },
+      "sfx": [
+        {
+          "id": "tick",
+          "word": "brick",
+          "gain": -18
+        }
+      ]
     },
     {
       "say": "So I built a koterij. It's a shed, glued to the house. With love... And without a permit.",
@@ -35,13 +46,38 @@
         }
       ],
       "shot": "pan-koterij",
-      "pose": "point"
+      "pose": "point",
+      "ambience": {
+        "id": "garden-birds",
+        "gain": -24
+      },
+      "sfx": [
+        {
+          "id": "hammer-nails",
+          "at": 0,
+          "dur": 0.9,
+          "gain": -24,
+          "fadeOut": 0.4
+        }
+      ]
     },
     {
       "say": "We have six governments. I asked all six for a permit. Each one sent me to the next one... I'm on my third lap.",
       "stress": "third",
       "shot": "medium",
-      "pose": "finger-up"
+      "pose": "finger-up",
+      "sfx": [
+        {
+          "id": "paper-stamp",
+          "at": 2.859,
+          "gain": -10
+        },
+        {
+          "id": "paper-stamp",
+          "word": "third",
+          "gain": -10
+        }
+      ]
     },
     {
       "say": "My wife, Marleen. She says apéro starts at four.",
@@ -58,20 +94,52 @@
           "at": "counter"
         }
       ],
-      "shot": "wide"
+      "shot": "wide",
+      "ambience": {
+        "id": "kitchen-room",
+        "gain": -30
+      },
+      "sfx": [
+        {
+          "id": "cava-pop",
+          "word": "apéro",
+          "gain": -12
+        },
+        {
+          "id": "cava-pour",
+          "at": 5.2,
+          "dur": 2,
+          "gain": -22,
+          "fadeOut": 0.8
+        }
+      ]
     },
     {
       "say": "It's half past two... On a Tuesday.",
       "stress": "Tuesday.",
       "pauseBefore": 0.8,
       "shot": "face",
-      "face": "side"
+      "face": "side",
+      "sfx": [
+        {
+          "id": "tick",
+          "at": 2.6,
+          "gain": -8
+        }
+      ]
     },
     {
       "say": "I also have a company car. I don't need a car... But a raise would go to the six governments.",
       "stress": "six",
       "shot": "table",
-      "pose": "palms-up"
+      "pose": "palms-up",
+      "sfx": [
+        {
+          "id": "car-door",
+          "word": "car.",
+          "gain": -16
+        }
+      ]
     },
     {
       "say": "But it's fine.",
@@ -85,17 +153,43 @@
       "speak": "Allay.",
       "pauseBefore": 1.3,
       "shot": "face",
-      "pauseAfter": 1.0
+      "pauseAfter": 1
     },
     {
-      "duration": 3.2,
+      "duration": 4,
       "set": "garden",
       "shot": "koterij",
       "cast": [],
       "beat": {
         "name": "bird-plank",
         "at": 0.2
-      }
+      },
+      "ambience": {
+        "id": "garden-birds",
+        "gain": -24
+      },
+      "sfx": [
+        {
+          "id": "bird-flutter",
+          "beat": 0,
+          "gain": -10
+        },
+        {
+          "id": "bird-chirp",
+          "beat": 1.25,
+          "gain": -12
+        },
+        {
+          "id": "plank-thud",
+          "beat": 2.4,
+          "gain": -8
+        }
+      ]
     }
-  ]
+  ],
+  "music": {
+    "id": "music-ukulele",
+    "gain": -20,
+    "duck": true
+  }
 }

@@ -6,6 +6,7 @@
   "voice": { "provider": "say", "voice": "Grandpa (English (UK))", "rate": 150 },
   "defaults": { "set": "kitchen", "cast": ["dirk"], "params": { "koterij": 3 } },
   "timing": { "sentenceGap": 0.45, "beatGap": 1.0, "lineGap": 0.65 },
+  "music": { "id": "light-guitar", "gain": -18 },
   "lines": [ { "say": "My name is Dirk.", "stress": "Dirk.", "shot": "close" } ]
 }
 ```
@@ -29,6 +30,8 @@
 | `face` | | `flat` (default), `wide`, `closed`, `side`, `frown`, `happy`. |
 | `params` | yes | Set parameters, e.g. `{"koterij": 4}` (1..6 extensions). |
 | `beat` | | Set animation: `{"name": "bird-plank", "at": 0.2}` (seconds after line start). |
+| `sfx` | | Sound effects on this line, see Sound. |
+| `ambience` | yes | `{"id": "room-tone", "gain": -12}` loops under this and following lines until changed; `null` stops it. |
 
 ## Sets
 - **kitchen**: anchors `seat` (sit), `seat-side` (sit), `stand`, `counter` and `window` (stand, both visible in `wide`). Shots `wide`, `table`.
@@ -39,3 +42,23 @@ Each sentence is synthesised on its own and joined with our own silences, so com
 - `timing.sentenceGap` (0.45 s) between sentences in a line; a sentence ending in `...` gets `timing.beatGap` (1.0 s) instead.
 - `timing.lineGap` (0.65 s) after every line, unless `pauseAfter` is set.
 - `say` and `speak` must split into the same number of sentences.
+
+## Sound (see docs/decisions/0002-sound.md)
+Ids come from `assets/sfx/manifest.json` (validate.mjs rejects unknown ids; override the manifest path with `SFX_MANIFEST`). Gains are dB.
+
+- `lines[].sfx`: `[{ id, at?, word?, beat?, gain?, dur?, fadeIn?, fadeOut?, loop? }]`. Time reference, at most one (default `at: 0`):
+  `at` = seconds after the line start (the cut point, same zero as `beat.at`); `word` = start of that word of `say` (matched like `stress`, ignoring case/punctuation; first match); `beat` = seconds after this line's beat (`start + beat.at`; the line needs a `beat`). `dur` trims; `loop: true` needs `dur`. `fadeIn`/`fadeOut` in seconds.
+- `lines[].ambience`: sticky `{ id, gain? }` or `null`. Each span runs from the line that sets it (from 0 if it is the first line) to the line that changes it (or the end), looped, 0.3 s crossfade at changes.
+- top-level `music`: `{ id, gain? (-18), duck? (true), fadeIn? (1), fadeOut? (2) }`: looped/trimmed to the episode, ducked under the voice (sidechaincompress keyed on the voice).
+- Mix: `node tools/mix.mjs episodes/<id>` -> `audio/mix.wav` (48 kHz stereo, loudnorm I=-14 TP=-1.5; voice is input 0 and sets the length, may come out up to 0.05 s shorter because of loudnorm) and prints a cue sheet (absolute time, kind, gain, id). `ep.mjs` runs it after the voice step; `--no-sfx` skips it and removes `mix.wav`. An episode without any sound gets no `mix.wav` (stale one removed); render then uses `voice.wav`.
+- Credits: `out/credits.txt` lists the CC BY assets the episode uses (TASL), plus one line for CC0/public-domain ones. Paste it in the post description.
+
+```json
+"music": { "id": "light-guitar", "fadeIn": 1 },
+"lines": [
+  { "say": "I was born with a brick in my stomach.", "ambience": { "id": "kitchen-room", "gain": -12 },
+    "sfx": [{ "id": "thud", "word": "brick" }] },
+  { "say": "So I built a koterij.", "set": "garden", "ambience": { "id": "birds", "gain": -10 },
+    "beat": { "name": "bird-plank", "at": 1.0 }, "sfx": [{ "id": "plank-drop", "beat": 0.1, "gain": -3 }] }
+]
+```

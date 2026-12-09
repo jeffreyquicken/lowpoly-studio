@@ -13,15 +13,15 @@ Deterministic low-poly character episodes for a short-form channel (first series
 - `episodes/test-<name>/`: silent look-test episodes (one still per shot), not for publishing.
 - `sets/<id>.js`: export `meta` (anchors, shots, beats, params) + `build(kit)` -> `{group, bg, anchors, shots, update(t, params, beat)}`
 - `episodes/<id>/`: `episode.json` (source), `timings.json` (generated), `audio/` (generated, ignored), `out/` (stills + mp4)
-- `tools/`: `ep.mjs` (all steps), `validate.mjs`, `voice.mjs`, `render.mjs`
+- `tools/`: `ep.mjs` (all steps), `validate.mjs`, `voice.mjs`, `mix.mjs` (sfx/ambience/music -> `audio/mix.wav`, `out/credits.txt`), `render.mjs`; sound library in `assets/sfx/` (decision 0002)
 - `docs/STATUS.md`: current state and next steps. Read first. `docs/episode-format.md`: every episode.json field.
 - `docs/decisions/`: why things are the way they are.
 
 ## Commands
 - Setup: `npm install` (Playwright browser: use the cached headless shell, don't run `playwright install`):
   `export CHROME=$(find ~/Library/Caches/ms-playwright -name chrome-headless-shell -type f | head -1)`
-- Episode (validate -> voice -> stills): `node tools/ep.mjs episodes/<id>`; add `--mp4` for the video
-- Single steps: `node tools/validate.mjs episodes/<id>`, `node tools/voice.mjs episodes/<id> [--force]`, `node tools/render.mjs episodes/<id> --stills [--times 1,2] | --mp4`
+- Episode (validate -> voice -> mix -> stills): `node tools/ep.mjs episodes/<id>`; add `--mp4` for the video, `--no-sfx` to skip the mix
+- Single steps: `node tools/validate.mjs episodes/<id>`, `node tools/voice.mjs episodes/<id> [--force]`, `node tools/mix.mjs episodes/<id>`, `node tools/render.mjs episodes/<id> --stills [--times 1,2] | --mp4`
 - Preview in a browser: `npx http-server .` (or any static server at the repo root), open `/engine/index.html?ep=episodes/<id>`, click to play with voice; `&t=12.5` for a still
 
 ## Conventions

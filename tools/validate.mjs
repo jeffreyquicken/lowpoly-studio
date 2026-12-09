@@ -1,14 +1,25 @@
 // Validate an episode.json against the schema and the registry (sets, characters, shots, poses, beats, params).
 // Usage: node tools/validate.mjs episodes/<id>      Exit code 1 with readable errors when invalid.
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { z } from 'zod';
 import { CHARACTERS, SETS, CHAR_SHOTS } from '../engine/registry.js';
 import { POSE_NAMES } from '../engine/poses.js';
 import { FACES } from '../engine/humanoid.js';
+import { norm } from '../engine/timeline.js';
 
 const CastEntry = z.union([z.string(), z.object({ id: z.string(), at: z.string().optional() })]);
+// Sound (docs/decisions/0002-sound.md). Exactly one of at/word/beat per cue.
+const Sfx = z.object({
+  id: z.string(), at: z.number().min(0).optional(), word: z.string().optional(), beat: z.number().optional(),
+  gain: z.number().optional(), dur: z.number().positive().optional(), fadeIn: z.number().min(0).optional(), fadeOut: z.number().min(0).optional(), loop: z.boolean().optional(),
+}).strict();
+const Ambience = z.object({ id: z.string(), gain: z.number().optional() }).strict().nullable();
+const Music = z.object({ id: z.string(), gain: z.number().optional(), duck: z.boolean().optional(), fadeIn: z.number().min(0).optional(), fadeOut: z.number().min(0).optional() }).strict();
+export const MANIFEST = () => process.env.SFX_MANIFEST ? resolve(process.env.SFX_MANIFEST) : resolve(import.meta.dirname, '..', 'assets', 'sfx', 'manifest.json');
+export const loadManifest = () => { const f = MANIFEST(); return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : null; };
+
 const Line = z.object({
   say: z.string().optional(),               // spoken + captioned text
   speak: z.string().optional(),             // text sent to TTS when pronunciation differs (e.g. "koterij")
@@ -20,6 +31,8 @@ const Line = z.object({
   pose: z.string().optional(), face: z.string().optional(),
   params: z.record(z.number()).optional(),
   beat: z.object({ name: z.string(), at: z.number().optional() }).optional(),
+  sfx: z.array(Sfx).optional(),
+  ambience: Ambience.optional(),            // sticky; null stops it
 }).strict();
 export const Episode = z.object({
   id: z.string(), series: z.string(), title: z.string(), format: z.literal('9:16').default('9:16'),
@@ -27,6 +40,7 @@ export const Episode = z.object({
   defaults: z.object({ set: z.string(), cast: z.array(CastEntry).default([]), params: z.record(z.number()).optional() }),
   // silences (s): between sentences inside a line, after a sentence ending in "..." (a beat), after each line
   timing: z.object({ sentenceGap: z.number().min(0).default(0.45), beatGap: z.number().min(0).default(1.0), lineGap: z.number().min(0).default(0.65) }).strict().default({}),
+  music: Music.optional(),
   lines: z.array(Line).min(1),
 }).strict();
 
@@ -39,6 +53,11 @@ export function validate(ep) {
   if (!parsed.success) return parsed.error.issues.map(i => `${i.path.join('.')}: ${i.message}`);
   const e = parsed.data;
   let set = e.defaults.set, cast = e.defaults.cast;
+  const usesSound = !!e.music || e.lines.some(l => l.sfx?.length || l.ambience);
+  const manifest = usesSound ? loadManifest() : null;
+  if (usesSound && !manifest) errs.push(`sound used but no manifest at ${MANIFEST()} (build the library with tools/sfx-fetch.mjs / sfx-gen.mjs)`);
+  const checkId = (where, id) => { if (manifest && !manifest[id]) errs.push(`${where}: unknown sound id "${id}" (not in manifest)`); };
+  if (e.music) checkId('music', e.music.id);
   e.lines.forEach((ln, i) => {
     const at = `line ${i + 1}`;
     set = ln.set ?? set; cast = ln.cast ?? cast;
@@ -60,6 +79,15 @@ export function validate(ep) {
     for (const p of Object.keys(ln.params ?? {})) if (!m.params.includes(p)) errs.push(`${at}: set "${set}" has no param "${p}"`);
     if (ln.say && ln.speak && sentences(ln.say).length !== sentences(ln.speak).length) errs.push(`${at}: "say" and "speak" must have the same number of sentences`);
     if (ln.stress && ln.say && !ln.say.toLowerCase().includes(ln.stress.toLowerCase())) errs.push(`${at}: stress word "${ln.stress}" is not in the line`);
+    (ln.sfx ?? []).forEach((c, k) => {
+      const w = `${at} sfx ${k + 1}`;
+      checkId(w, c.id);
+      if ([c.at, c.word, c.beat].filter(x => x !== undefined).length > 1) errs.push(`${w}: use only one of at, word, beat`);
+      if (c.word !== undefined && !(ln.say ?? '').split(/\s+/).some(x => norm(x) === norm(c.word))) errs.push(`${w}: word "${c.word}" is not in the line`);
+      if (c.beat !== undefined && !ln.beat) errs.push(`${w}: "beat" needs a line with a beat`);
+      if (c.loop && !c.dur) errs.push(`${w}: loop needs dur`);
+    });
+    if (ln.ambience) checkId(`${at} ambience`, ln.ambience.id);
   });
   return errs;
 }

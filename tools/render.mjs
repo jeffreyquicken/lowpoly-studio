@@ -1,7 +1,7 @@
 // Render stills or the final MP4 of an episode in headless Chromium.
 // Usage: node tools/render.mjs episodes/<id> --stills            one still per line (at the stressed word) + contact sheet
 //        node tools/render.mjs episodes/<id> --stills --times 1.2,5
-//        node tools/render.mjs episodes/<id> --mp4              all frames -> out/<id>.mp4 (with voice)
+//        node tools/render.mjs episodes/<id> --mp4              all frames -> out/<id>.mp4 (audio: mix.wav if present, else voice.wav)
 // Browser: set CHROME to a chrome-headless-shell path, otherwise Playwright's default is used.
 import { createServer } from 'node:http';
 import { readFile, mkdir, writeFile, rm } from 'node:fs/promises';
@@ -62,7 +62,7 @@ export async function mp4(dir) {
   const { page, close } = await openEpisode(dir);
   const { DURATION, FPS } = await page.evaluate(() => ({ DURATION: window.DURATION, FPS: window.FPS }));
   const id = basename(resolve(dir)), outDir = resolve(dir, 'out'); await mkdir(outDir, { recursive: true });
-  const file = `${outDir}/${id}.mp4`, voice = resolve(dir, 'audio', 'voice.wav');
+  const file = `${outDir}/${id}.mp4`, mixed = resolve(dir, 'audio', 'mix.wav'), voice = existsSync(mixed) ? mixed : resolve(dir, 'audio', 'voice.wav');
   if (!existsSync(voice)) throw new Error('no audio/voice.wav: run the voice step first');
   const frames = resolve(dir, 'frames'); await rm(frames, { recursive: true, force: true }); await mkdir(frames, { recursive: true });
   const n = Math.ceil(DURATION * FPS), t0 = Date.now();
