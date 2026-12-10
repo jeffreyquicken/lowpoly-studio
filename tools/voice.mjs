@@ -169,7 +169,7 @@ function makeFromTake(dir, ep, force) {
       parts.push(audio.subarray(Math.round(x.cut * SR), Math.round(x.cutEnd * SR))); t += x.cutEnd - x.cut;
       lines.push({ start: +start.toFixed(3), end: +(x.e + off).toFixed(3), words: x.ws.map(w => ({ w: w.w, s: +(w.s + off).toFixed(3), e: +(w.e + off).toFixed(3) })) });
       const next = ep.lines[i + 1];
-      if (next && !next.say && ln.pauseAfter) { parts.push(new Int16Array(Math.round(SR * ln.pauseAfter))); t += ln.pauseAfter; }
+      if (!next?.say && ln.pauseAfter) { parts.push(new Int16Array(Math.round(SR * ln.pauseAfter))); t += ln.pauseAfter; }   // before a silent line, or an end hold
     } else {
       parts.push(new Int16Array(Math.round(SR * ln.duration))); t += ln.duration;
       lines.push({ start: +start.toFixed(3), end: +t.toFixed(3), words: [] });
