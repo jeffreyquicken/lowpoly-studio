@@ -1,12 +1,14 @@
 // Kitchen: 70s brown tiles, rain on the window, deep fryer, gingham oilcloth, warm pendant lamp.
+// Param `border` (0/1): a language border taped across the table (French left, Flemish right) with salt on the line,
+// pepper and mayonnaise on either side, and a third chair at the left end (anchor `seat-left`). Param `salt` (default 1): 0 = the salt is gone.
 import * as THREE from 'three';
 
 export const meta = {
   name: 'kitchen',
-  anchors: ['seat', 'seat-side', 'stand', 'counter', 'window'],
-  shots: ['wide', 'table', 'banner'],
+  anchors: ['seat', 'seat-side', 'seat-left', 'stand', 'counter', 'window'],
+  shots: ['wide', 'table', 'banner', 'dinner', 'border'],
   beats: [],
-  params: [],
+  params: ['border', 'salt'],
 };
 
 export function build(kit) {
@@ -104,7 +106,32 @@ export function build(kit) {
   const glassPts = [[0, 0], [0.035, 0], [0.035, 0.01], [0.012, 0.02], [0.01, 0.08], [0.045, 0.12], [0.05, 0.17], [0.04, 0.22]].map(([x, y]) => new THREE.Vector2(x, y));
   A(new THREE.LatheGeometry(glassPts, 8), new THREE.MeshLambertMaterial({ color: '#e0a33a', flatShading: true, transparent: true, opacity: 0.9 }), [0.35, TY + 0.025, TZ + 0.05]);
   A(cyl(0.042, 0.04, 0.045, 8), '#fbf6ea', [0.35, TY + 0.24, TZ + 0.05]);
-  A(box(0.42, 0.012, 0.3), texMat(newsTex), [-0.33, TY + 0.03, TZ + 0.1], [0, 0.25, 0]);
+  const news = A(box(0.42, 0.012, 0.3), texMat(newsTex), [-0.33, TY + 0.03, TZ + 0.1], [0, 0.25, 0]);
+  const everyday = [G.children.at(-3), G.children.at(-2), news];   // beer glass, foam, newspaper: hidden at the border dinner
+
+  // language border dinner (param border): tape line, salt on the line, pepper (French side), mayonnaise (Flemish side), third chair
+  const border = group(G, [0, 0, 0]);
+  const B = (geo, m, p, r) => add(geo, m, p, r, undefined, border);
+  B(box(0.035, 0.004, 0.9), '#e8c23a', [0, TY + 0.027, TZ]);
+  B(box(0.035, 0.12, 0.004), '#e8c23a', [0, TY - 0.07, TZ + 0.462]);
+  for (const [x, c] of [[-0.42, '#f4f1ea'], [0.42, '#f4f1ea']]) B(cyl(0.13, 0.11, 0.02, 10), c, [x, TY + 0.035, TZ + 0.05]);   // plates
+  const salt = group(border, [0, TY + 0.025, TZ + 0.18]);
+  add(cyl(0.028, 0.032, 0.1, 7), '#f6f4ee', [0, 0.05, 0], undefined, undefined, salt);
+  add(cyl(0.022, 0.028, 0.025, 7), '#c9cdd1', [0, 0.112, 0], undefined, undefined, salt);
+  const pepper = group(border, [-0.2, TY + 0.025, TZ + 0.3]);
+  add(cyl(0.028, 0.032, 0.1, 7), '#3a3430', [0, 0.05, 0], undefined, undefined, pepper);
+  add(cyl(0.022, 0.028, 0.025, 7), '#c9cdd1', [0, 0.112, 0], undefined, undefined, pepper);
+  const mayo = group(border, [0.2, TY + 0.025, TZ + 0.3]);
+  add(cyl(0.04, 0.045, 0.15, 8), '#f3e7a8', [0, 0.075, 0], undefined, undefined, mayo);
+  add(cyl(0.025, 0.035, 0.03, 8), '#d84a2b', [0, 0.165, 0], undefined, undefined, mayo);
+  add(cyl(0.006, 0.02, 0.04, 6), '#d84a2b', [0, 0.2, 0], undefined, undefined, mayo);
+  add(box(0.06, 0.05, 0.002), '#2e6e46', [0, 0.08, 0.045], undefined, undefined, mayo);
+  const chairLeft = group(G, [0, 0, 0]);
+  { const g = group(chairLeft, [-0.95, 0, 0.35], [0, 90 * DEG, 0]);
+    add(box(0.46, 0.05, 0.44), '#7d5636', [0, 0.47, 0], undefined, undefined, g);
+    for (const [a, b] of [[-0.2, -0.19], [0.2, -0.19], [-0.2, 0.19], [0.2, 0.19]]) add(box(0.04, 0.47, 0.04), '#6b4a30', [a, 0.235, b], undefined, undefined, g);
+    add(box(0.46, 0.5, 0.04), '#7d5636', [0, 0.75, -0.2], undefined, undefined, g);
+    for (const a of [-0.13, 0, 0.13]) add(box(0.06, 0.4, 0.045), '#6a4527', [a, 0.73, -0.19], undefined, undefined, g); }
 
   // lights (inside the set group, so they switch off with the set)
   G.add(new THREE.HemisphereLight('#ffe9c8', '#a08a74', 1.25));
@@ -119,6 +146,7 @@ export function build(kit) {
     anchors: {
       seat: { pos: [0, 0, -0.28], ry: 0, stance: 'sit' },
       'seat-side': { pos: [0.95, 0, 0.35], ry: -90 * DEG, stance: 'sit' },
+      'seat-left': { pos: [-0.95, 0, 0.35], ry: 90 * DEG, stance: 'sit' },   // only has a chair with param border
       stand: { pos: [-1.2, 0, 0.5], ry: 20 * DEG, stance: 'stand' },
       window: { pos: [-1.0, 0, -0.7], ry: 25 * DEG, stance: 'stand' },    // by the window, visible in the wide shot
       counter: { pos: [0.85, 0, -1.05], ry: -20 * DEG, stance: 'stand' },   // in front of the counter, visible in the wide shot
@@ -126,8 +154,14 @@ export function build(kit) {
     shots: {
       wide: { pos: [0.35, 1.55, 3.9], look: [0, 1.05, -0.6], fov: 58 },
       table: { pos: [1.4, 1.5, 2.2], look: [0, 0.95, 0.0], fov: 45 },
+      dinner: { pos: [0, 2.0, 3.6], look: [0, 0.85, 0.15], fov: 66 },   // border dinner: three seats and the taped table
+      border: { pos: [0.05, 1.5, 1.8], look: [0, 0.78, 0.3], fov: 46 },   // the salt on the language border
       banner: { pos: [-0.1, 1.6, 7.6], look: [-0.1, 1.6, -0.6], fov: 25 },   // 16:9 channel banner: heads in the centre band
     },
-    update() {},
+    update(t, params) {
+      const on = (params.border ?? 0) >= 1;
+      border.visible = on; chairLeft.visible = on; everyday.forEach(o => { o.visible = !on; });
+      salt.visible = (params.salt ?? 1) >= 1;
+    },
   };
 }

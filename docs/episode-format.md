@@ -38,7 +38,7 @@
 | `ambience` | yes | `{"id": "room-tone", "gain": -12}` loops under this and following lines until changed; `null` stops it. |
 
 ## Sets
-- **kitchen**: anchors `seat` (sit), `seat-side` (sit), `stand`, `counter` and `window` (stand, both visible in `wide`). Shots `wide`, `table`.
+- **kitchen**: anchors `seat` (sit), `seat-side` (sit), `seat-left` (sit; chair only with `border`), `stand`, `counter` and `window` (stand, both visible in `wide`). Shots `wide`, `table`, `dinner` (all three seats), `border` (salt on the line). Params `border` (1 = language border taped across the table, salt/pepper/mayonnaise, third chair; hides glass and newspaper), `salt` (0 = salt gone).
 - **garden**: anchors `stand`, `by-koterij`. Shots `wide`, `koterij`, `pan-koterij` (pans from the house to the koterij). Beat `bird-plank`. Params `koterij` (1..6), `split` (1 = front painted half white, half brown).
 
 ## Timing

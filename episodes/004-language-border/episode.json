@@ -1,0 +1,192 @@
+{
+  "id": "004-language-border",
+  "series": "dirk",
+  "title": "The language border",
+  "format": "9:16",
+  "voice": {
+    "provider": "say",
+    "voice": "Grandpa (English (UK))",
+    "rate": 150
+  },
+  "defaults": {
+    "set": "kitchen",
+    "cast": [
+      {
+        "id": "jeanluc",
+        "at": "seat-left"
+      },
+      {
+        "id": "dirk",
+        "at": "seat-side"
+      }
+    ],
+    "params": {
+      "border": 1,
+      "salt": 1,
+      "koterij": 5
+    }
+  },
+  "lines": [
+    {
+      "say": "At Christmas, our table has a language border.",
+      "stress": "border.",
+      "speaker": "dirk",
+      "shot": "close",
+      "params": {
+        "border": 1,
+        "salt": 1
+      },
+      "ambience": {
+        "id": "kitchen-room",
+        "gain": -30
+      }
+    },
+    {
+      "say": "Two centimetres to the left, the salt is French. Two centimetres to the right, it is Flemish.",
+      "stress": "Flemish.",
+      "shot": "border",
+      "speaker": "dirk"
+    },
+    {
+      "say": "Jean-Luc wants the salt. I want the salt.",
+      "stress": "I",
+      "cast": [
+        {
+          "id": "jeanluc",
+          "at": "seat-left",
+          "face": "frown"
+        },
+        {
+          "id": "dirk",
+          "at": "seat-side"
+        }
+      ],
+      "shot": "dinner",
+      "pose": "point",
+      "speaker": "dirk"
+    },
+    {
+      "say": "Then my son Kevin came home. He works in Brussels. Something with the EU.",
+      "stress": "EU.",
+      "cast": [
+        {
+          "id": "kevin",
+          "at": "window"
+        }
+      ],
+      "shot": "medium",
+      "speaker": "dirk"
+    },
+    {
+      "say": "Three hours later: a compromise. Jean-Luc gets the pepper. I get the mayonnaise. The salt goes to a working group.",
+      "stress": "working",
+      "cast": [
+        {
+          "id": "jeanluc",
+          "at": "seat-left"
+        },
+        {
+          "id": "kevin",
+          "at": "seat"
+        },
+        {
+          "id": "dirk",
+          "at": "seat-side"
+        }
+      ],
+      "shot": "dinner",
+      "speaker": "dirk"
+    },
+    {
+      "say": "Jean-Luc says he won. I say I won.",
+      "stress": "won.",
+      "params": {
+        "salt": 0
+      },
+      "shot": "medium",
+      "pose": "finger-up",
+      "speaker": "dirk"
+    },
+    {
+      "say": "Nobody has salt.",
+      "stress": "Nobody",
+      "shot": "border",
+      "speaker": "dirk"
+    },
+    {
+      "say": "Kevin got a promotion.",
+      "stress": "promotion.",
+      "cast": [
+        {
+          "id": "kevin",
+          "at": "seat",
+          "face": "happy"
+        }
+      ],
+      "shot": "close",
+      "pauseAfter": 1.0,
+      "speaker": "dirk"
+    },
+    {
+      "say": "Allez.",
+      "speak": "Allay.",
+      "pauseBefore": 0.4,
+      "cast": [
+        {
+          "id": "jeanluc",
+          "at": "seat-left"
+        },
+        {
+          "id": "kevin",
+          "at": "seat"
+        },
+        {
+          "id": "dirk",
+          "at": "seat-side"
+        }
+      ],
+      "shot": "face",
+      "pauseAfter": 0.8,
+      "speaker": "dirk"
+    },
+    {
+      "duration": 4,
+      "set": "garden",
+      "shot": "koterij",
+      "cast": [],
+      "params": {
+        "koterij": 5
+      },
+      "beat": {
+        "name": "bird-plank",
+        "at": 0.2
+      },
+      "ambience": {
+        "id": "garden-birds",
+        "gain": -24
+      },
+      "sfx": [
+        {
+          "id": "bird-flutter",
+          "beat": 0,
+          "gain": -10
+        },
+        {
+          "id": "bird-chirp",
+          "beat": 1.25,
+          "gain": -12
+        },
+        {
+          "id": "plank-thud",
+          "beat": 2.4,
+          "gain": -8
+        }
+      ]
+    }
+  ],
+  "music": {
+    "id": "music-ukulele",
+    "gain": -20,
+    "duck": true
+  }
+}
