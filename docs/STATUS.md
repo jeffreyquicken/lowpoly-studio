@@ -6,6 +6,7 @@ _Last updated: 2026-12-10_
 Episode 1 of Dirk ("Meet Dirk") rendered end to end from `episode.json` with one command, so the format can be tested on TikTok/Reels/Shorts. Done = MP4 that Jeffrey approves.
 
 ## Done (recent)
+- 2026-12-10 Ep 1 on Instagram, 18 h: 19.4k views, 116 follows, skip rate 35%, avg watch 25/47 s, ~38% watch to the end, like spike at the punchline. Lesson: fix the first 3 s, length is fine. `episodes/001-meet-dirk/stats.md`.
 - 2026-12-10 Ep 003 ElevenLabs take (`takes/dirk-003.mp3`, 74/74 words; 'Allez.' added by hand at 33.55 s), end hold 1.0 s before the bird beat, 39.4 s. Stills checked, not watched end to end.
 - 2026-12-10 Ep 002 new ElevenLabs take (`takes/dirk-002-v2.mp3`, 60/63 words aligned, 'Allez.' added by hand at 30.98 s: whisper misses it), re-rendered; end hold after 'Allez.' 2.3 s (`pauseAfter` 1.8 on the last line, now honoured for takes): 34.2 s. Stills checked, not watched end to end.
 - 2026-12-10 Repo is the single home for Dirk: bible -> `docs/bible.md`, profile pictures -> `brand/`, look tests -> `docs/look-test/`; `outbox/dirk` removed (MP4s stay in `episodes/<id>/out/`).
