@@ -6,6 +6,7 @@ _Last updated: 2026-12-10_
 Episode 1 of Dirk ("Meet Dirk") rendered end to end from `episode.json` with one command, so the format can be tested on TikTok/Reels/Shorts. Done = MP4 that Jeffrey approves.
 
 ## Done (recent)
+- 2026-12-10 Ep 002 new ElevenLabs take (`takes/dirk-002-v2.mp3`, 60/63 words aligned, 'Allez.' added by hand at 30.98 s: whisper misses it), re-rendered 32.4 s. Stills checked, not watched end to end.
 - 2026-12-10 Repo is the single home for Dirk: bible -> `docs/bible.md`, profile pictures -> `brand/`, look tests -> `docs/look-test/`; `outbox/dirk` removed (MP4s stay in `episodes/<id>/out/`).
 - 2026-12-10 YouTube banner: episode `format: "16:9"` (2560x1440), kitchen shot `banner`, `episodes/brand-banner` -> `brand/youtube-banner-kitchen.png` (+ `.safe-area.png` with the mobile crop marked; v2: whole cast incl. faces inside the 1546x423 band, Jeffrey found v1 cut off). No text/handle on it yet.
 - 2026-12-09 Episode 004-compromise (koterij painted half white, half brown; "only the bird is happy"): `say` stand-in, stills checked, not watched end to end. Garden param `split`. Needs an ElevenLabs take.
