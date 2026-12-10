@@ -5,7 +5,7 @@
   "format": "9:16",
   "voice": {
     "provider": "take",
-    "take": "takes/dirk-004.mp3"
+    "take": "takes/dirk-004-v2.mp3"
   },
   "defaults": {
     "set": "kitchen",
