@@ -17,8 +17,10 @@ export function serve() {
   const srv = createServer(async (req, res) => {
     const p = resolve(ROOT, '.' + decodeURIComponent(new URL(req.url, 'http://x').pathname));
     if (!p.startsWith(ROOT)) { res.writeHead(403).end(); return; }
-    try { res.writeHead(200, { 'content-type': TYPES[extname(p)] ?? 'application/octet-stream' }).end(await readFile(p)); }
-    catch { res.writeHead(404).end(); }
+    let body;
+    try { body = await readFile(p); }
+    catch { if (!p.endsWith('favicon.ico')) console.log('[serve] 404', relative(ROOT, p)); res.writeHead(404).end(); return; }
+    res.writeHead(200, { 'content-type': TYPES[extname(p)] ?? 'application/octet-stream' }).end(body);
   });
   return new Promise(ok => srv.listen(0, '127.0.0.1', () => ok(srv)));
 }
