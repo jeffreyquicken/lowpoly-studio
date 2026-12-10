@@ -35,7 +35,7 @@ const Line = z.object({
   ambience: Ambience.optional(),            // sticky; null stops it
 }).strict();
 export const Episode = z.object({
-  id: z.string(), series: z.string(), title: z.string(), format: z.literal('9:16').default('9:16'),
+  id: z.string(), series: z.string(), title: z.string(), format: z.enum(['9:16', '16:9']).default('9:16'),
   // provider "take": one recorded/generated take for the whole episode (`take`: path relative to the episode dir), aligned with faster-whisper
   voice: z.object({ provider: z.enum(['say', 'fish', 'take']), voice: z.string().optional(), rate: z.number().optional(), reference: z.string().optional(), take: z.string().optional() }),
   defaults: z.object({ set: z.string(), cast: z.array(CastEntry).default([]), params: z.record(z.number()).optional() }),

@@ -11,6 +11,9 @@
 }
 ```
 
+## format
+`9:16` (default, 1080x1920) or `16:9` (2560x1440, YouTube channel banner: keep faces inside the centre 1546x423 safe area; kitchen shot `banner`). See `episodes/brand-banner`.
+
 ## voice
 - `provider`: `say` (macOS stand-in) or `fish` (Fish Audio, not implemented yet).
 - `provider: "take"` + `take: "takes/<file>.mp3"`: one recorded or ElevenLabs-generated take for all spoken lines, in order. `say` must be what is spoken (captions); `speak` is kept as the TTS text the take was generated from. Word times come from faster-whisper (cached as `takes/<file>.words.json`, commit it; aligner `ASR_PYTHON`, default `/tmp/asr/bin/python`). The take's own pauses are kept: `timing`, `pauseBefore` and `pauseAfter` don't apply, except `pauseAfter` before a silent line. After a new take, re-check `sfx.at` times (word/beat cues move by themselves). `voice`: voice name (say) ; `reference`: voice model id (fish); `rate`: words per minute (say).
@@ -26,7 +29,7 @@
 | `set` | yes | `kitchen`, `garden` (see `sets/*.js` meta). |
 | `cast` | yes | `["dirk"]` or `[{"id": "dirk", "at": "by-koterij"}]`. Without `at`, the n-th cast member gets the set's n-th anchor. `[]` = nobody. A cast entry can set `face` for someone who is not speaking (`{"id": "jeanluc", "at": "seat", "face": "closed"}`). |
 | `speaker` | yes | Who talks (mouth, pose, face). Default: first in cast. A speaker who is not in the cast is a voice-over: nobody's mouth moves and character shots frame the first cast member. |
-| `shot` | | Character shots: `face`, `close`, `medium` (default), `full`. Set shots: per set (`wide`, `table`, `koterij`, `pan-koterij`). |
+| `shot` | | Character shots: `face`, `close`, `medium` (default), `full`. Set shots: per set (`wide`, `table`, `banner`, `koterij`, `pan-koterij`). |
 | `pose` | | `rest` (default), `palms-up`, `shrug`, `point`, `finger-up`, `arms-crossed`, `lean`. Speaker only. |
 | `face` | | `flat` (default), `wide`, `closed`, `side`, `frown`, `happy`. |
 | `params` | yes | Set parameters, e.g. `{"koterij": 4}` (1..6 extensions). |

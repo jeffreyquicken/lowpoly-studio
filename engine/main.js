@@ -6,10 +6,12 @@ import { CHARACTERS, SETS } from './registry.js';
 import { resolveTimeline } from './timeline.js';
 import { drawCaption } from './captions.js';
 
-const W = 1080, H = 1920, FPS = 30;
+const FORMATS = { '9:16': [1080, 1920], '16:9': [2560, 1440] };   // 16:9 = YouTube banner size
+const FPS = 30;
 const qs = new URLSearchParams(location.search);
 const ep = qs.get('ep');
 const episode = await fetch(`/${ep}/episode.json`).then(r => r.json());
+const [W, H] = FORMATS[episode.format ?? '9:16'];
 const timings = await fetch(`/${ep}/timings.json`).then(r => r.json());
 const L = resolveTimeline(episode, timings);
 
@@ -100,7 +102,8 @@ function drawFrame(t) {
   if (!qs.has('nocap')) drawCaption(ctx, W, H, l, t);
 }
 
-const out = document.getElementById('c'), ctx = out.getContext('2d');
+const out = document.getElementById('c'); out.width = W; out.height = H; out.style.aspectRatio = `${W} / ${H}`;
+const ctx = out.getContext('2d');
 Object.assign(window, { drawFrame, DURATION: timings.duration, FPS, LINES: L.map(({ i, start, end, stressT, shot, set, words }) => ({ i, start, end, stressT, shot, set, words: words.length > 0 })) });
 drawFrame(+(qs.get('t') ?? 0));
 window.ready = true;

@@ -4,7 +4,7 @@ import * as THREE from 'three';
 export const meta = {
   name: 'kitchen',
   anchors: ['seat', 'seat-side', 'stand', 'counter', 'window'],
-  shots: ['wide', 'table'],
+  shots: ['wide', 'table', 'banner'],
   beats: [],
   params: [],
 };
@@ -126,6 +126,7 @@ export function build(kit) {
     shots: {
       wide: { pos: [0.35, 1.55, 3.9], look: [0, 1.05, -0.6], fov: 58 },
       table: { pos: [1.4, 1.5, 2.2], look: [0, 0.95, 0.0], fov: 45 },
+      banner: { pos: [-0.1, 1.62, 7.6], look: [-0.1, 1.55, -0.6], fov: 17.5 },   // 16:9 channel banner: heads in the centre band
     },
     update() {},
   };

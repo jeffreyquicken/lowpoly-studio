@@ -1,0 +1,11 @@
+{
+  "id": "brand-banner", "series": "dirk", "title": "YouTube channel banner (2560x1440)", "format": "16:9",
+  "voice": { "provider": "say", "voice": "Grandpa (English (UK))", "rate": 150 },
+  "defaults": { "set": "kitchen", "params": { "koterij": 4 } },
+  "lines": [
+    { "duration": 1.5, "shot": "banner",
+      "cast": [{ "id": "dirk", "at": "seat" }, { "id": "marleen", "at": "counter", "face": "happy" }, { "id": "kevin", "at": "stand" }, { "id": "jeanluc", "at": "seat-side", "face": "closed" }, { "id": "joost", "at": "window" }] },
+    { "duration": 1.5, "shot": "wide", "set": "garden",
+      "cast": [{ "id": "dirk", "at": "stand" }, { "id": "joost", "at": "by-koterij" }] }
+  ]
+}
