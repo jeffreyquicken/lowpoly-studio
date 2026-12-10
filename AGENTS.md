@@ -14,6 +14,7 @@ Deterministic low-poly character episodes for a short-form channel (first series
 - `sets/<id>.js`: export `meta` (anchors, shots, beats, params) + `build(kit)` -> `{group, bg, anchors, shots, update(t, params, beat)}`
 - `episodes/<id>/`: `episode.json` (source), `timings.json` (generated), `audio/` (generated, ignored), `out/` (stills + mp4)
 - `tools/`: `ep.mjs` (all steps), `validate.mjs`, `voice.mjs`, `mix.mjs` (sfx/ambience/music -> `audio/mix.wav`, `out/credits.txt`), `render.mjs`; sound library in `assets/sfx/` (decision 0002)
+- `docs/bible.md`: series bible (cast, tone, episode ideas). `brand/`: channel art (profile pictures, YouTube banner from `episodes/brand-banner`). `docs/look-test/`: early look-test images.
 - `docs/STATUS.md`: current state and next steps. Read first. `docs/episode-format.md`: every episode.json field.
 - `docs/decisions/`: why things are the way they are.
 
