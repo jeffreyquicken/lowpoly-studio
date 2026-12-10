@@ -4,9 +4,8 @@
   "title": "The language border",
   "format": "9:16",
   "voice": {
-    "provider": "say",
-    "voice": "Grandpa (English (UK))",
-    "rate": 150
+    "provider": "take",
+    "take": "takes/dirk-004.mp3"
   },
   "defaults": {
     "set": "kitchen",
@@ -182,11 +181,11 @@
       "stress": "agree.",
       "shot": "close",
       "pose": "finger-up",
-      "pauseAfter": 0.3,
+      "pauseAfter": 0.6,
       "speaker": "dirk"
     },
     {
-      "duration": 2.2,
+      "duration": 2.0,
       "shot": "marleen",
       "speaker": "marleen",
       "cast": [
@@ -200,7 +199,7 @@
     {
       "say": "Allez.",
       "speak": "Allay.",
-      "pauseBefore": 1.0,
+      "pauseBefore": 1.2,
       "shot": "face",
       "cast": [
         {

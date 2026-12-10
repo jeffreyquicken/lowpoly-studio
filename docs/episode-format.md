@@ -16,7 +16,7 @@
 
 ## voice
 - `provider`: `say` (macOS stand-in) or `fish` (Fish Audio, not implemented yet).
-- `provider: "take"` + `take: "takes/<file>.mp3"`: one recorded or ElevenLabs-generated take for all spoken lines, in order. `say` must be what is spoken (captions); `speak` is kept as the TTS text the take was generated from. Word times come from faster-whisper (cached as `takes/<file>.words.json`, commit it; aligner `ASR_PYTHON`, default `/tmp/asr/bin/python`). The take's own pauses are kept: `timing`, `pauseBefore` and `pauseAfter` don't apply, except `pauseAfter` before a silent line or on the last line (end hold). After a new take, re-check `sfx.at` times (word/beat cues move by themselves). `voice`: voice name (say) ; `reference`: voice model id (fish); `rate`: words per minute (say).
+- `provider: "take"` + `take: "takes/<file>.mp3"`: one recorded or ElevenLabs-generated take for all spoken lines, in order. `say` must be what is spoken (captions); `speak` is kept as the TTS text the take was generated from. Word times come from faster-whisper (cached as `takes/<file>.words.json`, commit it; aligner `ASR_PYTHON`, default `/tmp/asr/bin/python`). The take's own pauses are kept: `timing`, `pauseBefore` and `pauseAfter` don't apply, except `pauseAfter` before a silent line or on the last line (end hold). A silent line between two spoken lines (a cutaway) replaces the take's silence there: the take is trimmed after the line before it (then its `pauseAfter`), and the line after it gets its `pauseBefore`. After a new take, re-check `sfx.at` times (word/beat cues move by themselves). `voice`: voice name (say) ; `reference`: voice model id (fish); `rate`: words per minute (say).
 
 ## lines[] (one sentence or beat each)
 | Field | Sticky | Meaning |

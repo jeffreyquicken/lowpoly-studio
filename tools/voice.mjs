@@ -165,10 +165,15 @@ function makeFromTake(dir, ep, force) {
   ep.lines.forEach((ln, i) => {
     const start = t;
     if (ln.say) {
-      const x = span.find(y => y.i === i), off = t - x.cut;
-      parts.push(audio.subarray(Math.round(x.cut * SR), Math.round(x.cutEnd * SR))); t += x.cutEnd - x.cut;
+      const x = span.find(y => y.i === i), next = ep.lines[i + 1];
+      // mid-episode cutaway (a silent line between two spoken lines): the cutaway replaces the take's own silence,
+      // so trim it after the line before, and honour pauseBefore on the line after (e.g. the stare before 'Allez.')
+      const midCut = (j) => !ep.lines[j]?.say && ep.lines[j - 1]?.say && ep.lines[j + 1]?.say;
+      if (i > 0 && midCut(i - 1) && ln.pauseBefore) { parts.push(new Int16Array(Math.round(SR * ln.pauseBefore))); t += ln.pauseBefore; }
+      const cutEnd = midCut(i + 1) ? Math.min(x.cutEnd, x.e + 0.1) : x.cutEnd;
+      const off = t - x.cut;
+      parts.push(audio.subarray(Math.round(x.cut * SR), Math.round(cutEnd * SR))); t += cutEnd - x.cut;
       lines.push({ start: +start.toFixed(3), end: +(x.e + off).toFixed(3), words: x.ws.map(w => ({ w: w.w, s: +(w.s + off).toFixed(3), e: +(w.e + off).toFixed(3) })) });
-      const next = ep.lines[i + 1];
       if (!next?.say && ln.pauseAfter) { parts.push(new Int16Array(Math.round(SR * ln.pauseAfter))); t += ln.pauseAfter; }   // before a silent line, or an end hold
     } else {
       parts.push(new Int16Array(Math.round(SR * ln.duration))); t += ln.duration;
