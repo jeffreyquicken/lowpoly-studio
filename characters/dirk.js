@@ -8,7 +8,7 @@ const SPEC = {
   skin: '#e3b296', skinDark: '#c98f74', shirt: '#a9c3da', vest: '#2f4a3c', vestLine: '#1f3329',
   pants: '#5b5f6a', shoes: '#3b2a20', belly: 0.7, glasses: '#2a2a2a',
   hair: { style: 'bald-rim', color: '#b9b3aa', brow: '#9a948b' },
-  extras: walrusMoustache,
+  extras: (kit, head, rig) => { walrusMoustache(kit, head); phone(kit, rig); },
 };
 
 export function build(kit, stance, seed = 11) { return buildHumanoid(kit, SPEC, stance, seed); }
@@ -26,4 +26,12 @@ function walrusMoustache(kit, head) {
       const st = new THREE.Mesh(kit.box(0.003, 0.022, 0.003), kit.mat(HAIR)); st.position.set(x, y - 0.01, 0.04); st.rotation.z = -0.35 - x * 4; g.add(st);
     }
   }
+}
+
+// Phone (pose `phone`): a dark slab with a lit screen in his right hand, only visible in that pose.
+function phone(kit, rig) {
+  const p = new THREE.Group(); p.position.set(0.0, -0.05, 0.04); p.rotation.set(-0.3, 0, 0);
+  const body = new THREE.Mesh(kit.box(0.075, 0.15, 0.012), kit.mat('#1e1e22')); p.add(body);
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.065, 0.13), new THREE.MeshBasicMaterial({ color: '#cfe3f2' })); screen.position.z = 0.007; p.add(screen);
+  p.visible = false; rig.hold('R', p); rig.poseProps.phone = p;
 }

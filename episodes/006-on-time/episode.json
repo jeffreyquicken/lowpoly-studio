@@ -1,0 +1,70 @@
+{
+  "id": "006-on-time",
+  "series": "dirk",
+  "title": "On time",
+  "format": "9:16",
+  "voice": { "provider": "say", "voice": "Grandpa (English (UK))", "rate": 150 },
+  "defaults": {
+    "set": "platform",
+    "cast": [{ "id": "dirk", "at": "stand" }],
+    "params": { "train": 1, "crowd": 1, "delays": 0 }
+  },
+  "lines": [
+    {
+      "say": "Yesterday my train was on time. Nobody was ready.",
+      "stress": "time.",
+      "shot": "close",
+      "face": "wide",
+      "ambience": { "id": "station-ambience", "gain": -26 }
+    },
+    {
+      "say": "I was still buying a coffee. The conductor was still buying a coffee.",
+      "stress": "conductor",
+      "cast": [{ "id": "dirk", "at": "kiosk" }],
+      "shot": "medium",
+      "pose": "palms-up"
+    },
+    {
+      "say": "Three hundred people on the platform... watching it leave. Like a comet.",
+      "stress": "comet.",
+      "cast": [],
+      "shot": "wide",
+      "beat": { "name": "train-leave", "at": 0.6 },
+      "sfx": [
+        { "id": "train-door", "at": 0.0, "gain": -12 },
+        { "id": "train-depart", "beat": 0.0, "gain": -10, "dur": 6, "fadeIn": 0.4, "fadeOut": 1.5 }
+      ]
+    },
+    {
+      "say": "NMBS sent a message. They apologise for the inconvenience.",
+      "speak": "N, M, B, S sent a message. They apologise for the inconvenience.",
+      "stress": "inconvenience.",
+      "cast": [{ "id": "dirk", "at": "stand" }],
+      "params": { "train": 0 },
+      "shot": "medium",
+      "pose": "phone",
+      "sfx": [{ "id": "ding", "at": 0.1, "gain": -16 }]
+    },
+    {
+      "say": "An investigation is ongoing... It will not happen again.",
+      "stress": "again.",
+      "shot": "close",
+      "pose": "finger-up"
+    },
+    {
+      "say": "Allez.",
+      "speak": "Allay.",
+      "pauseBefore": 1.0,
+      "shot": "face",
+      "pauseAfter": 1.0
+    },
+    {
+      "duration": 3.5,
+      "shot": "board",
+      "cast": [],
+      "beat": { "name": "board-delays", "at": 0.6 },
+      "sfx": [{ "id": "station-chime", "beat": 0.0, "gain": -14 }]
+    }
+  ],
+  "music": { "id": "music-ukulele", "gain": -20, "duck": true }
+}
