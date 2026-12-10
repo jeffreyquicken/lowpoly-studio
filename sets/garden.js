@@ -1,14 +1,15 @@
 // Back garden in the rain: brick row house, terrace, hedge, and Dirk's koterij.
 // Param `koterij` (1..6): every level adds another self-built extension. Param `split` (0/1): the front is painted half white, half brown (the Belgian compromise). Beat `bird-plank`: a bird lands, a plank falls.
+// Param `sheep` (0/1): a black sheep on the grass in front of the koterij. Beat `sheep-look`: it turns its head to the camera. Shot `sheep`.
 import * as THREE from 'three';
 import { smooth, hash } from '../engine/kit.js';
 
 export const meta = {
   name: 'garden',
   anchors: ['stand', 'by-koterij'],
-  shots: ['wide', 'koterij', 'pan-koterij'],
-  beats: ['bird-plank'],
-  params: ['koterij', 'split'],
+  shots: ['wide', 'koterij', 'pan-koterij', 'sheep'],
+  beats: ['bird-plank', 'sheep-look'],
+  params: ['koterij', 'split', 'sheep'],
 };
 
 export function build(kit) {
@@ -95,6 +96,22 @@ export function build(kit) {
   A(new THREE.ConeGeometry(0.02, 0.06, 4), '#e0a020', [0.16, 0.06, 0], [0, 0, -90 * DEG], undefined, bird);
   const wings = [-1, 1].map(s => A(box(0.14, 0.01, 0.1), '#444', [0, 0.02, s * 0.07], undefined, undefined, bird));
 
+  // black sheep (param sheep): fluffy black body, dark face, white eyes that end up looking into the camera
+  const sheep = group(G, [2.35, 0, 2.6], [0, -60 * DEG, 0]);
+  const wool = group(sheep, [0, -0.12, 0]);
+  const WOOL = '#262428', WOOL2 = '#1c1a1e';
+  for (const [x, y, z, r] of [[0, 0.55, 0, 0.26], [0.2, 0.57, 0.05, 0.2], [-0.2, 0.56, -0.03, 0.21], [0.05, 0.7, 0.08, 0.17], [-0.08, 0.68, -0.1, 0.17], [0.1, 0.5, -0.12, 0.17], [-0.1, 0.48, 0.12, 0.17]])
+    A(new THREE.IcosahedronGeometry(r, 0), (x + z) > 0 ? WOOL : WOOL2, [x, y, z], [x * 3, z * 3, 0], undefined, wool);
+  for (const [x, z] of [[0.18, 0.1], [0.18, -0.1], [-0.18, 0.1], [-0.18, -0.1]]) A(box(0.06, 0.24, 0.06), '#141214', [x, 0.12, z], undefined, undefined, sheep);
+  const sheepHead = group(sheep, [0.34, 0.58, 0]);
+  A(new THREE.IcosahedronGeometry(0.13, 0), '#1a181a', [0.07, 0, 0], undefined, [1.25, 0.85, 0.8], sheepHead);       // face
+  A(new THREE.IcosahedronGeometry(0.1, 0), WOOL, [-0.02, 0.09, 0], undefined, [1, 0.7, 1.1], sheepHead);              // wool tuft
+  for (const sz of [-1, 1]) {
+    A(box(0.12, 0.03, 0.06), '#1a181a', [-0.02, 0.02, sz * 0.13], [0, 0, -0.3], undefined, sheepHead);                 // ears
+    A(box(0.012, 0.035, 0.035), '#f2efe6', [0.15, 0.04, sz * 0.05], undefined, undefined, sheepHead);                    // eyes
+    A(box(0.014, 0.016, 0.016), '#000', [0.157, 0.035, sz * 0.05], undefined, undefined, sheepHead);                     // pupils
+  }
+
   // rain: deterministic streaks around the camera area
   const N = 700, rainPos = new Float32Array(N * 6), seeds = [];
   for (let i = 0; i < N; i++) seeds.push([hash(i, 3) * 10 - 4, hash(i, 5) * 6, hash(i, 7) * 9 - 3]);
@@ -119,12 +136,18 @@ export function build(kit) {
     shots: {
       wide: { pos: [0.6, 1.7, 6.4], look: [1.0, 1.4, -1.5], fov: 55 },
       koterij: { pos: [1.2, 1.7, 6.2], look: [2.8, 1.9, -2.0], fov: 44 },
+      sheep: { pos: [1.9, 1.2, 5.6], look: [2.6, 1.4, -0.6], fov: 52 },   // the black sheep, koterij behind it
       'pan-koterij': { over: 0.55, from: { pos: [-1.2, 1.6, 4.2], look: [-1.5, 1.4, -2.5], fov: 48 }, to: { pos: [1.2, 1.6, 4.8], look: [2.4, 1.8, -2.0], fov: 52 } },
     },
     update(t, params, beat) {
       const n = Math.max(1, Math.min(6, Math.round(params.koterij ?? 1)));
       levels.forEach((g, i) => { g.visible = i < n; });
       paint.visible = (params.split ?? 0) >= 1; paint.children[3].visible = n >= 2;
+      sheep.visible = (params.sheep ?? 0) >= 1;
+      // beat sheep-look: grazing (head down), then the head comes up and turns to the camera (0.4..1.2 s); otherwise it looks ahead
+      const st = beat?.name === 'sheep-look' ? beat.t : null;
+      const k = st === null ? 0 : smooth(Math.min(1, Math.max(0, (st - 0.4) / 0.8)));
+      sheepHead.rotation.set(0, -1.05 * k, (st === null ? 0 : -0.55 * (1 - k)) + 0.02 * Math.sin(t * 2));
       for (let i = 0; i < N; i++) {                                   // rain falls 7 m/s, wraps every 6 m
         const [x, y0, z] = seeds[i], y = ((y0 - t * 7) % 6 + 6) % 6;
         rainPos.set([x, y, z, x - 0.02, y + 0.25, z], i * 6);

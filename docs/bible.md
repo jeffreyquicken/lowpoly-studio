@@ -13,6 +13,7 @@ Dirk, 58, Flemish. Company car, a koterij and six governments. He finds everythi
 ## Tone
 - Deadpan inner monologue, straight to camera. Short sentences. Dirk never laughs; the world is absurd, he isn't.
 - Punchline always in the last line, then 1 s of silence + Dirk looking into the camera, then the sign-off: a dry **"Allez."** Always the same word, so it becomes the series' signature. Only swap it when another phrase is itself the joke (e.g. "niks aan te doen" in a tax episode).
+- In a voice take, keep the take's own "Allez." Only when Jeffrey asks, splice in the one from ep 003 (`episodes/003-not-aware/takes/dirk-003.mp3`, 33.45–34.24 s, word at 33.54–34.07): cut the new take just before its own Allez, ffmpeg concat with 20 ms fades, save as `takes/dirk-<nr>-v2.mp3` + a copied `.words.json` with the Allez times fixed (done for ep 004 and 005).
 - Never mean about other groups; the joke is always on Belgium as a system and on Dirk himself.
 
 ## Cast

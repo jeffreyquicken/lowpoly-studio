@@ -1,0 +1,112 @@
+{
+  "id": "005-black-sheep",
+  "series": "dirk",
+  "title": "The black sheep",
+  "format": "9:16",
+  "voice": {
+    "provider": "take",
+    "take": "takes/dirk-005-v2.mp3"
+  },
+  "defaults": {
+    "set": "kitchen",
+    "cast": [
+      {
+        "id": "dirk",
+        "at": "seat"
+      }
+    ],
+    "params": {
+      "koterij": 6
+    }
+  },
+  "lines": [
+    {
+      "say": "The government is still missing ten billion. Every party knows exactly who took it.",
+      "stress": "exactly",
+      "shot": "close",
+      "ambience": {
+        "id": "kitchen-room",
+        "gain": -30
+      }
+    },
+    {
+      "say": "One party says: the self-employed. Villa in Spain, paid by the company.",
+      "stress": "Spain,",
+      "shot": "medium",
+      "pose": "point"
+    },
+    {
+      "say": "Another party says: the unemployed. In a hammock, paid by us.",
+      "stress": "us.",
+      "shot": "table",
+      "pose": "palms-up"
+    },
+    {
+      "say": "Another one says: the pensioners. I am fifty-eight... Soon I am the problem.",
+      "stress": "problem.",
+      "shot": "close",
+      "pose": "shrug"
+    },
+    {
+      "say": "I added them up. Together, that is everybody.",
+      "stress": "everybody.",
+      "shot": "wide",
+      "pose": "finger-up",
+      "sfx": [
+        {
+          "id": "paper-shuffle",
+          "word": "added",
+          "gain": -16
+        }
+      ]
+    },
+    {
+      "say": "So everybody pays. Very simple.",
+      "stress": "simple.",
+      "shot": "medium",
+      "pose": "arms-crossed"
+    },
+    {
+      "say": "But nobody says it on TV... You cannot win an election with that.",
+      "stress": "election",
+      "shot": "close"
+    },
+    {
+      "say": "Allez.",
+      "speak": "Allay.",
+      "pauseBefore": 1.0,
+      "shot": "face",
+      "pauseAfter": 1.0
+    },
+    {
+      "duration": 3.5,
+      "set": "garden",
+      "shot": "sheep",
+      "cast": [],
+      "params": {
+        "koterij": 6,
+        "sheep": 1
+      },
+      "beat": {
+        "name": "sheep-look",
+        "at": 0.2
+      },
+      "ambience": {
+        "id": "garden-birds",
+        "gain": -24
+      },
+      "sfx": [
+        {
+          "id": "sheep-baa",
+          "beat": 1.4,
+          "gain": -10
+        }
+      ]
+    }
+  ],
+  "music": {
+    "id": "music-ukulele",
+    "gain": -20,
+    "duck": true
+  }
+}

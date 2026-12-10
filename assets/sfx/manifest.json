@@ -536,6 +536,30 @@
       "vinyl"
     ]
   },
+  "sheep-baa": {
+    "slug": "sheep-baa",
+    "file": "assets/sfx/sheep-baa.wav",
+    "kind": "sfx",
+    "source": "openverse",
+    "openverse_id": "76ba5f72-d2d7-4e1b-a7d6-42a85cbc05fe",
+    "title": "Sheep baaing 5 - Norwegian sheep expressing itself concisely",
+    "creator": "michaelperfect",
+    "creator_url": "https://freesound.org/people/michaelperfect",
+    "landing_url": "https://freesound.org/people/michaelperfect/sounds/710300",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "duration": 1.83,
+    "tags": [
+      "Sheep",
+      "baa",
+      "baaing",
+      "beh",
+      "ewe",
+      "meh",
+      "mouton"
+    ]
+  },
   "street-distant": {
     "slug": "street-distant",
     "file": "assets/sfx/street-distant.ogg",
