@@ -12,7 +12,7 @@ Deterministic low-poly character episodes for a short-form channel (first series
 - `characters/<id>.js`: a spec for `buildHumanoid` (colours, hair, glasses, cardigan, lips, nose, locked left arm, extras). Export `meta` + `build(kit, stance)`. Cast: `dirk`, `marleen` (cava), `kevin` (suit, EU lanyard, AirPods), `jeanluc` (sports jacket, scarf, cigarette + smoke), `joost` (tall, orange polo, bike helmet, one beer). Props: `rig.hold('L', obj, {upright: true})`; animated bits: `rig.ticks.push(t => …)`; body extras on `rig.torso`.
 - `episodes/test-<name>/`: silent look-test episodes (one still per shot), not for publishing.
 - `sets/<id>.js`: export `meta` (anchors, shots, beats, params) + `build(kit)` -> `{group, bg, anchors, shots, update(t, params, beat)}`
-- `episodes/<id>/`: `episode.json` (source), `timings.json` (generated), `audio/` (generated, ignored), `out/` (stills + mp4)
+- `episodes/<id>/`: `episode.json` (source), `post.md` (caption for all platforms + YouTube title), `timings.json` (generated), `audio/` (generated, ignored), `out/` (stills + mp4)
 - `tools/`: `ep.mjs` (all steps), `validate.mjs`, `voice.mjs`, `mix.mjs` (sfx/ambience/music -> `audio/mix.wav`, `out/credits.txt`), `render.mjs`; sound library in `assets/sfx/` (decision 0002)
 - `docs/bible.md`: series bible (cast, tone, episode ideas). `brand/`: channel art (profile pictures, YouTube banner from `episodes/brand-banner`). `docs/look-test/`: early look-test images.
 - `docs/STATUS.md`: current state and next steps. Read first. `docs/episode-format.md`: every episode.json field.
