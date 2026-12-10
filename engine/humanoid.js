@@ -108,7 +108,8 @@ export function buildHumanoid(kit, spec, stance = 'stand', seed = 1) {
   const _q = new THREE.Quaternion(), _r = new THREE.Quaternion();
   function hold(side, obj, { upright: up = false } = {}) { hands[side].add(obj); if (up) upright.push(obj); return obj; }
   const ticks = [];
-  const rig = { root, head, torso, hands, hold, ticks, stance };
+  const poseProps = {};   // pose name -> prop shown only while the rig is in that pose (e.g. Marleen's pocket salt)
+  const rig = { root, head, torso, hands, hold, ticks, stance, poseProps };
   S.extras?.(kit, head, rig);
 
   // ---------------------------------------------------------------- per-frame update
@@ -149,6 +150,7 @@ export function buildHumanoid(kit, spec, stance = 'stand', seed = 1) {
     mouth.rotation.z = (sm[1] - sm[0]) * 0.12;
     corners.forEach((c, i) => { c.visible = sm[i] > 0; c.position.y = -0.106 + 0.004 + 0.006 * sm[i]; });
     head.rotation.z += f.tilt ?? 0;
+    for (const [name, o] of Object.entries(poseProps)) o.visible = st.to === name && k > 0.4;
     for (const f of ticks) f(t);
     if (upright.length) {
       root.updateWorldMatrix(true, true); root.getWorldQuaternion(_r);

@@ -38,4 +38,15 @@ function extras(kit, head, rig) {
   const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.012, 0.13, 8, 1, true), clear); bowl.position.y = 0.07; glass.add(bowl);
   const cava = new THREE.Mesh(new THREE.CylinderGeometry(0.021, 0.011, 0.09, 8), mat('#f2d779')); cava.position.y = 0.05; glass.add(cava);
   rig.hold('L', glass, { upright: true });
+  // pocket salt (pose `shake`): a small salt shaker upside down in her right hand, shaken over the plate
+  const salt = new THREE.Group(); salt.position.set(0, -0.06, 0.03); salt.scale.setScalar(1.3);
+  const shake = new THREE.Group(); salt.add(shake);
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.028, 0.09, 7), mat('#f6f4ee')); shake.add(body);
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.019, 0.024, 0.025, 7), mat('#b56a8f')); cap.position.y = -0.055; shake.add(cap);   // plum cap, matches her cardigan
+  salt.visible = false; rig.hold('R', salt, { upright: true }); rig.poseProps.shake = salt;   // upright = character frame
+  const grains = Array.from({ length: 8 }, () => { const g = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.006, 0.006), mat('#ffffff')); salt.add(g); return g; });
+  rig.ticks.push(t => {
+    shake.rotation.set(0.35 * Math.sin(t * 38), 0, 0.2);
+    grains.forEach((g, i) => { const u = (t * 2.2 + i / grains.length) % 1; g.position.set(0.012 * Math.sin(i * 2.4), -0.07 - u * 0.12, 0.012 * Math.cos(i * 1.7)); });   // salt falling from the cap
+  });   // cap down, shaking
 }

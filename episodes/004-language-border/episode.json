@@ -16,6 +16,10 @@
         "at": "seat-left"
       },
       {
+        "id": "marleen",
+        "at": "seat"
+      },
+      {
         "id": "dirk",
         "at": "seat-side"
       }
@@ -23,33 +27,31 @@
     "params": {
       "border": 1,
       "salt": 1,
+      "salts": 0,
       "koterij": 5
     }
   },
   "lines": [
     {
-      "say": "At Christmas, our table has a language border.",
-      "stress": "border.",
-      "speaker": "dirk",
+      "say": "At our Christmas table, the salt needs a translator.",
+      "stress": "translator.",
       "shot": "close",
-      "params": {
-        "border": 1,
-        "salt": 1
-      },
+      "speaker": "dirk",
       "ambience": {
         "id": "kitchen-room",
         "gain": -30
       }
     },
     {
-      "say": "Two centimetres to the left, the salt is French. Two centimetres to the right, it is Flemish.",
-      "stress": "Flemish.",
+      "say": "There is tape on the table. Left is French. Right is Flemish. The salt stands exactly on the tape.",
+      "stress": "exactly",
       "shot": "border",
       "speaker": "dirk"
     },
     {
-      "say": "Jean-Luc wants the salt. I want the salt.",
-      "stress": "I",
+      "say": "Jean-Luc asks for the salt in French. I don't understand. I ask in Flemish. He doesn't understand.",
+      "stress": "doesn't",
+      "shot": "dinner",
       "cast": [
         {
           "id": "jeanluc",
@@ -57,36 +59,61 @@
           "face": "frown"
         },
         {
+          "id": "marleen",
+          "at": "seat"
+        },
+        {
           "id": "dirk",
           "at": "seat-side"
         }
       ],
-      "shot": "dinner",
-      "pose": "point",
+      "pose": "palms-up",
       "speaker": "dirk"
     },
     {
-      "say": "Then my son Kevin came home. He works in Brussels. Something with the EU.",
-      "stress": "EU.",
+      "say": "Thirty-one years. Very good relationship.",
+      "stress": "good",
+      "shot": "close",
+      "cast": [
+        {
+          "id": "jeanluc",
+          "at": "seat-left"
+        },
+        {
+          "id": "marleen",
+          "at": "seat"
+        },
+        {
+          "id": "dirk",
+          "at": "seat-side"
+        }
+      ],
+      "pose": "finger-up",
+      "speaker": "dirk"
+    },
+    {
+      "say": "Then Kevin came home. He works for the EU. Nobody knows what he does.",
+      "stress": "Nobody",
+      "shot": "medium",
       "cast": [
         {
           "id": "kevin",
           "at": "window"
         }
       ],
-      "shot": "medium",
       "speaker": "dirk"
     },
     {
-      "say": "Three hours later: a compromise. Jean-Luc gets the pepper. I get the mayonnaise. The salt goes to a working group.",
-      "stress": "working",
+      "say": "His compromise: a Flemish salt.",
+      "stress": "Flemish",
+      "shot": "salts",
       "cast": [
         {
           "id": "jeanluc",
           "at": "seat-left"
         },
         {
-          "id": "kevin",
+          "id": "marleen",
           "at": "seat"
         },
         {
@@ -94,50 +121,94 @@
           "at": "seat-side"
         }
       ],
-      "shot": "dinner",
-      "speaker": "dirk"
-    },
-    {
-      "say": "Jean-Luc says he won. I say I won.",
-      "stress": "won.",
       "params": {
-        "salt": 0
+        "salts": 1
       },
-      "shot": "medium",
+      "pauseAfter": 0.3,
+      "speaker": "dirk",
+      "sfx": [
+        {
+          "id": "glass-clink",
+          "at": 0,
+          "gain": -22
+        }
+      ]
+    },
+    {
+      "say": "A French salt.",
+      "stress": "French",
+      "shot": "salts",
+      "params": {
+        "salts": 2
+      },
+      "pauseAfter": 0.3,
+      "speaker": "dirk",
+      "sfx": [
+        {
+          "id": "glass-clink",
+          "at": 0,
+          "gain": -22
+        }
+      ]
+    },
+    {
+      "say": "A Brussels salt, bilingual.",
+      "stress": "bilingual.",
+      "shot": "salts",
+      "params": {
+        "salts": 3
+      },
+      "pauseAfter": 0.3,
+      "speaker": "dirk",
+      "sfx": [
+        {
+          "id": "glass-clink",
+          "at": 0,
+          "gain": -22
+        }
+      ]
+    },
+    {
+      "say": "And a very small salt for the Germans.",
+      "stress": "small",
+      "shot": "salts",
+      "params": {
+        "salts": 4
+      },
+      "speaker": "dirk"
+    },
+    {
+      "say": "Now we have four salts... and you may only use one if the other three agree.",
+      "stress": "agree.",
+      "shot": "close",
       "pose": "finger-up",
+      "pauseAfter": 0.3,
       "speaker": "dirk"
     },
     {
-      "say": "Nobody has salt.",
-      "stress": "Nobody",
-      "shot": "border",
-      "speaker": "dirk"
-    },
-    {
-      "say": "Kevin got a promotion.",
-      "stress": "promotion.",
+      "duration": 2.2,
+      "shot": "marleen",
+      "speaker": "marleen",
       "cast": [
         {
-          "id": "kevin",
-          "at": "seat",
-          "face": "smug"
+          "id": "marleen",
+          "at": "seat"
         }
       ],
-      "shot": "close",
-      "pauseAfter": 1.0,
-      "speaker": "dirk"
+      "pose": "shake"
     },
     {
       "say": "Allez.",
       "speak": "Allay.",
-      "pauseBefore": 0.4,
+      "pauseBefore": 1.0,
+      "shot": "face",
       "cast": [
         {
           "id": "jeanluc",
           "at": "seat-left"
         },
         {
-          "id": "kevin",
+          "id": "marleen",
           "at": "seat"
         },
         {
@@ -145,9 +216,8 @@
           "at": "seat-side"
         }
       ],
-      "shot": "face",
-      "pauseAfter": 0.8,
-      "speaker": "dirk"
+      "speaker": "dirk",
+      "pauseAfter": 0.8
     },
     {
       "duration": 4,

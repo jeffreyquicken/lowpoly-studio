@@ -1,11 +1,11 @@
 # Post: 004-language-border
 
 **Caption** (Instagram = YouTube description = TikTok):
-Three hours of talks. Nobody has salt. Everybody won 🇧🇪
+Four salts. One table. Zero salt 🇧🇪
 
 #belgium #belgianhumor #dadjokes #animation #compromise
 
 **Pinned comment** (Instagram):
-French side or Flemish side: where do you sit? 🇧🇪
+Who gets the very small salt at your table? 🇧🇪
 
-**YouTube title:** Our Christmas table has a language border
+**YouTube title:** At our Christmas table, the salt needs a translator

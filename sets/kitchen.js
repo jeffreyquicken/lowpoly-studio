@@ -1,14 +1,15 @@
 // Kitchen: 70s brown tiles, rain on the window, deep fryer, gingham oilcloth, warm pendant lamp.
 // Param `border` (0/1): a language border taped across the table (French left, Flemish right) with salt on the line,
 // pepper and mayonnaise on either side, and a third chair at the left end (anchor `seat-left`). Param `salt` (default 1): 0 = the salt is gone.
+// Param `salts` (0..4): Kevin's compromise replaces the salt: 1 Flemish, 2 + French, 3 + Brussels (on the tape), 4 + a tiny German one. Shot `salts`: static close-up of them.
 import * as THREE from 'three';
 
 export const meta = {
   name: 'kitchen',
   anchors: ['seat', 'seat-side', 'seat-left', 'stand', 'counter', 'window'],
-  shots: ['wide', 'table', 'banner', 'dinner', 'border'],
+  shots: ['wide', 'table', 'banner', 'dinner', 'border', 'salts', 'marleen'],
   beats: [],
-  params: ['border', 'salt'],
+  params: ['border', 'salt', 'salts'],
 };
 
 export function build(kit) {
@@ -126,6 +127,14 @@ export function build(kit) {
   add(cyl(0.025, 0.035, 0.03, 8), '#d84a2b', [0, 0.165, 0], undefined, undefined, mayo);
   add(cyl(0.006, 0.02, 0.04, 6), '#d84a2b', [0, 0.2, 0], undefined, undefined, mayo);
   add(box(0.06, 0.05, 0.002), '#2e6e46', [0, 0.08, 0.045], undefined, undefined, mayo);
+  // Kevin's compromise (param salts): four salt shakers, cap colour per community, the German one tiny
+  const shaker = (x, z, cap, s) => { const g = group(border, [x, TY + 0.025, z]); g.scale.setScalar(s);
+    add(cyl(0.028, 0.032, 0.1, 7), '#f6f4ee', [0, 0.05, 0], undefined, undefined, g);
+    add(cyl(0.022, 0.028, 0.03, 7), cap, [0, 0.115, 0], undefined, undefined, g); return g; };
+  const salts = [shaker(0.09, TZ + 0.16, '#f2c230', 1), shaker(-0.09, TZ + 0.16, '#d8342b', 1), shaker(0, TZ + 0.05, '#2f5fb3', 1), shaker(0.17, TZ + 0.06, '#2b2b2b', 0.4)];
+  // Marleen's plate at the far end (anchor seat), with potatoes
+  B(cyl(0.13, 0.11, 0.02, 10), '#f4f1ea', [0, TY + 0.035, TZ - 0.27]);
+  for (const [x, z] of [[-0.04, -0.29], [0.035, -0.3], [0, -0.24], [0.05, -0.24]]) B(new THREE.IcosahedronGeometry(0.03, 0), '#e2c05a', [x, TY + 0.06, TZ + z]);
   const chairLeft = group(G, [0, 0, 0]);
   { const g = group(chairLeft, [-0.95, 0, 0.35], [0, 90 * DEG, 0]);
     add(box(0.46, 0.05, 0.44), '#7d5636', [0, 0.47, 0], undefined, undefined, g);
@@ -156,12 +165,17 @@ export function build(kit) {
       table: { pos: [1.4, 1.5, 2.2], look: [0, 0.95, 0.0], fov: 45 },
       dinner: { pos: [0, 2.0, 3.6], look: [0, 0.85, 0.15], fov: 66 },   // border dinner: three seats and the taped table
       border: { pos: [0.05, 1.5, 1.8], look: [0, 0.78, 0.3], fov: 46 },   // the salt on the language border
+      salts: { from: { pos: [0.08, 1.3, 1.55], look: [0.06, 0.8, 0.25], fov: 40 }, to: { pos: [0.08, 1.3, 1.55], look: [0.06, 0.8, 0.25], fov: 40 } },
+      marleen: { pos: [-0.05, 1.55, 0.95], look: [-0.03, 0.9, -0.12], fov: 50 },   // Marleen at the far seat, her hands and plate   // static, so the shakers pop in without a jump between lines
       banner: { pos: [-0.1, 1.6, 7.6], look: [-0.1, 1.6, -0.6], fov: 25 },   // 16:9 channel banner: heads in the centre band
     },
     update(t, params) {
       const on = (params.border ?? 0) >= 1;
       border.visible = on; chairLeft.visible = on; everyday.forEach(o => { o.visible = !on; });
-      salt.visible = (params.salt ?? 1) >= 1;
+      const n = params.salts ?? 0;
+      salt.visible = (params.salt ?? 1) >= 1 && n === 0;
+      salts.forEach((s, i) => { s.visible = n > i; });
+      pepper.visible = mayo.visible = n === 0;   // the compromise replaces the whole condiment question
     },
   };
 }

@@ -30,7 +30,7 @@
 | `cast` | yes | `["dirk"]` or `[{"id": "dirk", "at": "by-koterij"}]`. Without `at`, the n-th cast member gets the set's n-th anchor. `[]` = nobody. A cast entry can set `face` for someone who is not speaking (`{"id": "jeanluc", "at": "seat", "face": "closed"}`). |
 | `speaker` | yes | Who talks (mouth, pose, face). Default: first in cast. A speaker who is not in the cast is a voice-over: nobody's mouth moves and character shots frame the first cast member. |
 | `shot` | | Character shots: `face`, `close`, `medium` (default), `full`. Set shots: per set (`wide`, `table`, `banner`, `koterij`, `pan-koterij`). |
-| `pose` | | `rest` (default), `palms-up`, `shrug`, `point`, `finger-up`, `arms-crossed`, `lean`. Speaker only. |
+| `pose` | | `rest` (default), `palms-up`, `shrug`, `point`, `finger-up`, `arms-crossed`, `lean`, `shake` (salting a plate; Marleen shows her pocket salt). Speaker only, also on a silent line (`speaker` + `duration`). |
 | `face` | | `flat` (default), `wide`, `closed`, `side`, `frown`, `happy`, `smug` (half-lidded, lopsided grin, one brow up). |
 | `params` | yes | Set parameters, e.g. `{"koterij": 4}` (1..6 extensions). |
 | `beat` | | Set animation: `{"name": "bird-plank", "at": 0.2}` (seconds after line start). |
@@ -38,7 +38,7 @@
 | `ambience` | yes | `{"id": "room-tone", "gain": -12}` loops under this and following lines until changed; `null` stops it. |
 
 ## Sets
-- **kitchen**: anchors `seat` (sit), `seat-side` (sit), `seat-left` (sit; chair only with `border`), `stand`, `counter` and `window` (stand, both visible in `wide`). Shots `wide`, `table`, `dinner` (all three seats), `border` (salt on the line). Params `border` (1 = language border taped across the table, salt/pepper/mayonnaise, third chair; hides glass and newspaper), `salt` (0 = salt gone).
+- **kitchen**: anchors `seat` (sit), `seat-side` (sit), `seat-left` (sit; chair only with `border`), `stand`, `counter` and `window` (stand, both visible in `wide`). Shots `wide`, `table`, `dinner` (all three seats), `border` (salt on the line), `salts` (static close-up of the compromise salts, no jump between lines), `marleen` (her hands and plate at `seat`). Params `border` (1 = language border taped across the table, salt/pepper/mayonnaise, third chair; hides glass and newspaper), `salt` (0 = salt gone), `salts` (0..4: Kevin's compromise replaces salt, pepper and mayonnaise: Flemish, + French, + Brussels on the tape, + a tiny German one). With `border` there is a plate with potatoes at `seat`.
 - **garden**: anchors `stand`, `by-koterij`. Shots `wide`, `koterij`, `pan-koterij` (pans from the house to the koterij). Beat `bird-plank`. Params `koterij` (1..6), `split` (1 = front painted half white, half brown).
 
 ## Timing
