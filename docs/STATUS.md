@@ -38,7 +38,7 @@ Episode 1 of Dirk ("Meet Dirk") rendered end to end from `episode.json` with one
 2. Lip sync and acting: mouth is a loudness envelope; consider visemes once the real voice is in.
 3. Word timing: proportional estimate now; switch to faster-whisper alignment when the real voice is in.
 4. Episodes 2–5 as a batch (Marleen approved; Kevin, Jean-Luc, Joost waiting for Jeffrey's OK). Every character needs its own voice (Fish); Jean-Luc speaks French.
-5. GitHub remote once Jeffrey creates the repo.
+5. ~~GitHub remote~~ done 2026-12-10: github.com/jeffreyquicken/lowpoly-studio (main). Renders in `episodes/*/out/` are committed (~20-25 MB per MP4 render); consider Git LFS or ignoring MP4s if the repo grows past ~1 GB.
 
 ## Blocked / waiting on
 - Fish Audio API key: Jeffrey.
