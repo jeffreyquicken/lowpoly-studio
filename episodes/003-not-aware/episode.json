@@ -4,9 +4,8 @@
   "title": "I was not aware",
   "format": "9:16",
   "voice": {
-    "provider": "say",
-    "voice": "Grandpa (English (UK))",
-    "rate": 150
+    "provider": "take",
+    "take": "takes/dirk-003.mp3"
   },
   "defaults": {
     "set": "kitchen",
@@ -113,7 +112,7 @@
         }
       ],
       "shot": "face",
-      "pauseAfter": 0.6
+      "pauseAfter": 1.0
     },
     {
       "duration": 3.5,
