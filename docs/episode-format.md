@@ -31,7 +31,7 @@
 | `speaker` | yes | Who talks (mouth, pose, face). Default: first in cast. A speaker who is not in the cast is a voice-over: nobody's mouth moves and character shots frame the first cast member. |
 | `shot` | | Character shots: `face`, `close`, `medium` (default), `full`. Set shots: per set (`wide`, `table`, `banner`, `koterij`, `pan-koterij`). |
 | `pose` | | `rest` (default), `palms-up`, `shrug`, `point`, `finger-up`, `arms-crossed`, `lean`. Speaker only. |
-| `face` | | `flat` (default), `wide`, `closed`, `side`, `frown`, `happy`. |
+| `face` | | `flat` (default), `wide`, `closed`, `side`, `frown`, `happy`, `smug` (half-lidded, lopsided grin, one brow up). |
 | `params` | yes | Set parameters, e.g. `{"koterij": 4}` (1..6 extensions). |
 | `beat` | | Set animation: `{"name": "bird-plank", "at": 0.2}` (seconds after line start). |
 | `sfx` | | Sound effects on this line, see Sound. |
