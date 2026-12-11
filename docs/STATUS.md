@@ -1,11 +1,12 @@
 # Status
 
-_Last updated: 2026-12-10_
+_Last updated: 2026-12-11_
 
 ## Goal (current phase)
 Episode 1 of Dirk ("Meet Dirk") rendered end to end from `episode.json` with one command, so the format can be tested on TikTok/Reels/Shorts. Done = MP4 that Jeffrey approves.
 
 ## Done (recent)
+- 2026-12-11 `post.md` is now a full posting kit (status, video, cover, captions per platform, pinned comment, after-posting checklist) for eps 1-6; new `tools/cover.mjs` renders `out/cover.png` (frame + hook text at 22% height, caption style). Covers made for eps 1-6 (1-2 as a fix for the identical TikTok grid). Posting: daily 18:30 (Todoist). Ep 6 still on the `say` stand-in.
 - 2026-12-10 Ep 006-on-time (NMBS: the train is on time, nobody was ready, NMBS apologises) built and rendered with the `say` stand-in: 34.4 s (expect ~28 s with a take). New set `platform` (canopy, track, generic train with beat `train-leave`, departure board with param `delays` + beat `board-delays`, coffee kiosk, deterministic crowd), pose `phone` + Dirk's phone prop. New sfx (CC0): `station-ambience` (Liège-Guillemins), `train-depart`, `train-door`, `station-chime`. `script.md`, `elevenlabs.md`, `post.md` written. Stills checked, not watched end to end, sounds not listened to. Needs Jeffrey's ElevenLabs take.
 - 2026-12-10 Ep 005-black-sheep built and rendered with Jeffrey's ElevenLabs take (he says "still missing": added to the caption; "fifty-eight" spoken as 58, interpolated), Allez spliced from ep 003 on his request (`takes/dirk-005-v2.mp3`). 43.2 s, sent on Telegram. Garden: param `sheep`, beat `sheep-look` (head comes up and turns to the camera), shot `sheep` (koterij 6 behind). New sfx `sheep-baa` (CC0). `post.md` written. Stills checked, not watched end to end.
 - 2026-12-10 Ep 004 'Allez.' replaced by the one from ep 003 (Jeffrey didn't like the ep 4 one): `takes/dirk-004-v2.mp3` = dirk-004 up to 45.70 s + dirk-003 33.45-34.24 s (Allez 33.54-34.07, similar level), words.json copied with Allez at 45.79-46.32. 54.2 s, sent on Telegram. Reusable trick: splice a good 'Allez.' from another take.
