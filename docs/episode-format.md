@@ -26,7 +26,7 @@
 | `duration` | | Silent line length in seconds (for end beats, reaction shots). |
 | `pauseBefore` / `pauseAfter` | | Silence around the line (s). The shot cuts in at the start of `pauseBefore` (cut, beat, then the words). Default after: `timing.lineGap`. |
 | `stress` | | The word that lands: caption turns yellow, pose lands, head nods. Must be in `say` (with punctuation as written). |
-| `set` | yes | `kitchen`, `garden`, `platform` (see `sets/*.js` meta). |
+| `set` | yes | `kitchen`, `garden`, `platform`, `frituur` (see `sets/*.js` meta). |
 | `cast` | yes | `["dirk"]` or `[{"id": "dirk", "at": "by-koterij"}]`. Without `at`, the n-th cast member gets the set's n-th anchor. `[]` = nobody. A cast entry can set `face` for someone who is not speaking (`{"id": "jeanluc", "at": "seat", "face": "closed"}`). |
 | `speaker` | yes | Who talks (mouth, pose, face). Default: first in cast. A speaker who is not in the cast is a voice-over: nobody's mouth moves and character shots frame the first cast member. |
 | `shot` | | Character shots: `face`, `close`, `medium` (default), `full`. Set shots: per set (`wide`, `table`, `banner`, `koterij`, `pan-koterij`). |
@@ -39,8 +39,9 @@
 
 ## Sets
 - **kitchen**: anchors `seat` (sit), `seat-side` (sit), `seat-left` (sit; chair only with `border`), `stand`, `counter` and `window` (stand, both visible in `wide`). Shots `wide`, `table`, `dinner` (all three seats), `border` (salt on the line), `salts` (static close-up of the compromise salts, no jump between lines), `marleen` (her hands and plate at `seat`). Params `border` (1 = language border taped across the table, salt/pepper/mayonnaise, third chair; hides glass and newspaper), `salt` (0 = salt gone), `salts` (0..4: Kevin's compromise replaces salt, pepper and mayonnaise: Flemish, + French, + Brussels on the tape, + a tiny German one). With `border` there is a plate with potatoes at `seat`.
-- **garden**: anchors `stand`, `by-koterij`. Shots `wide`, `koterij`, `pan-koterij` (pans from the house to the koterij). Beat `bird-plank`. Params `koterij` (1..6), `split` (1 = front painted half white, half brown).
+- **garden**: anchors `stand`, `by-koterij`. Shots `wide`, `koterij`, `pan-koterij` (pans from the house to the koterij). Beat `bird-plank`. Params `koterij` (1..6), `split` (1 = front painted half white, half brown), `sheep`, `spain` (1 = small Spanish flag on the level-3 roof, left of the tower; needs koterij 6).
 - **platform**: train platform under a canopy (generic train, no real livery). Anchors `stand` (clear camera line in front), `kiosk` (coffee kiosk). Shots `wide` (behind the crowd along the platform, train on the right), `leave` (low from the edge), `board` (departure board), `kiosk`. Params `train` (0/1), `crowd` (0/1), `delays` (0..3 on the board). Beats `train-leave` (accelerates out to the left, gone in ~4 s; crowd heads follow), `board-delays` (delays tick up every 0.9 s, Leuven ends up cancelled).
+- **frituur**: inside a frituur, customer side (no real shop or brand): steel counter, fryers, sauce board (32 sauces), price board, a cone of fries with mayonnaise. Anchors `front` (Dirk facing the camera, counter and board behind him), `order` (at the counter, back to the camera), `fryer` (behind the counter, left; use for the `frietman`). Shots `wide`, `board` (the whole sauce board), `counter`, `stare` (from behind the counter: Dirk at `order` with the queue fanned out behind him). Param `queue` (0/1; set 0 for character shots at `front`, the queue stands where that camera is). Beat `stare` (the queue looks up from their phones at Dirk in 0.4 s).
 
 ## Timing
 Each sentence is synthesised on its own and joined with our own silences, so comic timing is in the JSON, not up to the TTS:

@@ -1,5 +1,6 @@
 // Back garden in the rain: brick row house, terrace, hedge, and Dirk's koterij.
 // Param `koterij` (1..6): every level adds another self-built extension. Param `split` (0/1): the front is painted half white, half brown (the Belgian compromise). Beat `bird-plank`: a bird lands, a plank falls.
+// Param `spain` (0/1): a small Spanish flag on the level-3 roof, left of the tower (needs koterij 6), flapping.
 // Param `sheep` (0/1): a black sheep on the grass in front of the koterij. Beat `sheep-look`: it turns its head to the camera. Shot `sheep`.
 import * as THREE from 'three';
 import { smooth, hash } from '../engine/kit.js';
@@ -9,7 +10,7 @@ export const meta = {
   anchors: ['stand', 'by-koterij'],
   shots: ['wide', 'koterij', 'pan-koterij', 'sheep'],
   beats: ['bird-plank', 'sheep-look'],
-  params: ['koterij', 'split', 'sheep'],
+  params: ['koterij', 'split', 'sheep', 'spain'],
 };
 
 export function build(kit) {
@@ -89,6 +90,11 @@ export function build(kit) {
   A(box(0.7, 0.9, 0.7), texMat(plankTex('#e2d6b4', '#bfb293')), [-0.2, 3.8, -0.1], undefined, undefined, L6);
   A(new THREE.ConeGeometry(0.6, 0.6, 4), '#8a3f2b', [-0.2, 4.55, -0.1], [0, 45 * DEG, 0], undefined, L6);
 
+  // Spanish flag on the tower (param spain): pole + red-yellow-red cloth that flaps
+  const spain = group(G, [1.85, 3.3, -1.65]);   // front-left corner of the level-3 roof, left of the tower
+  A(cyl(0.012, 0.012, 0.75, 4), '#ddd', [0, 0.37, 0], undefined, undefined, spain);
+  const cloth = group(spain, [0, 0.62, 0]);
+  [['#c60b1e', 0.07], ['#ffc400', 0.0], ['#c60b1e', -0.07]].forEach(([c, y], i) => A(box(0.42, i === 1 ? 0.09 : 0.05, 0.01), c, [-0.22, y, 0], undefined, undefined, cloth));
   // bird (for the bird-plank beat)
   const bird = group(G);
   A(new THREE.IcosahedronGeometry(0.09, 0), '#3a3a3a', [0, 0, 0], undefined, [1.3, 1, 1], bird);
@@ -144,6 +150,8 @@ export function build(kit) {
       levels.forEach((g, i) => { g.visible = i < n; });
       paint.visible = (params.split ?? 0) >= 1; paint.children[3].visible = n >= 2;
       sheep.visible = (params.sheep ?? 0) >= 1;
+      spain.visible = (params.spain ?? 0) >= 1 && n >= 6;
+      cloth.rotation.y = 0.25 * Math.sin(t * 5.5) - 0.3; cloth.rotation.z = 0.04 * Math.sin(t * 7.1);
       // beat sheep-look: grazing (head down), then the head comes up and turns to the camera (0.4..1.2 s); otherwise it looks ahead
       const st = beat?.name === 'sheep-look' ? beat.t : null;
       const k = st === null ? 0 : smooth(Math.min(1, Math.max(0, (st - 0.4) / 0.8)));

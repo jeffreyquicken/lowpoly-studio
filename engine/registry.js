@@ -4,11 +4,13 @@ import * as marleen from '../characters/marleen.js';
 import * as kevin from '../characters/kevin.js';
 import * as jeanluc from '../characters/jeanluc.js';
 import * as joost from '../characters/joost.js';
+import * as frietman from '../characters/frietman.js';
 import * as kitchen from '../sets/kitchen.js';
 import * as garden from '../sets/garden.js';
 import * as platform from '../sets/platform.js';
+import * as frituur from '../sets/frituur.js';
 
-export const CHARACTERS = { dirk, marleen, kevin, jeanluc, joost };
-export const SETS = { kitchen, garden, platform };
+export const CHARACTERS = { dirk, marleen, kevin, jeanluc, joost, frietman };
+export const SETS = { kitchen, garden, platform, frituur };
 // Character-relative shots (computed from the speaker's head), available in every set.
 export const CHAR_SHOTS = ['face', 'close', 'medium', 'full'];

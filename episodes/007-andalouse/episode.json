@@ -1,0 +1,187 @@
+{
+  "id": "007-andalouse",
+  "series": "dirk",
+  "title": "Andalouse",
+  "format": "9:16",
+  "voice": {
+    "provider": "say",
+    "voice": "Grandpa (English (UK))",
+    "rate": 150
+  },
+  "defaults": {
+    "set": "frituur",
+    "cast": [
+      {
+        "id": "dirk",
+        "at": "front"
+      },
+      {
+        "id": "frietman",
+        "at": "fryer"
+      }
+    ],
+    "params": {
+      "queue": 0,
+      "koterij": 6
+    }
+  },
+  "timing": {
+    "sentenceGap": 0.45,
+    "beatGap": 1.0,
+    "lineGap": 0.65
+  },
+  "lines": [
+    {
+      "say": "At the frietkot, you get four seconds to choose a sauce. There are thirty-two sauces.",
+      "speak": "At the freetkot, you get four seconds to choose a sauce. There are thirty-two sauces.",
+      "stress": "thirty-two",
+      "shot": "close",
+      "ambience": {
+        "id": "frituur-ambience",
+        "gain": -28
+      },
+      "sfx": [
+        {
+          "id": "fryer-basket",
+          "at": 0.3,
+          "gain": -20
+        }
+      ]
+    },
+    {
+      "say": "Every Friday, I read them all. Samurai. Brasil. Pickles. Stoofvlees.",
+      "speak": "Every Friday, I read them all. Samurai. Brasil. Pickles. Stoofflays.",
+      "stress": "all.",
+      "shot": "board",
+      "cast": []
+    },
+    {
+      "say": "And every Friday, I say: mayonnaise. Thirty-four years.",
+      "stress": "mayonnaise.",
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "front"
+        },
+        {
+          "id": "frietman",
+          "at": "fryer"
+        }
+      ],
+      "shot": "close",
+      "pose": "finger-up"
+    },
+    {
+      "say": "Last Friday... I said: andalouse.",
+      "speak": "Last Friday... I said: andaloose.",
+      "stress": "andalouse.",
+      "shot": "medium",
+      "pose": "point",
+      "face": "side",
+      "sfx": [
+        {
+          "id": "record-scratch",
+          "word": "andalouse",
+          "gain": -12
+        }
+      ],
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "front"
+        },
+        {
+          "id": "frietman",
+          "at": "fryer",
+          "face": "wide"
+        }
+      ]
+    },
+    {
+      "duration": 2.0,
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "order"
+        }
+      ],
+      "speaker": "dirk",
+      "shot": "stare",
+      "beat": {
+        "name": "stare",
+        "at": 0.15
+      },
+      "ambience": null,
+      "params": {
+        "queue": 1
+      }
+    },
+    {
+      "say": "At home, Marleen was very quiet. Then she asked: who is she?",
+      "stress": "she?",
+      "set": "kitchen",
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "seat"
+        },
+        {
+          "id": "marleen",
+          "at": "counter",
+          "face": "frown"
+        }
+      ],
+      "shot": "wide",
+      "ambience": {
+        "id": "kitchen-room",
+        "gain": -30
+      },
+      "sfx": [
+        {
+          "id": "glass-clink",
+          "word": "she?",
+          "gain": -16
+        }
+      ]
+    },
+    {
+      "say": "I said: Andalouse... She is from Spain.",
+      "speak": "I said: Andaloose... She is from Spain.",
+      "stress": "Spain.",
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "seat"
+        }
+      ],
+      "shot": "close",
+      "pose": "palms-up"
+    },
+    {
+      "say": "Allez.",
+      "speak": "Allay.",
+      "pauseBefore": 1.0,
+      "shot": "face",
+      "pauseAfter": 1.0
+    },
+    {
+      "duration": 3.5,
+      "set": "garden",
+      "shot": "koterij",
+      "cast": [],
+      "params": {
+        "koterij": 6,
+        "spain": 1
+      },
+      "ambience": {
+        "id": "garden-birds",
+        "gain": -24
+      }
+    }
+  ],
+  "music": {
+    "id": "music-ukulele",
+    "gain": -20,
+    "duck": true
+  }
+}

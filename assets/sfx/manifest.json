@@ -258,6 +258,60 @@
       "opening"
     ]
   },
+  "frituur-ambience": {
+    "slug": "frituur-ambience",
+    "file": "assets/sfx/frituur-ambience.ogg",
+    "kind": "ambience",
+    "source": "openverse",
+    "openverse_id": "bfb987a1-caa3-4820-aa19-42ddd40ada12",
+    "title": "deep-fryer_sizzle.wav",
+    "creator": "Audeption",
+    "creator_url": "https://freesound.org/people/Audeption",
+    "landing_url": "https://freesound.org/people/Audeption/sounds/455653",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "duration": 30.01,
+    "tags": [
+      "chips",
+      "cook",
+      "cooking",
+      "deep-fryer",
+      "food",
+      "frying",
+      "oil",
+      "sizzle",
+      "sizzling"
+    ]
+  },
+  "fryer-basket": {
+    "slug": "fryer-basket",
+    "file": "assets/sfx/fryer-basket.wav",
+    "kind": "sfx",
+    "source": "openverse",
+    "openverse_id": "76d527a7-eb89-47db-8511-8827ab071f2b",
+    "title": "kitchen restaurant fries deep fryer basket pickup put down clack metal.flac",
+    "creator": "kyles",
+    "creator_url": "https://freesound.org/people/kyles",
+    "landing_url": "https://freesound.org/people/kyles/sounds/637625",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "duration": 3,
+    "tags": [
+      "basket",
+      "clack",
+      "deep",
+      "down",
+      "fries",
+      "fryer",
+      "kitchen",
+      "metal",
+      "pickup",
+      "put",
+      "restaurant"
+    ]
+  },
   "garden-birds": {
     "slug": "garden-birds",
     "file": "assets/sfx/garden-birds.ogg",

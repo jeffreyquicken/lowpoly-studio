@@ -1,0 +1,10 @@
+{
+  "id": "test-frituur", "series": "dirk", "title": "Look test: frituur + frietman", "format": "9:16",
+  "voice": { "provider": "say", "voice": "Grandpa (English (UK))", "rate": 150 },
+  "defaults": { "set": "frituur", "cast": [{ "id": "frietman", "at": "fryer" }], "params": { "queue": 1 } },
+  "lines": [
+    { "duration": 1.0, "shot": "counter" },
+    { "duration": 1.0, "shot": "medium" },
+    { "duration": 1.0, "shot": "stare", "cast": [{ "id": "dirk", "at": "order" }], "beat": { "name": "stare", "at": 0.0 } }
+  ]
+}
