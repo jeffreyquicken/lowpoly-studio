@@ -3,7 +3,7 @@
 **Status:** Ready to post.
 
 ## 1. Video
-`episodes/007-andalouse/out/007-andalouse.mp4` (42 s, 1080x1920). Upload this file on every platform, never a download from another app (watermarks get pushed less).
+`episodes/007-andalouse/out/007-andalouse.mp4` (42.3 s, 1080x1920). Upload this file on every platform, never a download from another app (watermarks get pushed less).
 
 ## 2. Cover (same on all three platforms)
 `episodes/007-andalouse/out/cover.png`: the frame at 25.6 s (the queue staring at Dirk) with **I said andalouse** as big text, placed so the profile grids don't cut it off. Send it to your phone together with the MP4.

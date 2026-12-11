@@ -72,13 +72,6 @@
       "shot": "medium",
       "pose": "point",
       "face": "side",
-      "sfx": [
-        {
-          "id": "record-scratch",
-          "word": "andalouse",
-          "gain": -12
-        }
-      ],
       "cast": [
         {
           "id": "dirk",
@@ -108,7 +101,14 @@
       "ambience": null,
       "params": {
         "queue": 1
-      }
+      },
+      "sfx": [
+        {
+          "id": "record-scratch",
+          "at": 0.0,
+          "gain": -12
+        }
+      ]
     },
     {
       "say": "At home, Marleen was very quiet. Then she asked: who is she?",
