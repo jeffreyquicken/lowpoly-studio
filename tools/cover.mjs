@@ -1,5 +1,5 @@
 // Cover image for a post: one frame of the episode (rendered without subtitles) + big hook text, same style as the captions.
-// Usage: node tools/cover.mjs episodes/<id> --t 20.2 --text "I used the minister's excuse" [--stress excuse]
+// Usage: node tools/cover.mjs episodes/<id> --t 20.2 --text "I used the minister's excuse" [--stress excuse]  ("|" = line break)
 // Writes episodes/<id>/out/cover.png (1080x1920). Text sits at ~22% height (above the faces): the profile grids
 // (Instagram 4:5, TikTok 3:4) crop top and bottom, so the middle band is what stays visible.
 import { join, resolve } from 'node:path';
@@ -20,10 +20,11 @@ const img = await ep.page.evaluate(t => { window.drawFrame(t); return document.g
 await ep.close();
 
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const words = text.split(/\s+/).map(w => {
+// '|' in the text forces a line break ("32 sauces.|4 seconds.")
+const words = text.split('|').map(line => line.trim().split(/\s+/).map(w => {
   const hit = stress && w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '') === stress;
   return `<span${hit ? ' class="s"' : ''}>${esc(w)}</span>`;
-}).join(' ');
+}).join(' ')).join('<br>');
 
 const html = `<!doctype html><html><body style="margin:0">
 <div style="position:relative;width:1080px;height:1920px;background:url(data:image/png;base64,${img}) center/cover">
