@@ -25,14 +25,14 @@ export function serve() {
   return new Promise(ok => srv.listen(0, '127.0.0.1', () => ok(srv)));
 }
 
-export async function openEpisode(dir) {
+export async function openEpisode(dir, query = '') {
   const srv = await serve(), port = srv.address().port;
   const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-angle=metal', '--enable-gpu'] });
   const page = await browser.newPage();
   page.on('pageerror', e => console.error('[page error]', e.message));
   page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log('[page]', m.text()); });
   const ep = relative(ROOT, resolve(dir));
-  await page.goto(`http://127.0.0.1:${port}/engine/index.html?ep=${encodeURIComponent(ep)}`);
+  await page.goto(`http://127.0.0.1:${port}/engine/index.html?ep=${encodeURIComponent(ep)}${query}`);
   await page.waitForFunction(() => window.ready === true, null, { timeout: 60000 });
   const close = async () => { await browser.close(); srv.close(); };
   return { page, close };

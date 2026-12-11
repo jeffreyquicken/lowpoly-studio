@@ -1,12 +1,10 @@
-// Cover image for a post: one frame of the episode MP4 + big hook text, same style as the captions.
+// Cover image for a post: one frame of the episode (rendered without subtitles) + big hook text, same style as the captions.
 // Usage: node tools/cover.mjs episodes/<id> --t 20.2 --text "I used the minister's excuse" [--stress excuse]
 // Writes episodes/<id>/out/cover.png (1080x1920). Text sits at ~22% height (above the faces): the profile grids
 // (Instagram 4:5, TikTok 3:4) crop top and bottom, so the middle band is what stays visible.
-import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { basename, join, resolve } from 'node:path';
+import { join, resolve } from 'node:path';
 import { chromium } from 'playwright';
+import { openEpisode } from './render.mjs';
 
 const args = process.argv.slice(2);
 const dir = resolve(args[0] || '');
@@ -16,10 +14,10 @@ if (!args[0] || !Number.isFinite(t) || !text) {
   console.error('usage: node tools/cover.mjs episodes/<id> --t <seconds> --text "<hook>" [--stress <word>]');
   process.exit(1);
 }
-const id = basename(dir), mp4 = join(dir, 'out', `${id}.mp4`), out = join(dir, 'out', 'cover.png');
-const tmp = mkdtempSync(join(tmpdir(), 'cover-')), frame = join(tmp, 'frame.png');
-execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', String(t), '-i', mp4, '-frames:v', '1', frame]);
-const img = readFileSync(frame).toString('base64');
+const out = join(dir, 'out', 'cover.png');
+const ep = await openEpisode(dir, '&nocap');
+const img = await ep.page.evaluate(t => { window.drawFrame(t); return document.getElementById('c').toDataURL('image/png').split(',')[1]; }, t);
+await ep.close();
 
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const words = text.split(/\s+/).map(w => {
@@ -40,5 +38,4 @@ const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
 await page.setContent(html);
 await page.screenshot({ path: out });
 await browser.close();
-rmSync(tmp, { recursive: true, force: true });
 console.log(out);
