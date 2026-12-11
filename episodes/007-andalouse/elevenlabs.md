@@ -20,3 +20,6 @@ Last Friday... [long pause] [quietly] I said: andaloose.
 ```
 
 After the take: put the MP3 in `inbox/`; it becomes `takes/dirk-007.mp3` (voice provider `take`). The silent stare (line 5) is a cutaway: the take's pause after "andaloose" is replaced by the 2 s shot. Check that whisper caught "Allez."
+
+## Take 2026-12-11
+`takes/dirk-007.mp3` (Jeffrey; says "Joppie" instead of "Stoofvlees": captions and the sauce board follow the take). Line 1 replaced by his separate clip `takes/dirk-007-line1-frietkot.mp3` (0-3.95 s, then the take from 3.90 s), and the take's own Allez replaced by the one from ep 003 (`003-not-aware/takes/dirk-003.mp3` 33.45-34.24 s) -> `takes/dirk-007-v2.mp3` (35.7 s). Levels matched, no gain. Whisper hears the Allez as "Are they?": set by hand in `dirk-007-v2.words.json` (34.55-35.08).

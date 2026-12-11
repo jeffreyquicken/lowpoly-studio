@@ -1,17 +1,17 @@
 # Post: 007-andalouse
 
-**Status:** NOT ready: the voice is the macOS `say` stand-in. Needs your ElevenLabs take (`elevenlabs.md`), then a re-render and a new cover at the same moment.
+**Status:** Ready to post.
 
 ## 1. Video
-`episodes/007-andalouse/out/007-andalouse.mp4` (44 s with the stand-in, ~32 s expected with a take, 1080x1920). Upload this file on every platform, never a download from another app (watermarks get pushed less).
+`episodes/007-andalouse/out/007-andalouse.mp4` (42 s, 1080x1920). Upload this file on every platform, never a download from another app (watermarks get pushed less).
 
 ## 2. Cover (same on all three platforms)
-`episodes/007-andalouse/out/cover.png`: the frame at 26.7 s (the queue staring at Dirk) with **I said andalouse** as big text, placed so the profile grids don't cut it off. Send it to your phone together with the MP4.
+`episodes/007-andalouse/out/cover.png`: the frame at 25.6 s (the queue staring at Dirk) with **I said andalouse** as big text, placed so the profile grids don't cut it off. Send it to your phone together with the MP4.
 - Instagram: *Edit cover* → *Add from camera roll* → `cover.png`.
 - TikTok: *Edit cover* → upload `cover.png` if the app offers it. Otherwise pick the stare frame and type the text in the cover editor.
 - YouTube: *Thumbnail* → upload `cover.png` if the app offers it. Otherwise pick the stare frame (the app can't add text then).
 
-Re-make it (after the take, the time changes): `node tools/cover.mjs episodes/007-andalouse --t <s> --text "I said andalouse" --stress andalouse`
+Re-make it: `node tools/cover.mjs episodes/007-andalouse --t 25.6 --text "I said andalouse" --stress andalouse`
 
 ## 3. Instagram (Reel)
 Caption, paste as is:

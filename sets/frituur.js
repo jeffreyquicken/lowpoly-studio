@@ -19,7 +19,7 @@ export const SAUCES = [
   'Mayonnaise', 'Andalouse', 'Samurai', 'Cocktail', 'Tartaar', 'Américaine', 'Curry', 'Ketchup',
   'Pickles', 'Mosterd', 'Béarnaise', 'Provençaal', 'Stoofvlees', 'Brasil', 'Hannibal', 'Looksaus',
   'Pita', 'Barbecue', 'Hawaï', 'Mammoet', 'Peper', 'Algérienne', 'Mexicano', 'Cheddar',
-  'Champignon', 'Archiduc', 'Sweet chili', 'Grill', 'Bolognaise', 'Satay', 'Ravigote', 'Aioli',
+  'Champignon', 'Archiduc', 'Sweet chili', 'Grill', 'Bolognaise', 'Satay', 'Ravigote', 'Joppie',
 ];
 
 export function build(kit) {

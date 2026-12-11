@@ -5,7 +5,7 @@ Theme: the frietkot. 32 sauces, four seconds to choose; Dirk has said mayonnaise
 | # | Shot | Line (Dirk) |
 |---|---|---|
 | 1 | close, frituur | At the frietkot, you get four seconds to choose a sauce. There are thirty-two sauces. |
-| 2 | board (sauce board) | Every Friday, I read them all. Samurai. Brasil. Pickles. Stoofvlees. |
+| 2 | board (sauce board) | Every Friday, I read them all. Samurai. Brasil. Pickles. Joppie. | (as in the take)
 | 3 | close, finger-up | And every Friday, I say: mayonnaise. Thirty-four years. |
 | 4 | medium, point; frietman stares behind him | Last Friday... I said: andalouse. (record scratch) |
 | 5 | stare: from behind the counter, the queue looks up from their phones at Dirk | – (2 s) |
@@ -14,6 +14,6 @@ Theme: the frietkot. 32 sauces, four seconds to choose; Dirk has said mayonnaise
 | 8 | face | Allez. |
 | end | garden: koterij 6 with a small Spanish flag next to the Belgian one | – |
 
-~70 words. `say` stand-in 44 s (expect ~32 s with a take).
+~70 words. 42.1 s with Jeffrey's take (`takes/dirk-007-v2.mp3`).
 
 Parked alternative for a later frietkot episode: "French fries" (see the wiki, sources/script-ideas-dirk).

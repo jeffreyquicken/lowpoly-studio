@@ -4,9 +4,8 @@
   "title": "Andalouse",
   "format": "9:16",
   "voice": {
-    "provider": "say",
-    "voice": "Grandpa (English (UK))",
-    "rate": 150
+    "provider": "take",
+    "take": "takes/dirk-007-v2.mp3"
   },
   "defaults": {
     "set": "frituur",
@@ -24,11 +23,6 @@
       "queue": 0,
       "koterij": 6
     }
-  },
-  "timing": {
-    "sentenceGap": 0.45,
-    "beatGap": 1.0,
-    "lineGap": 0.65
   },
   "lines": [
     {
@@ -49,8 +43,8 @@
       ]
     },
     {
-      "say": "Every Friday, I read them all. Samurai. Brasil. Pickles. Stoofvlees.",
-      "speak": "Every Friday, I read them all. Samurai. Brasil. Pickles. Stoofflays.",
+      "say": "Every Friday, I read them all. Samurai. Brasil. Pickles. Joppie.",
+      "speak": "Every Friday, I read dem all. Samurai. Brasil. Pickles. Joppie.",
       "stress": "all.",
       "shot": "board",
       "cast": []
