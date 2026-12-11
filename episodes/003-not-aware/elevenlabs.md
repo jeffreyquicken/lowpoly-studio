@@ -10,7 +10,7 @@ Phonetic spelling (de, dis, dere, kotteray, Allay) gives the Flemish accent; cap
 
 Dis morning, de inspector from de town came. For de kotteray.
 
-I said: [innocent] I was not aware.
+I said: [innocent] I was not aware I had a kotteray.
 
 He said: [dry] Sir... you are standing in it.
 
@@ -20,3 +20,9 @@ He said: [dry] Sir... you are standing in it.
 ```
 
 After the take: put the MP3 in `inbox/`; it becomes `takes/dirk-003.mp3` (voice provider `take`).
+
+## Fix 2026-12-11: line 4 only
+Jeffrey changed line 4 to "I was not aware I had a koterij". Generate only this line with the same voice and send the MP3; it gets spliced into `takes/dirk-003.mp3` in place of the old line 4 (18.4-20.4 s):
+```
+I said: [innocent] I was not aware I had a kotteray.
+```
