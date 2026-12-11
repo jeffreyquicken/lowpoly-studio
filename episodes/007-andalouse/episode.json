@@ -24,12 +24,17 @@
       "koterij": 6
     }
   },
+  "hook": {
+    "text": "32 sauces.|4 seconds.",
+    "stress": "4"
+  },
   "lines": [
     {
-      "say": "At the frietkot, you get four seconds to choose a sauce. There are thirty-two sauces.",
-      "speak": "At the freetkot, you get four seconds to choose a sauce. There are thirty-two sauces.",
-      "stress": "thirty-two",
-      "shot": "close",
+      "say": "At the frietkot, you get four seconds to choose a sauce.",
+      "speak": "At the freetkot, you get four seconds to choose a sauce.",
+      "stress": "four",
+      "shot": "board",
+      "cast": [],
       "ambience": {
         "id": "frituur-ambience",
         "gain": -28
@@ -43,10 +48,25 @@
       ]
     },
     {
+      "say": "There are thirty-two sauces.",
+      "stress": "thirty-two",
+      "shot": "close",
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "front"
+        },
+        {
+          "id": "frietman",
+          "at": "fryer"
+        }
+      ]
+    },
+    {
       "say": "Every Friday, I read them all. Samurai. Brasil. Pickles. Joppie.",
       "speak": "Every Friday, I read dem all. Samurai. Brasil. Pickles. Joppie.",
       "stress": "all.",
-      "shot": "board",
+      "shot": "board-pan",
       "cast": []
     },
     {
@@ -159,7 +179,7 @@
       "pauseAfter": 1.0
     },
     {
-      "duration": 3.5,
+      "duration": 2.0,
       "set": "garden",
       "shot": "koterij",
       "cast": [],

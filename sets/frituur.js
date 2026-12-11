@@ -3,14 +3,14 @@
 // Anchors: `front` (Dirk facing the camera, counter behind him), `order` (Dirk at the counter, back to the camera), `fryer` (behind the counter).
 // Params: `queue` (0/1 customers in line).
 // Beats: `stare` (the queue looks up from their phones at `order`, 0.4 s, and keeps looking). Use `queue: 0` for character shots at `front` (the queue stands where the camera is).
-// Shots: `wide` (from the side: queue, Dirk at the counter, the frietman), `board` (the sauce board), `counter` (over the counter towards the fryers), `stare` (from behind the counter: Dirk's face and the queue).
+// Shots: `wide` (from the side: queue, Dirk at the counter, the frietman), `board` (the sauce board), `board-pan` (close, slowly down the list), `counter` (over the counter towards the fryers), `stare` (from behind the counter: Dirk's face and the queue).
 import * as THREE from 'three';
 import { smooth, hash } from '../engine/kit.js';
 
 export const meta = {
   name: 'frituur',
   anchors: ['front', 'order', 'fryer'],
-  shots: ['wide', 'board', 'counter', 'stare'],
+  shots: ['wide', 'board', 'board-pan', 'counter', 'stare'],
   beats: ['stare'],
   params: ['queue'],
 };
@@ -152,7 +152,8 @@ export function build(kit) {
     },
     shots: {
       wide: { pos: [-3.3, 1.85, 2.9], look: [0.7, 1.25, -1.0], fov: 52 },
-      board: { pos: [-1.6, 2.35, 1.6], look: [-1.6, 2.3, -3.24], fov: 38 },
+      board: { pos: [-1.6, 2.5, 0.7], look: [-1.6, 2.72, -3.24], fov: 38 },   // board in the lower 2/3, room for the hook text
+      'board-pan': { over: 1, from: { pos: [-2.0, 2.8, -0.9], look: [-2.0, 2.95, -3.24], fov: 40 }, to: { pos: [-2.0, 2.2, -0.9], look: [-2.0, 1.95, -3.24], fov: 40 } },   // close, down the left column of the sauce list
       stare: { pos: [-0.3, 1.9, -2.7], look: [-0.15, 1.4, 1.2], fov: 50 },
       counter: { pos: [-0.2, 1.65, 1.6], look: [0.1, 1.35, -2.2], fov: 46 },
     },

@@ -3,15 +3,15 @@
 **Status:** Ready to post.
 
 ## 1. Video
-`episodes/007-andalouse/out/007-andalouse.mp4` (42.7 s, 1080x1920). Upload this file on every platform, never a download from another app (watermarks get pushed less).
+`episodes/007-andalouse/out/007-andalouse.mp4` (41.2 s, 1080x1920). Upload this file on every platform, never a download from another app (watermarks get pushed less).
 
 ## 2. Cover (same on all three platforms)
-`episodes/007-andalouse/out/cover.png`: the frame at 25.8 s (the queue staring at Dirk) with **I said andalouse** as big text, placed so the profile grids don't cut it off. Send it to your phone together with the MP4.
+`episodes/007-andalouse/out/cover.png`: the frame at 25.3 s (the queue staring at Dirk) with **I said andalouse** as big text, placed so the profile grids don't cut it off. Send it to your phone together with the MP4.
 - Instagram: *Edit cover* → *Add from camera roll* → `cover.png`.
 - TikTok: *Edit cover* → upload `cover.png` if the app offers it. Otherwise pick the stare frame and type the text in the cover editor.
 - YouTube: *Thumbnail* → upload `cover.png` if the app offers it. Otherwise pick the stare frame (the app can't add text then).
 
-Re-make it: `node tools/cover.mjs episodes/007-andalouse --t 25.8 --text "I said andalouse" --stress andalouse`
+Re-make it: `node tools/cover.mjs episodes/007-andalouse --t 25.3 --text "I said andalouse" --stress andalouse`
 
 ## 3. Instagram (Reel)
 Caption, paste as is:

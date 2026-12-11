@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { makeKit, easeOutBack, smooth, lerp } from './kit.js';
 import { CHARACTERS, SETS } from './registry.js';
 import { resolveTimeline } from './timeline.js';
-import { drawCaption } from './captions.js';
+import { drawCaption, drawHook } from './captions.js';
 
 const FORMATS = { '9:16': [1080, 1920], '16:9': [2560, 1440] };   // 16:9 = YouTube banner size
 const FPS = 30;
@@ -99,7 +99,7 @@ function drawFrame(t) {
 
   renderer.render(scene, camera);
   ctx.drawImage(renderer.domElement, 0, 0, W, H);
-  if (!qs.has('nocap')) drawCaption(ctx, W, H, l, t);
+  if (!qs.has('nocap')) { drawCaption(ctx, W, H, l, t); drawHook(ctx, W, H, episode.hook, t); }
 }
 
 const out = document.getElementById('c'); out.width = W; out.height = H; out.style.aspectRatio = `${W} / ${H}`;

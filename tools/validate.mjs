@@ -41,6 +41,8 @@ export const Episode = z.object({
   defaults: z.object({ set: z.string(), cast: z.array(CastEntry).default([]), params: z.record(z.number()).optional() }),
   // silences (s): between sentences inside a line, after a sentence ending in "..." (a beat), after each line
   timing: z.object({ sentenceGap: z.number().min(0).default(0.45), beatGap: z.number().min(0).default(1.0), lineGap: z.number().min(0).default(0.65) }).strict().default({}),
+  // on-screen hook text for the first seconds ('|' = line break), drawn by engine/captions.js drawHook
+  hook: z.object({ text: z.string(), stress: z.string().optional(), until: z.number().positive().optional() }).strict().optional(),
   music: Music.optional(),
   lines: z.array(Line).min(1),
 }).strict();

@@ -42,3 +42,28 @@ export function drawCaption(ctx, W, H, line, t) {
   });
   ctx.restore();
 }
+
+// Hook: big text at the top for the first seconds (episode.hook), same style as the cover, so the video
+// says what it is about with the sound off. '|' = line break. Gone with a 0.25 s fade at `until` (default 2.5 s).
+export function drawHook(ctx, W, H, hook, t) {
+  const until = hook?.until ?? 2.5;
+  if (!hook?.text || t >= until) return;
+  const a = Math.min(1, (until - t) / 0.25);
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.font = '900 118px "Arial Black", "Helvetica Neue", Arial, sans-serif';
+  ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  const lines = hook.text.split('|').map(s => s.trim()), lh = 132, y0 = H * 0.22 - (lines.length - 1) * lh / 2;
+  lines.forEach((line, k) => {
+    const ws = line.split(/\s+/), sp = 30, wd = ws.map(w => ctx.measureText(w).width), tot = wd.reduce((x, y) => x + y, 0) + sp * (ws.length - 1);
+    const sc = Math.min(1, (W - 120) / tot);
+    ctx.save(); ctx.translate(W / 2, y0 + k * lh); ctx.scale(sc, sc);
+    let x = -tot / 2;
+    ws.forEach((w, i) => {
+      ctx.lineWidth = 22; ctx.strokeStyle = '#1a1612'; ctx.strokeText(w, x, 0);
+      ctx.fillStyle = hook.stress && norm(w) === norm(hook.stress) ? '#ffd23f' : '#ffffff'; ctx.fillText(w, x, 0);
+      x += wd[i] + sp;
+    });
+    ctx.restore();
+  });
+  ctx.restore();
+}
