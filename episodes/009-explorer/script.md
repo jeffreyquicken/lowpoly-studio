@@ -1,4 +1,4 @@
-# 009 – The explorer (script, draft 2026-12-11)
+# 009 – The explorer (script, approved 2026-12-11)
 
 Theme: government formation (evergreen: the titles come back after every election). Belgium gets an explorer, an informateur, a preformateur, a royal mediator and sometimes a formateur. Dirk applies the method to the koterij. Political, but on the system only. Sets: kitchen + garden (both exist). Not built yet.
 
