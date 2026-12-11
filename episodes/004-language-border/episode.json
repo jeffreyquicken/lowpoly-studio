@@ -30,11 +30,15 @@
       "koterij": 5
     }
   },
+  "hook": {
+    "text": "The salt needs|a translator.",
+    "stress": "translator."
+  },
   "lines": [
     {
       "say": "At our Christmas table, the salt needs a translator.",
       "stress": "translator.",
-      "shot": "close",
+      "shot": "dinner",
       "speaker": "dirk",
       "ambience": {
         "id": "kitchen-room",
@@ -50,7 +54,7 @@
     {
       "say": "Jean-Luc asks for the salt in French. I don't understand. I ask in Flemish. He doesn't understand.",
       "stress": "doesn't",
-      "shot": "dinner",
+      "shot": "wide",
       "cast": [
         {
           "id": "jeanluc",
@@ -219,7 +223,7 @@
       "pauseAfter": 0.8
     },
     {
-      "duration": 4,
+      "duration": 2.7,
       "set": "garden",
       "shot": "koterij",
       "cast": [],

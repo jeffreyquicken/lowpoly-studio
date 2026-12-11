@@ -3,15 +3,15 @@
 **Status:** Ready to post.
 
 ## 1. Video
-`episodes/005-black-sheep/out/005-black-sheep.mp4` (43 s, 1080x1920). Upload this file on every platform, never a download from another app (watermarks get pushed less).
+`episodes/005-black-sheep/out/005-black-sheep.mp4` (42 s, 1080x1920). Upload this file on every platform, never a download from another app (watermarks get pushed less).
 
 ## 2. Cover (same on all three platforms)
-`episodes/005-black-sheep/out/cover.png` is ready: the frame at 41 s with **Who took the 10 billion?** as big text, placed so the profile grids don't cut it off. Send it to your phone together with the MP4.
+`episodes/005-black-sheep/out/cover.png` is ready: the frame at 40.6 s with **Who took the 10 billion?** as big text, placed so the profile grids don't cut it off. Send it to your phone together with the MP4.
 - Instagram: *Edit cover* → *Add from camera roll* → `cover.png`.
-- TikTok: *Edit cover* → upload `cover.png` if the app offers it. Otherwise pick the frame at 41 s and type the text in the cover editor.
-- YouTube: *Thumbnail* → upload `cover.png` if the app offers it. Otherwise pick the frame at 41 s (the app can't add text then).
+- TikTok: *Edit cover* → upload `cover.png` if the app offers it. Otherwise pick the frame at 40.6 s and type the text in the cover editor.
+- YouTube: *Thumbnail* → upload `cover.png` if the app offers it. Otherwise pick the frame at 40.6 s (the app can't add text then).
 
-Re-make it: `node tools/cover.mjs episodes/005-black-sheep --t 41 --text "Who took the 10 billion?" --stress billion`
+Re-make it: `node tools/cover.mjs episodes/005-black-sheep --t 40.6 --text "Who took the 10 billion?" --stress billion`
 
 ## 3. Instagram (Reel)
 Caption, paste as is:

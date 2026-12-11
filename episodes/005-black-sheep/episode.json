@@ -19,11 +19,15 @@
       "koterij": 6
     }
   },
+  "hook": {
+    "text": "Who took the|10 billion?",
+    "stress": "billion?"
+  },
   "lines": [
     {
       "say": "The government is still missing ten billion. Every party knows exactly who took it.",
       "stress": "exactly",
-      "shot": "close",
+      "shot": "wide",
       "ambience": {
         "id": "kitchen-room",
         "gain": -30
@@ -38,7 +42,7 @@
     {
       "say": "Another party says: the unemployed. In a hammock, paid by us.",
       "stress": "us.",
-      "shot": "table",
+      "shot": "full",
       "pose": "palms-up"
     },
     {
@@ -50,7 +54,7 @@
     {
       "say": "I added them up. Together, that is everybody.",
       "stress": "everybody.",
-      "shot": "wide",
+      "shot": "table",
       "pose": "finger-up",
       "sfx": [
         {
@@ -79,7 +83,7 @@
       "pauseAfter": 1.0
     },
     {
-      "duration": 3.5,
+      "duration": 2.2,
       "set": "garden",
       "shot": "sheep",
       "cast": [],

@@ -3,7 +3,7 @@
 **Status:** Ready to post.
 
 ## 1. Video
-`episodes/004-language-border/out/004-language-border.mp4` (54 s, 1080x1920). Upload this file on every platform, never a download from another app (watermarks get pushed less).
+`episodes/004-language-border/out/004-language-border.mp4` (53 s, 1080x1920). Upload this file on every platform, never a download from another app (watermarks get pushed less).
 
 ## 2. Cover (same on all three platforms)
 `episodes/004-language-border/out/cover.png` is ready: the frame at 37.2 s with **The salt needs a translator** as big text, placed so the profile grids don't cut it off. Send it to your phone together with the MP4.
