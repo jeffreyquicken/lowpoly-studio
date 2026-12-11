@@ -10,7 +10,7 @@ I was still buying a coffee. [flatly] De conductor was still buying a coffee.
 
 Tree hundred people on de platform... [pause] watching it leave. [dry] Like a comet.
 
-En-em-bee-es sent a message. [reading] Dey apologise for de inconvenience.
+[acronym]en-em-bé ès sent a message. [reading] Dey apologise for de inconvenience.
 
 [deadpan] An investigation is ongoing... [pause] It will not happen again.
 

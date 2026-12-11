@@ -3,7 +3,7 @@
   "series": "dirk",
   "title": "On time",
   "format": "9:16",
-  "voice": { "provider": "say", "voice": "Grandpa (English (UK))", "rate": 150 },
+  "voice": { "provider": "take", "take": "takes/dirk-006-v2.mp3" },
   "defaults": {
     "set": "platform",
     "cast": [{ "id": "dirk", "at": "stand" }],
