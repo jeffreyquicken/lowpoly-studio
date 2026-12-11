@@ -13,3 +13,9 @@
 - The leak is the first 3 s (35% skip), not the length: after the hook the curve stays flat for 47 s.
 - The ending is what people like: keep the punchline + Allez + end hold.
 - Comments are low (0.1%): no pinned question on ep 1; eps 2-4 have one.
+
+## Cross-platform, ~23 h (2026-12-11 09:30, screenshots from Jeffrey)
+- Instagram (account, eps 1+2): ~40k views on ep 1, ~1,300 likes, 410 followers in <48 h.
+- YouTube Shorts: 741 views, 13 likes (1.8%), 0 comments. Channel: 1 subscriber, 1.0k views, 3.2 h watch time.
+- TikTok (@dirk.is.belgian): 645 views (assumed: oldest tile), 25 or 33 likes (~4-5%), account 2 followers.
+- Read: TikTok/YouTube stuck at the cold-start test pool (~500-700 views). TikTok like rate is as good as Instagram; follows are not (both grid covers are the same Dirk close-up, no text).
