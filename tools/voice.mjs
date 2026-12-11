@@ -170,7 +170,7 @@ function makeFromTake(dir, ep, force) {
       // so trim it after the line before, and honour pauseBefore on the line after (e.g. the stare before 'Allez.')
       const midCut = (j) => !ep.lines[j]?.say && ep.lines[j - 1]?.say && ep.lines[j + 1]?.say;
       if (i > 0 && midCut(i - 1) && ln.pauseBefore) { parts.push(new Int16Array(Math.round(SR * ln.pauseBefore))); t += ln.pauseBefore; }
-      const cutEnd = midCut(i + 1) ? Math.min(x.cutEnd, x.e + 0.1) : x.cutEnd;
+      const cutEnd = midCut(i + 1) ? Math.min(x.cutEnd, x.e + 0.25) : x.cutEnd;   // 0.25 s: whisper ends a word before its soft tail ('s', breath)
       const off = t - x.cut;
       parts.push(audio.subarray(Math.round(x.cut * SR), Math.round(cutEnd * SR))); t += cutEnd - x.cut;
       lines.push({ start: +start.toFixed(3), end: +(x.e + off).toFixed(3), words: x.ws.map(w => ({ w: w.w, s: +(w.s + off).toFixed(3), e: +(w.e + off).toFixed(3) })) });
