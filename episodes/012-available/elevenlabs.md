@@ -20,3 +20,5 @@ I said: [deadpan] Marleen... [pause] neider can dey.
 ```
 
 After the take: put the MP3 in `inbox/`; it becomes `takes/dirk-012.mp3` (voice provider `take`).
+
+Done 2026-12-12: take V3, 74/76 words aligned; whisper heard the final Allez as "Marlene.", set by hand at 44.15-44.72 s (waveform).
