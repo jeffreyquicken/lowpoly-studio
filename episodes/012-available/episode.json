@@ -1,0 +1,165 @@
+{
+  "id": "012-available",
+  "series": "dirk",
+  "title": "Available",
+  "format": "9:16",
+  "voice": {
+    "provider": "say",
+    "voice": "Grandpa (English (UK))",
+    "rate": 150
+  },
+  "defaults": {
+    "set": "garden",
+    "cast": [
+      {
+        "id": "dirk",
+        "at": "by-koterij"
+      }
+    ],
+    "params": {
+      "koterij": 6
+    }
+  },
+  "timing": {
+    "sentenceGap": 0.45,
+    "beatGap": 1.0,
+    "lineGap": 0.65
+  },
+  "hook": {
+    "text": "Government fell.|I'm available.",
+    "stress": "available."
+  },
+  "lines": [
+    {
+      "say": "Today, our government fell. So I made myself available.",
+      "stress": "available.",
+      "shot": "koterij",
+      "cast": [],
+      "ambience": {
+        "id": "garden-birds",
+        "gain": -24
+      }
+    },
+    {
+      "say": "I have experience. I started this koterij in 2018. It is still not finished. In politics, that is called a vision.",
+      "speak": "I have experience. I started this kotteray in twenty eighteen. It is still not finished. In politics, that is called a vision.",
+      "stress": "vision.",
+      "shot": "pan-koterij",
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "by-koterij"
+        }
+      ]
+    },
+    {
+      "say": "When the inspector came, I said: I was not aware. That is already half the job.",
+      "stress": "half",
+      "shot": "medium",
+      "pose": "shrug"
+    },
+    {
+      "say": "I also run a coalition. Thirty-one years. Nobody agrees. Nobody leaves.",
+      "stress": "leaves.",
+      "set": "kitchen",
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "seat"
+        },
+        {
+          "id": "jeanluc",
+          "at": "seat-side"
+        },
+        {
+          "id": "marleen",
+          "at": "window"
+        },
+        {
+          "id": "kevin",
+          "at": "counter"
+        }
+      ],
+      "speaker": "dirk",
+      "shot": "wide",
+      "pose": "arms-crossed",
+      "ambience": {
+        "id": "kitchen-room",
+        "gain": -30
+      }
+    },
+    {
+      "say": "Marleen said: Dirk, you can't even get a majority in this kitchen.",
+      "stress": "majority",
+      "cast": [
+        {
+          "id": "marleen",
+          "at": "window"
+        }
+      ],
+      "shot": "medium",
+      "sfx": [
+        {
+          "id": "cava-pour",
+          "at": 0.2,
+          "gain": -18
+        }
+      ]
+    },
+    {
+      "say": "I said: Marleen... neither can they.",
+      "stress": "they.",
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "seat"
+        }
+      ],
+      "shot": "close",
+      "pose": "finger-up"
+    },
+    {
+      "say": "Allez.",
+      "speak": "Allay.",
+      "pauseBefore": 1.0,
+      "shot": "face",
+      "pauseAfter": 0.6
+    },
+    {
+      "duration": 2.5,
+      "set": "garden",
+      "shot": "koterij",
+      "cast": [],
+      "beat": {
+        "name": "bird-plank",
+        "at": 0.0
+      },
+      "ambience": {
+        "id": "garden-birds",
+        "gain": -24
+      },
+      "sfx": [
+        {
+          "id": "bird-flutter",
+          "beat": 0,
+          "gain": -10
+        },
+        {
+          "id": "bird-chirp",
+          "beat": 1.25,
+          "gain": -12
+        },
+        {
+          "id": "plank-thud",
+          "beat": 2.2,
+          "gain": -8
+        }
+      ]
+    }
+  ],
+  "music": {
+    "id": "music-ukulele",
+    "gain": -20,
+    "duck": true
+  }
+}
