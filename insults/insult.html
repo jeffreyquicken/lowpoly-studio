@@ -25,9 +25,9 @@
       <feColorMatrix type="matrix" values="0 0 0 0 0.25  0 0 0 0 0.2  0 0 0 0 0.15  0.9 0 0 0 -0.32"/>
     </filter>
   </defs>
-  <g id="bg" filter="url(#wobble)"></g>
+  <g id="cam"><g id="bg" filter="url(#wobble)"></g>
   <g id="dim"></g>
-  <g id="fg"></g>
+  <g id="fg"></g></g>
   <g id="hook"></g>
   <g id="boxes"></g>
   <rect width="1080" height="1920" fill="#f1e2c4" style="mix-blend-mode:multiply" opacity="0.28"/>
@@ -36,7 +36,7 @@
 <script src="../lc/lc.js"></script>
 <script src="../lc/belgium.js"></script>
 <script>
-const bgStreet = background({ lean: [0, 9] });
+let bgStreet = null;
 const PAPER = '#efe4cc', STONE = '#cfc6ae', STONED = '#b3a88d';
 
 function palace(t, dr, L) {
@@ -80,29 +80,39 @@ function palace(t, dr, L) {
   return s;
 }
 
-function map(t, dr) {
-  const sc = 900 / BELGIUM.w, ox = 90, oy = 640;
-  let s = rect(0, 0, 1080, 1920, PAPER);
-  s += `<g transform="translate(${ox} ${oy}) scale(${sc})"><path d="${BELGIUM.d}" fill="#e4d4b1" stroke="${INK}" stroke-width="${LW / sc}" stroke-linejoin="round"/></g>`;
+function mapAt(dr, ox, oy, w) {
+  const sc = w / BELGIUM.w;
+  let s = `<g transform="translate(${ox} ${oy}) scale(${sc})"><path d="${BELGIUM.d}" fill="#e4d4b1" stroke="${INK}" stroke-width="${LW / sc}" stroke-linejoin="round"/></g>`;
   const [bx, by] = [ox + BELGIUM.brussels[0] * sc, oy + BELGIUM.brussels[1] * sc], p = [0, 1, 2, 1][Math.floor(dr / 2) % 4];
-  s += `<circle cx="${bx}" cy="${by}" r="${34 + p * 8}" fill="none" stroke="#c0392b" stroke-width="5" opacity="0.7"/>` + `<circle cx="${bx}" cy="${by}" r="17" fill="#c0392b" ${st}/>`;
-  s += `<text x="${bx + 40}" y="${by - 40}" font-family="Avenir Next Condensed" font-weight="800" font-size="56" fill="${INK}">BRUSSELS</text>`;
+  s += `<circle cx="${bx}" cy="${by}" r="${30 + p * 7}" fill="none" stroke="#c0392b" stroke-width="5" opacity="0.7"/>` + `<circle cx="${bx}" cy="${by}" r="15" fill="#c0392b" ${st}/>`;
+  s += `<text x="${bx + 36}" y="${by - 34}" font-family="Avenir Next Condensed" font-weight="800" font-size="50" fill="${INK}">${TL.region.toUpperCase()}</text>`;
   return s;
 }
-
+// end card: optional map + offensiveness meter (filled dots appear one by one) + "safe for"
+function endCard(t, dr, E) {
+  let s = rect(-10, -10, 1100, 1940, PAPER);
+  const y0 = E.map ? 1120 : 700;
+  if (E.map) s += mapAt(dr, 160, 360, 760);
+  for (let i = 0; i < 5; i++) {
+    const on = i < E.meter && t >= TL.end.start + 0.5 + i * 0.25;
+    s += `<circle cx="${300 + i * 120}" cy="${y0 + 200}" r="44" fill="${on ? '#c0392b' : '#fffdf6'}" ${st}/>`;
+  }
+  return s;
+}
 function wrap(txt, n = 26) {
   const out = []; let cur = '';
   for (const w of txt.split(' ')) { if ((cur + ' ' + w).trim().length > n) { out.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); }
   return cur ? [...out, cur] : out;
 }
-function drawBoxes(rows, y0 = 170, size = 52) {
+// caption boxes: [text, y, size, centered]
+function drawBoxes(rows) {
   const g = document.getElementById('boxes'); g.innerHTML = '';
-  rows.forEach((txt, i) => {
-    const y = y0 + i * (size + 46);
-    g.insertAdjacentHTML('beforeend', `<text x="86" y="${y + size + 4}" font-family="Avenir Next Condensed" font-weight="700" font-size="${size}" letter-spacing="2" fill="${INK}">${txt}</text>`);
-    const w = g.lastElementChild.getComputedTextLength();
-    g.lastElementChild.insertAdjacentHTML('beforebegin', `<rect x="60" y="${y}" width="${w + 52}" height="${size + 26}" fill="#f6dc72" ${st}/>`);
-  });
+  for (const [txt, y, size = 52, center = false] of rows) {
+    g.insertAdjacentHTML('beforeend', `<text x="0" y="${y + size + 4}" font-family="Avenir Next Condensed" font-weight="700" font-size="${size}" letter-spacing="2" fill="${INK}">${txt}</text>`);
+    const el = g.lastElementChild, w = el.getComputedTextLength(), x = center ? 540 - w / 2 : 86;
+    el.setAttribute('x', x);
+    el.insertAdjacentHTML('beforebegin', `<rect x="${x - 26}" y="${y}" width="${w + 52}" height="${size + 26}" fill="#f6dc72" ${st}/>`);
+  }
 }
 function drawHook(on) {
   const g = document.getElementById('hook'); g.innerHTML = '';
@@ -110,31 +120,79 @@ function drawHook(on) {
   const [a, b] = TL.hook;
   g.insertAdjacentHTML('beforeend', `<rect x="70" y="150" width="940" height="330" fill="#f6dc72" ${st}/>` +
     `<text x="540" y="290" text-anchor="middle" font-family="Avenir Next Condensed" font-weight="800" font-size="140" letter-spacing="4" fill="${INK}">${a}</text>` +
-    `<text x="540" y="430" text-anchor="middle" font-family="Avenir Next Condensed" font-weight="800" font-size="140" letter-spacing="4" fill="${INK}">${b}</text>` +
-    `<rect x="300" y="460" width="480" height="70" fill="#fffdf6" ${st}/>` +
+    (b ? `<text x="540" y="430" text-anchor="middle" font-family="Avenir Next Condensed" font-weight="800" font-size="140" letter-spacing="4" fill="${INK}">${b}</text>` : '') +
     `<text x="540" y="510" text-anchor="middle" font-family="Avenir Next Condensed" font-weight="600" font-style="italic" font-size="44" fill="${INK}">${TL.region} · ${TL.kind}</text>`);
+  const el = g.lastElementChild, w = el.getComputedTextLength();
+  el.insertAdjacentHTML('beforebegin', `<rect x="${540 - w / 2 - 30}" y="460" width="${w + 60}" height="70" fill="#fffdf6" ${st}/>`);
+}
+function bubble(cx, cy, tail, lines) {
+  const w = 430, h = 170;
+  return path(`M ${cx - 40} ${cy + 50} L ${tail[0]} ${tail[1]} L ${cx + 30} ${cy + 60} Z`, '#fffdf6') +
+    path(`M ${cx - w / 2} ${cy} C ${cx - w / 2} ${cy - h * 0.75} ${cx + w / 2} ${cy - h * 0.75} ${cx + w / 2} ${cy} C ${cx + w / 2} ${cy + h * 0.6} ${cx - w / 2} ${cy + h * 0.6} ${cx - w / 2} ${cy} Z`, '#fffdf6') +
+    lines.map((l, i) => `<text x="${cx}" y="${cy + 18 + (i - (lines.length - 1) / 2) * 62}" text-anchor="middle" font-family="Avenir Next Condensed" font-weight="800" font-size="58" fill="${INK}">${l}</text>`).join('');
+}
+
+// street choreography. Beats: pigeon-in (walks in), flee (silent: steps back twice, drops the cone, runs off left; pigeon eats), pigeon-close (zoom on the pigeon, fry in beak, says the word)
+function street(t, dr, L, cur) {
+  const B = n => L.find(l => l.beat === n), pin = B('pigeon-in'), flee = B('flee'), close = B('pigeon-close');
+  const o = { lift: 0, poke: false, chew: false, drip: false, drop: false, forkFry: false, mouth: false, blink: (t % 3.1) < 0.15 };
+  let s = '', dx = 0, hop = 0, flip = false, gone = false, px = null, pw = false, peck = false, pfry = false, cone = '';
+  if (!pin && !flee) o.look = cur === L[L.length - 1] ? (seg(t - cur.start, 0.2, 0.5) - seg(t - cur.start, 2.4, 2.7)) : 1;
+  else o.look = 0;
+  if (pin && t >= pin.start) { px = lerp(1200, 720, seg(t, pin.start, pin.end - 0.3)); pw = t < pin.end - 0.3; }
+  if (flee && t >= flee.start) {
+    const f = t - flee.start, mv = (a, b) => f > a && f < b;
+    px = lerp(720, 560, seg(f, 0.2, 1.6)); pw = mv(0.2, 1.6);
+    dx = -70 * seg(f, 0.8, 1.1) - 80 * seg(f, 1.8, 2.1) - 750 * seg(f, 3.0, 3.5);
+    hop = (mv(0.8, 1.1) || mv(1.8, 2.1)) ? -10 : mv(3.0, 3.5) && dr % 2 ? -26 : 0;
+    flip = f < 2.9; o.noCone = f >= 2.6; gone = f > 3.5;
+    const dropX = 780 - 330 - 150;
+    if (f >= 2.6) {
+      const k = Math.min(1, (f - 2.6) / 0.25), cy = lerp(1000, 1470, k * k), r = lerp(0, 75, k);
+      cone = `<g transform="rotate(${r} ${dropX} ${cy})">${path(`M ${dropX - 40} ${cy - 30} L ${dropX + 40} ${cy - 30} L ${dropX} ${cy + 90} Z`, '#fbf8f0')}</g>`;
+      if (k >= 1) for (let i = 0; i < 6; i++) if (!(f > 4.0 && i < Math.floor((f - 4.0) * 6))) cone += `<g transform="rotate(${hash(i) * 160} ${dropX + 70 + i * 18} 1500)">${rect(dropX + 50 + i * 18, 1494, 40, 11, FRY, 2)}</g>`;
+    }
+    if (f >= 3.1) { px = lerp(560, dropX + 110, seg(f, 3.1, 3.9)); pw = f < 3.9; peck = f >= 3.9 && dr % 4 < 2; }
+  }
+  if (close && t >= close.start - 0.4) { gone = true; px = 780 - 330 - 150 + 110; pw = false; peck = false; pfry = true; }
+  if (!gone) {
+    const ch = character(t, dr, o);
+    s += `<g transform="translate(${dx} ${hop})">${flip ? `<g transform="translate(780 0) scale(-1 1)">${ch}</g>` : ch}</g>`;
+  }
+  s += cone;
+  if (px !== null) s += pigeonAt(px, dr, { walking: pw, peck, fry: pfry });
+  return { s, zoom: close && t >= close.start - 0.4 ? px : null };
 }
 
 window.drawFrame = (time) => {
   const dr = Math.floor(time * FPS + 1e-6), t = dr / FPS;
   const L = TL.lines, cur = L.filter(l => t >= l.start - 0.25).pop() || L[0];
-  const scene = t >= TL.end.start ? 'map' : cur.scene;
+  const scene = t >= TL.end.start ? 'end' : cur.scene;
   const boil = `url(#boil${Math.floor(dr / 2) % 3})`;
-  const bg = document.getElementById('bg'), fg = document.getElementById('fg');
-  if (bg.dataset.scene !== scene) { bg.dataset.scene = scene; bg.innerHTML = scene === 'street' ? bgStreet : ''; }
+  const bg = document.getElementById('bg'), fg = document.getElementById('fg'), cam = document.getElementById('cam');
+  if (bg.dataset.scene !== scene) { bg.dataset.scene = scene; bg.innerHTML = scene === 'street' ? (bgStreet ??= background({ lean: TL.lean })) : ''; }
   document.getElementById('dim').innerHTML = '';
+  cam.removeAttribute('transform');
+  let over = '';
   if (scene === 'street') {
-    const lt = t - cur.start, look = cur === L[L.length - 1] ? (seg(lt, 0.2, 0.5) - seg(lt, 2.4, 2.7)) : 1;
-    fg.innerHTML = `<g filter="${boil}">${character(t, dr, { lift: 0, look, poke: false, chew: false, drip: false, drop: false, forkFry: false, mouth: false, blink: (t % 3.1) < 0.15 })}</g>`;
+    const r = street(t, dr, L, cur);
+    fg.innerHTML = `<g filter="${boil}">${r.s}</g>`;
+    if (r.zoom !== null) {
+      cam.setAttribute('transform', `translate(560 1150) scale(2.6) translate(${-r.zoom} -1480)`);
+      over = bubble(600, 640, [470, 930], TL.hook.filter(Boolean).length > 1 ? TL.hook : [TL.hook[0] + '.']);
+    }
   } else if (scene === 'palace') fg.innerHTML = `<g filter="${boil}">${palace(t, dr, L)}</g>`;
-  else fg.innerHTML = `<g filter="${boil}">${map(t, dr)}</g>`;
+  else fg.innerHTML = `<g filter="${boil}">${endCard(t, dr, TL.end)}</g>`;
   const hookOn = t < TL.hookEnd;
   drawHook(hookOn);
-  if (scene === 'map') drawBoxes(TL.end.boxes.slice(0, t > TL.end.start + 0.6 ? 2 : 1), 200, 64);
-  else if (hookOn) drawBoxes([], 0);
+  if (over) document.getElementById('hook').insertAdjacentHTML('beforeend', over);
+  if (scene === 'end') {
+    const y0 = TL.end.map ? 1120 : 700;
+    drawBoxes([['OFFENSIVENESS', y0, 64, true], ...(t >= TL.end.start + 0.5 + TL.end.meter * 0.25 ? [[`SAFE FOR: ${TL.end.safeFor}`, y0 + 300, 56, true]] : [])]);
+  } else if (hookOn) drawBoxes([]);
   else {
-    // comic caption: the current line
-    drawBoxes(wrap(cur.say.toUpperCase()));
+    const cap = cur.caption ?? cur.say;
+    drawBoxes(cap ? wrap(cap.toUpperCase()).map((r, i) => [r, 170 + i * 98]) : []);
   }
   document.getElementById('boxes').setAttribute('filter', boil);
   document.getElementById('hook').setAttribute('filter', boil);

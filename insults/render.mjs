@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const epDir = resolve(process.argv[2]);
 const stillsOnly = process.argv.includes('--stills');
+const ti = process.argv.indexOf('--times'), times = ti > 0 ? process.argv[ti + 1].split(',').map(Number) : null;
 const ep = JSON.parse(readFileSync(join(epDir, 'episode.json'), 'utf8'));
 const FPS = 12, GAP = 0.35;
 const audio = join(epDir, 'audio'), out = join(epDir, 'out'), frames = join(out, 'frames');
@@ -18,6 +19,7 @@ const dur = f => Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries',
 // 1. voice per line
 const v = ep.voice;
 ep.lines.forEach((l, i) => {
+  if (l.silent) { l.dur = l.silent; return; }
   const aiff = join(audio, `${i}.aiff`), wav = join(audio, `${i}.wav`);
   execFileSync('say', ['-v', v.name, '-r', String(v.rate || 175), '-o', aiff, l.speak || l.say]);
   execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', aiff, '-ar', '48000', '-ac', '1', wav]);
@@ -29,9 +31,9 @@ let t = 0.3;
 ep.lines.forEach((l, i) => { if (i) t += l.pauseBefore || 0; l.start = +t.toFixed(3); l.end = +(t + l.dur).toFixed(3); t = l.end + GAP; });
 const endStart = +(t + 0.2).toFixed(3), total = +(endStart + ep.end.hold).toFixed(3);
 const TL = {
-  hook: ep.hook, region: ep.region, kind: ep.kind, hookEnd: Math.max(2.5, ep.lines[0].end + 0.4),
-  lines: ep.lines.map(({ scene, say, beat, start, end }) => ({ scene, say, beat, start, end })),
-  end: { start: endStart, boxes: ep.end.boxes }, dur: total,
+  hook: ep.hook, lean: ep.lean || null, region: ep.region, kind: ep.kind, hookEnd: Math.max(2.5, ep.lines[0].end + 0.4),
+  lines: ep.lines.map(({ scene, say, caption, beat, start, end }) => ({ scene, say, caption, beat, start, end })),
+  end: { ...ep.end, start: endStart }, dur: total,
 };
 writeFileSync(join(epDir, 'timings.json'), JSON.stringify(TL, null, 2));
 
@@ -42,6 +44,10 @@ const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, de
 await page.goto('file://' + join(here, 'insult.html'));
 await page.evaluate(tl => { window.TL = tl; }, TL);
 const shot = async (time, file) => { await page.evaluate(x => drawFrame(x), time); await page.screenshot({ path: file }); };
+if (times) {
+  for (const x of times) await shot(x, join(out, `t-${x}.png`));
+  await browser.close(); process.exit(0);
+}
 if (stillsOnly) {
   for (const [i, l] of TL.lines.entries()) await shot((l.start + l.end) / 2, join(out, `still-${i}.png`));
   await shot(endStart + 1.5, join(out, 'still-end.png'));
@@ -57,7 +63,7 @@ for (let i = 0; i < n; i++) await shot(i / FPS, join(frames, String(i).padStart(
 await browser.close();
 
 // 4. audio: voice lines at their start times + quiet street ambience, then encode
-const L = ep.lines, amb = join(here, '../assets/sfx/street-distant.ogg');
+const L = ep.lines.filter(l => l.wav), amb = join(here, '../assets/sfx/street-distant.ogg');
 const fc = L.map((l, i) => `[${i + 1}:a]adelay=${Math.round(l.start * 1000)}:all=1[v${i}];`).join('') +
   `[${L.length + 1}:a]atrim=0:${total},asetpts=PTS-STARTPTS,volume=0.25[amb];` +
   `${L.map((_, i) => `[v${i}]`).join('')}[amb]amix=inputs=${L.length + 1}:duration=longest:normalize=0,aformat=channel_layouts=stereo[a]`;

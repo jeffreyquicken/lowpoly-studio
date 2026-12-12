@@ -3,17 +3,66 @@
   "word": "Schieven architek",
   "region": "Brussels",
   "kind": "noun",
-  "voice": { "provider": "say", "name": "Daniel", "rate": 165 },
+  "voice": {
+    "provider": "say",
+    "name": "Daniel",
+    "rate": 165
+  },
   "lines": [
-    { "scene": "street", "say": "Schieven architek.", "speak": "Skeevun... arkee-teck." },
-    { "scene": "street", "say": "Brussels dialect. Literally: crooked architect." },
-    { "scene": "palace", "say": "In 1866, Brussels started building the Palace of Justice.", "speak": "In eighteen sixty-six, Brussels started building the Palace of Justice." },
-    { "scene": "palace", "say": "The biggest building of the century." },
-    { "scene": "palace", "say": "To make room, they knocked down part of the Marolles.", "speak": "To make room, they knocked down part of the Marol.", "beat": "demolish" },
-    { "scene": "palace", "say": "The Marolles had one word for the architect.", "speak": "The Marol had one word for the architect." },
-    { "scene": "palace", "say": "Schieven architek!", "speak": "Skeevun... arkee-teck!", "pauseBefore": 0.7, "beat": "bubble" },
-    { "scene": "street", "say": "Today: for anyone who builds something big. And wrong.", "pauseBefore": 0.6 }
+    {
+      "scene": "street",
+      "say": "Schieven architek.",
+      "speak": "Skeevun... arkee-teck."
+    },
+    {
+      "scene": "street",
+      "say": "Brussels dialect. Literally: crooked architect."
+    },
+    {
+      "scene": "palace",
+      "say": "In 1866, Brussels started building the Palace of Justice.",
+      "speak": "In eighteen sixty-six, Brussels started building the Palace of Justice."
+    },
+    {
+      "scene": "palace",
+      "say": "The biggest building of the century."
+    },
+    {
+      "scene": "palace",
+      "say": "To make room, they knocked down part of the Marolles.",
+      "speak": "To make room, they knocked down part of the Marol.",
+      "beat": "demolish"
+    },
+    {
+      "scene": "palace",
+      "say": "The Marolles had one word for the architect.",
+      "speak": "The Marol had one word for the architect."
+    },
+    {
+      "scene": "palace",
+      "say": "Schieven architek!",
+      "speak": "Skeevun... arkee-teck!",
+      "pauseBefore": 0.7,
+      "beat": "bubble"
+    },
+    {
+      "scene": "street",
+      "say": "Today: for anyone who builds something big. And wrong.",
+      "pauseBefore": 0.6
+    }
   ],
-  "end": { "scene": "map", "hold": 2.6, "boxes": ["USE RESPONSIBLY.", "YOUR REGION'S VERSION?"] },
-  "hook": ["SCHIEVEN", "ARCHITEK"]
+  "end": {
+    "hold": 3.0,
+    "map": true,
+    "meter": 2,
+    "safeFor": "EVERY ARCHITECT YOU KNOW."
+  },
+  "hook": [
+    "SCHIEVEN",
+    "ARCHITEK"
+  ],
+  "lean": [
+    0,
+    9
+  ]
 }

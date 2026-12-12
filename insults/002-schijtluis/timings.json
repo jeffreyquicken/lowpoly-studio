@@ -1,0 +1,54 @@
+{
+  "hook": [
+    "SCHIJTLUIS"
+  ],
+  "lean": null,
+  "region": "Flemish & Dutch",
+  "kind": "noun",
+  "hookEnd": 2.5,
+  "lines": [
+    {
+      "scene": "street",
+      "say": "Schijtluis.",
+      "start": 0.3,
+      "end": 1.369
+    },
+    {
+      "scene": "street",
+      "say": "Literally: shit louse.",
+      "start": 1.719,
+      "end": 3.44
+    },
+    {
+      "scene": "street",
+      "say": "A coward. Someone who is afraid of everything. Especially of things smaller than him.",
+      "beat": "pigeon-in",
+      "start": 3.79,
+      "end": 9.018
+    },
+    {
+      "scene": "street",
+      "say": "",
+      "caption": "Example.",
+      "beat": "flee",
+      "start": 9.368,
+      "end": 14.168
+    },
+    {
+      "scene": "street",
+      "say": "Schijtluis.",
+      "caption": "",
+      "beat": "pigeon-close",
+      "start": 14.818,
+      "end": 15.887
+    }
+  ],
+  "end": {
+    "hold": 2.6,
+    "map": false,
+    "meter": 2,
+    "safeFor": "GRANDMA.",
+    "start": 16.437
+  },
+  "dur": 19.037
+}

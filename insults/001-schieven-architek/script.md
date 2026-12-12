@@ -12,6 +12,6 @@ Pilot of "Belgian insult of the day" (ligne-claire style). Voice: macOS `say` Da
 | 6 | same | "The Marolles had one word for the architect." |
 | 7 | Speech bubble from a Marolles window | "Schieven architek!" |
 | 8 | Street; the Belgian looks up at the leaning house, then back | "Today: for anyone who builds something big. And wrong." |
-| end | Map of Belgium, Brussels pulses. "USE RESPONSIBLY." / "YOUR REGION'S VERSION?" | (silence, 2.6 s) |
+| end | Map of Belgium, Brussels pulses; offensiveness meter 2/5, "SAFE FOR: EVERY ARCHITECT YOU KNOW." | (silence, 3 s) |
 
 Facts: construction of the Palace of Justice (architect Joseph Poelaert) started in 1866 and it opened in 1883; part of the Marolles was expropriated for it, and "schieven architek" is told as the Marolles' insult for Poelaert. The origin is the popular story, not a proven etymology: keep "the story goes" in the caption.

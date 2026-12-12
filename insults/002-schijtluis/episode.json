@@ -1,0 +1,16 @@
+{
+  "id": "002-schijtluis",
+  "word": "Schijtluis",
+  "region": "Flemish & Dutch",
+  "kind": "noun",
+  "voice": { "provider": "say", "name": "Daniel", "rate": 165 },
+  "lines": [
+    { "scene": "street", "say": "Schijtluis.", "speak": "Skhite-louse." },
+    { "scene": "street", "say": "Literally: shit louse." },
+    { "scene": "street", "say": "A coward. Someone who is afraid of everything. Especially of things smaller than him.", "beat": "pigeon-in" },
+    { "scene": "street", "say": "", "caption": "Example.", "silent": 4.8, "beat": "flee" },
+    { "scene": "street", "say": "Schijtluis.", "speak": "Skhite-louse.", "caption": "", "beat": "pigeon-close", "pauseBefore": 0.3 }
+  ],
+  "end": { "hold": 2.6, "map": false, "meter": 2, "safeFor": "GRANDMA." },
+  "hook": ["SCHIJTLUIS"]
+}

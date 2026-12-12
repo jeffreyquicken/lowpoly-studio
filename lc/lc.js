@@ -131,9 +131,11 @@ function character(t, dr, o = {}) {
   const S1 = [326, 846], H1 = [330, 990];
   s += u;
   let a = sleeve(S1, ik(S1, H1, 92, 96, -1), H1, 28, 25, 22);
-  a += path('M 300 968 L 380 968 L 342 1088 Z', '#fbf8f0') + thin('M 312 1000 L 368 1000', 3);
+  if (!o.noCone) {
+    a += path('M 300 968 L 380 968 L 342 1088 Z', '#fbf8f0') + thin('M 312 1000 L 368 1000', 3);
   const fries = [[305, 930, -8], [318, 918, -3], [331, 926, 4], [344, 914, 2], [356, 924, 9], [367, 932, 14]];
   fries.forEach(([x, y, r], i) => { if (!(i === 1 && t > 1.45 && o.drop !== false)) a += `<g transform="rotate(${r} ${x} 968)">${rect(x, y, 13, 56, FRY, 2)}</g>`; });
+  }
   a += fist([318, 985], -0.15, 1);
   s += a;
   // head (pivot at the neck)
@@ -186,15 +188,20 @@ function droppedFry(t) {
   return `<g transform="rotate(${r.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})">${rect(x - 6, y - 26, 13, 52, FRY, 2)}</g>`;
 }
 function pigeon(t, dr) {
-  const arrive = 4.2, walking = t < arrive, step = Math.floor(dr / 2);
-  const x = walking ? lerp(1160, 300, t / arrive) : 300, y = 1505;
-  const peck = !walking && dr % 4 < 2, bob = walking ? (dr % 2 ? -12 : 0) : 0;
+  const arrive = 4.2, walking = t < arrive;
+  return pigeonAt(walking ? lerp(1160, 300, t / arrive) : 300, dr, { walking, peck: !walking && dr % 4 < 2 });
+}
+// pigeon facing left at x; o.walking (bob + legs), o.peck (head down), o.fry (fry in the beak)
+function pigeonAt(x, dr, o = {}) {
+  const y = 1505, step = Math.floor(dr / 2), walking = !!o.walking, peck = !!o.peck;
+  const bob = walking ? (dr % 2 ? -12 : 0) : 0;
   let s = poly([[x + 30, y - 10], [x + 78, y - 24], [x + 74, y + 2]], '#5d6470');
   const lx = walking ? (step % 2) * 8 : 0;
   s += line(x - 6, y + 22, x - 10 + lx, y + 40, 4, '#c46a6a') + line(x + 10, y + 22, x + 14 - lx, y + 40, 4, '#c46a6a');
   s += ell(x, y, 42, 27, '#9099a5') + path(`M ${x - 4} ${y - 10} Q ${x + 26} ${y - 20} ${x + 38} ${y + 4} Q ${x + 10} ${y + 12} ${x - 4} ${y - 10} Z`, '#737b88');
   const hx = peck ? x - 52 : x - 44 + bob, hy = peck ? y + 2 : y - 40;
   s += ell(peck ? x - 38 : x - 34 + bob * 0.4, peck ? y - 8 : y - 24, 16, 15, '#6f8a7e') + ell(hx, hy, 14, 13, '#8d96a2');
+  if (o.fry) s += `<g transform="rotate(-12 ${hx - 20} ${hy + 2})">${rect(hx - 52, hy - 3, 44, 11, FRY, 2)}</g>`;
   s += poly([[hx - 13, hy - 2], [hx - 26, hy + 3], [hx - 13, hy + 5]], '#3a3a3a') + `<circle cx="${hx - 3}" cy="${hy - 3}" r="3.5" fill="${INK}"/>`;
   return s;
 }
