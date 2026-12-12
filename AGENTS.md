@@ -13,7 +13,7 @@ Deterministic low-poly character episodes for a short-form channel (first series
 - `episodes/test-<name>/`: silent look-test episodes (one still per shot), not for publishing.
 - `sets/<id>.js`: export `meta` (anchors, shots, beats, params) + `build(kit)` -> `{group, bg, anchors, shots, update(t, params, beat)}`
 - `episodes/<id>/`: `episode.json` (source), `post.md` (caption for all platforms + YouTube title), `elevenlabs.md` (paste-ready ElevenLabs script with tags), `timings.json` (generated), `audio/` (generated, ignored), `out/` (stills + mp4)
-- `tools/`: `ep.mjs` (all steps), `validate.mjs`, `voice.mjs`, `mix.mjs` (sfx/ambience/music -> `audio/mix.wav`, `out/credits.txt`), `render.mjs`; sound library in `assets/sfx/` (decision 0002)
+- `tools/`: `ep.mjs` (all steps), `validate.mjs`, `voice.mjs`, `mix.mjs` (sfx/ambience/music -> `audio/mix.wav`, `out/credits.txt`), `render.mjs`, `cover.mjs` (post cover), `carousel.mjs` (year-end 'Wrapped' carousel from `slides.json`, 1080x1350); sound library in `assets/sfx/` (decision 0002)
 - `docs/bible.md`: series bible (cast, tone, episode ideas). `brand/`: channel art (profile pictures, YouTube banner from `episodes/brand-banner`). `docs/look-test/`: early look-test images.
 - `docs/STATUS.md`: current state and next steps. Read first. `docs/episode-format.md`: every episode.json field.
 - `docs/decisions/`: why things are the way they are.

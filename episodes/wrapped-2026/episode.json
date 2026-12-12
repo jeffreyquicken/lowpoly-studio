@@ -1,0 +1,142 @@
+{
+ "id": "wrapped-2026",
+ "series": "dirk",
+ "title": "Dirk's 2026, Wrapped (carousel images, not a video)",
+ "format": "9:16",
+ "voice": {
+  "provider": "say",
+  "voice": "Grandpa (English (UK))",
+  "rate": 150
+ },
+ "defaults": {
+  "set": "garden",
+  "cast": [],
+  "params": {
+   "koterij": 6
+  }
+ },
+ "lines": [
+  {
+   "duration": 1.0,
+   "shot": "koterij",
+   "params": {
+    "koterij": 6,
+    "wrapped": 1
+   }
+  },
+  {
+   "duration": 1.0,
+   "set": "kitchen",
+   "cast": [
+    {
+     "id": "dirk",
+     "at": "seat"
+    }
+   ],
+   "params": {},
+   "shot": "close"
+  },
+  {
+   "duration": 1.0,
+   "set": "frituur",
+   "cast": [],
+   "params": {
+    "queue": 0
+   },
+   "shot": "board"
+  },
+  {
+   "duration": 1.0,
+   "set": "garden",
+   "cast": [
+    {
+     "id": "dirk",
+     "at": "by-koterij"
+    }
+   ],
+   "params": {
+    "koterij": 6
+   },
+   "speaker": "dirk",
+   "shot": "medium",
+   "pose": "shrug"
+  },
+  {
+   "duration": 1.0,
+   "cast": [],
+   "shot": "wide"
+  },
+  {
+   "duration": 1.0,
+   "set": "platform",
+   "cast": [],
+   "params": {
+    "train": 1,
+    "crowd": 1,
+    "delays": 0
+   },
+   "shot": "board"
+  },
+  {
+   "duration": 1.0,
+   "set": "kitchen",
+   "cast": [
+    {
+     "id": "jeanluc",
+     "at": "seat-left"
+    },
+    {
+     "id": "dirk",
+     "at": "seat-side"
+    }
+   ],
+   "params": {
+    "border": 1,
+    "salt": 1
+   },
+   "speaker": "dirk",
+   "shot": "dinner"
+  },
+  {
+   "duration": 1.0,
+   "cast": [
+    {
+     "id": "kevin",
+     "at": "stand"
+    }
+   ],
+   "params": {},
+   "speaker": "kevin",
+   "shot": "medium",
+   "face": "smug"
+  },
+  {
+   "duration": 1.0,
+   "cast": [
+    {
+     "id": "marleen",
+     "at": "counter"
+    },
+    {
+     "id": "dirk",
+     "at": "seat"
+    }
+   ],
+   "params": {},
+   "speaker": "dirk",
+   "shot": "wide"
+  },
+  {
+   "duration": 1.0,
+   "cast": [
+    {
+     "id": "dirk",
+     "at": "seat"
+    }
+   ],
+   "params": {},
+   "speaker": "dirk",
+   "shot": "face"
+  }
+ ]
+}

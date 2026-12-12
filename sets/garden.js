@@ -1,6 +1,7 @@
 // Back garden in the rain: brick row house, terrace, hedge, and Dirk's koterij.
 // Param `koterij` (1..6): every level adds another self-built extension. Param `split` (0/1): the front is painted half white, half brown (the Belgian compromise). Beat `bird-plank`: a bird lands, a plank falls. Beat `bird-flag` (needs koterij >= 5): a bird lands on the Belgian flag, its weight slides the flag down the pole to the roof.
 // Param `spain` (0/1): a small Spanish flag on the level-3 roof, left of the tower (needs koterij 6), flapping.
+// Param `wrapped` (0/1): the original shed is gift-wrapped: red ribbon around it and a big bow on the front (year-end 'Wrapped' carousel).
 // Param `sheep` (0/1): a black sheep on the grass in front of the koterij. Beat `sheep-look`: it turns its head to the camera. Shot `sheep`.
 import * as THREE from 'three';
 import { smooth, hash } from '../engine/kit.js';
@@ -10,7 +11,7 @@ export const meta = {
   anchors: ['stand', 'by-koterij'],
   shots: ['wide', 'koterij', 'pan-koterij', 'sheep'],
   beats: ['bird-plank', 'sheep-look', 'bird-flag'],
-  params: ['koterij', 'split', 'sheep', 'spain'],
+  params: ['koterij', 'split', 'sheep', 'spain', 'wrapped'],
 };
 
 export function build(kit) {
@@ -70,6 +71,17 @@ export function build(kit) {
   A(new THREE.PlaneGeometry(1.3, 1.8), brownM, [1.75, 0.9, 0.903], undefined, undefined, paint);
   A(box(0.03, 2.1, 0.01), '#2b2b2b', [0, 1.05, 0.956], undefined, undefined, paint);   // the border
   A(box(0.8, 1.8, 0.01), '#f2f0e8', [-0.45, 0.9, 0.99], undefined, undefined, paint);   // the door is on the white side
+  // gift ribbon (param wrapped): a horizontal band around the shed, a vertical one between door and window, a bow where they cross
+  const ribbon = group(K);
+  const RED = '#d0202e', RED2 = '#a8141f';
+  A(box(2.26, 0.22, 1.96), RED, [0, 1.25, 0], undefined, undefined, ribbon);
+  A(box(0.22, 2.16, 1.96), RED, [0.1, 1.06, 0], undefined, undefined, ribbon);
+  const bow = group(ribbon, [0.1, 1.25, 1.02]);
+  for (const s of [-1, 1]) {
+    A(new THREE.ConeGeometry(0.26, 0.5, 5), s < 0 ? RED : RED2, [s * 0.27, 0.06, 0], [0, 0, s * 80 * DEG], [1, 1, 0.45], bow);   // loops
+    A(box(0.12, 0.55, 0.03), RED2, [s * 0.12, -0.32, 0.01], [0, 0, s * 0.35], undefined, bow);                               // tails
+  }
+  A(box(0.16, 0.16, 0.12), RED2, [0, 0, 0.02], undefined, undefined, bow);                                                    // knot
   const L2 = lvl();                                   // 2: grey block side extension, flat roof
   A(box(1.3, 1.8, 1.6), texMat(blockTex), [1.75, 0.9, 0.1], undefined, undefined, L2);
   A(box(1.45, 0.06, 1.75), '#3d3d3d', [1.75, 1.83, 0.1], undefined, undefined, L2);
@@ -152,6 +164,7 @@ export function build(kit) {
       levels.forEach((g, i) => { g.visible = i < n; });
       paint.visible = (params.split ?? 0) >= 1; paint.children[3].visible = n >= 2;
       sheep.visible = (params.sheep ?? 0) >= 1;
+      ribbon.visible = (params.wrapped ?? 0) >= 1;
       spain.visible = (params.spain ?? 0) >= 1 && n >= 6;
       cloth.rotation.y = 0.25 * Math.sin(t * 5.5) - 0.3; cloth.rotation.z = 0.04 * Math.sin(t * 7.1);
       // beat sheep-look: grazing (head down), then the head comes up and turns to the camera (0.4..1.2 s); otherwise it looks ahead

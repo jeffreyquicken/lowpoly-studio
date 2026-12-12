@@ -1,0 +1,19 @@
+{
+  "note": "Dirk's 2026, Wrapped: Instagram/TikTok carousel, 1080x1350. 'line' = which line of episode.json gives the image. Render: node tools/carousel.mjs episodes/wrapped-2026",
+  "slides": [
+    { "layout": "intro", "line": 0, "bg": "#ff4632", "ink": "#ffffff", "accent": "#ffd23f", "kicker": "Dirk. 58. Belgian.", "title": "2026", "sub": "Wrapped.", "focus": "50% 55%" },
+    { "layout": "stat", "line": 1, "bg": "#1e3264", "ink": "#ffffff", "accent": "#cdf564", "shape": "circle", "label": "Governments", "value": "6", "sub": "1 fell. So far.", "focus": "50% 35%" },
+    { "layout": "list", "line": 2, "bg": "#cdf564", "ink": "#151515", "accent": "#ff4632", "label": "Top sauces", "items": ["Mayonnaise", "Mayonnaise", "Mayonnaise", "Mayonnaise", "Andalouse"], "sub": "51 Fridays. We don't talk about #5.", "focus": "50% 30%" },
+    { "layout": "stat", "line": 3, "bg": "#f573a0", "ink": "#151515", "accent": "#1e3264", "shape": "arch", "label": "Most used phrase", "value": "“I was not aware.”", "small": true, "sub": "Saved me 1 permit.", "focus": "50% 40%" },
+    { "layout": "stat", "line": 4, "bg": "#ffd23f", "ink": "#151515", "accent": "#d0202e", "shape": "rounded", "label": "Koterij extensions", "value": "6", "sub": "Permits: 0.<br>Planks lost to birds: 7.", "focus": "75% 40%" },
+    { "layout": "stat", "line": 5, "bg": "#151515", "ink": "#ffffff", "accent": "#ffd23f", "shape": "rounded", "label": "Trains on time", "value": "1", "sub": "Nobody was ready.", "focus": "50% 18%" },
+    { "layout": "stat", "line": 6, "bg": "#6f3cff", "ink": "#ffffff", "accent": "#f573a0", "shape": "circle", "label": "Words understood", "value": "0", "sub": "Jean-Luc and me. 31 years.<br>Very good relationship.", "focus": "50% 60%" },
+    { "layout": "stat", "line": 7, "bg": "#19a974", "ink": "#ffffff", "accent": "#151515", "shape": "arch", "label": "Kevin's job", "value": "Unknown", "small": true, "sub": "Promotions: 1.", "focus": "50% 30%" },
+    { "layout": "stat", "line": 8, "bg": "#ff9f1c", "ink": "#151515", "accent": "#1e3264", "shape": "circle", "label": "Missing", "value": "€10 billion", "small": true, "sub": "Suspects: everybody.", "focus": "50% 55%" },
+    { "layout": "personality", "line": 9, "bg": "#151515", "ink": "#ffffff", "accent": "#ffd23f", "label": "Your Belgian personality", "value": "The koterij", "sub": "Never finished.<br>No permit.<br>Still standing.", "end": "Allez.", "focus": "50% 40%" },
+    { "layout": "summary", "line": 0, "bg": "#ffd23f", "ink": "#151515", "accent": "#d0202e", "title": "Dirk's 2026",
+      "cols": [ { "label": "Top people", "items": ["Marleen", "Jean-Luc", "Kevin", "The frietman", "The inspector"] },
+                { "label": "Top phrases", "items": ["Allez.", "It's fine.", "I was not aware.", "Mayonnaise.", "Andalouse."] } ],
+      "stats": [ { "label": "Governments", "value": "6" }, { "label": "Personality", "value": "The koterij" } ], "focus": "50% 55%" }
+  ]
+}
