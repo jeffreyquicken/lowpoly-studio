@@ -1,0 +1,69 @@
+{
+  "hook": [
+    "SCHIEVEN",
+    "ARCHITEK"
+  ],
+  "region": "Brussels",
+  "kind": "noun",
+  "hookEnd": 2.5,
+  "lines": [
+    {
+      "scene": "street",
+      "say": "Schieven architek.",
+      "start": 0.3,
+      "end": 1.961
+    },
+    {
+      "scene": "street",
+      "say": "Brussels dialect. Literally: crooked architect.",
+      "start": 2.311,
+      "end": 5.843
+    },
+    {
+      "scene": "palace",
+      "say": "In 1866, Brussels started building the Palace of Justice.",
+      "start": 6.193,
+      "end": 10.689
+    },
+    {
+      "scene": "palace",
+      "say": "The biggest building of the century.",
+      "start": 11.039,
+      "end": 12.917
+    },
+    {
+      "scene": "palace",
+      "say": "To make room, they knocked down part of the Marolles.",
+      "beat": "demolish",
+      "start": 13.267,
+      "end": 16.044
+    },
+    {
+      "scene": "palace",
+      "say": "The Marolles had one word for the architect.",
+      "start": 16.394,
+      "end": 18.632
+    },
+    {
+      "scene": "palace",
+      "say": "Schieven architek!",
+      "beat": "bubble",
+      "start": 19.682,
+      "end": 21.343
+    },
+    {
+      "scene": "street",
+      "say": "Today: for anyone who builds something big. And wrong.",
+      "start": 22.293,
+      "end": 25.86
+    }
+  ],
+  "end": {
+    "start": 26.41,
+    "boxes": [
+      "USE RESPONSIBLY.",
+      "YOUR REGION'S VERSION?"
+    ]
+  },
+  "dur": 29.01
+}

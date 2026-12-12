@@ -1,0 +1,142 @@
+<!doctype html>
+<!-- Belgian insult of the day: ligne-claire episode page. drawFrame(t) reads window.TL (timeline from render.mjs). -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}svg{display:block}</style></head>
+<body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <filter id="wobble" filterUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920">
+      <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="boil0" filterUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="1"/>
+      <feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="boil1" filterUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="2"/>
+      <feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="boil2" filterUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="3"/>
+      <feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="grain" filterUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="4" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.25  0 0 0 0 0.2  0 0 0 0 0.15  0.9 0 0 0 -0.32"/>
+    </filter>
+  </defs>
+  <g id="bg" filter="url(#wobble)"></g>
+  <g id="dim"></g>
+  <g id="fg"></g>
+  <g id="hook"></g>
+  <g id="boxes"></g>
+  <rect width="1080" height="1920" fill="#f1e2c4" style="mix-blend-mode:multiply" opacity="0.28"/>
+  <rect width="1080" height="1920" filter="url(#grain)"/>
+</svg>
+<script src="../lc/lc.js"></script>
+<script src="../lc/belgium.js"></script>
+<script>
+const bgStreet = background({ lean: [0, 9] });
+const PAPER = '#efe4cc', STONE = '#cfc6ae', STONED = '#b3a88d';
+
+function palace(t, dr, L) {
+  let s = rect(0, 0, 1080, 1920, '#dde4e1');
+  s += path('M -20 1300 C 200 1240 880 1240 1100 1300 L 1100 1500 L -20 1500 Z', '#a9b59a');
+  // dome, drum, body, colonnade
+  s += path('M 360 720 C 360 520 720 520 720 720 Z', '#8fa39b');
+  for (const x of [420, 480, 540, 600, 660]) s += thin(`M ${x} 720 C ${x + (x - 540) * 0.1} 640 ${540 + (x - 540) * 0.6} 570 540 552`, 3);
+  s += rect(522, 500, 36, 50, STONE) + path('M 500 500 L 510 462 L 525 482 L 540 452 L 555 482 L 570 462 L 580 500 Z', '#e0b43c') + `<circle cx="540" cy="446" r="9" fill="#e0b43c" ${st}/>`;
+  s += rect(300, 700, 480, 40, STONED) + rect(330, 720, 420, 200, STONE) + rect(250, 905, 580, 75, STONE) + rect(230, 960, 620, 20, STONED);
+  for (let x = 350; x <= 720; x += 46) s += rect(x, 740, 20, 160, '#e2dbc6');
+  s += rect(300, 905, 480, 30, STONED);
+  s += rect(120, 1030, 840, 330, STONE) + rect(150, 975, 780, 60, STONED);
+  s += poly([[400, 975], [680, 975], [540, 890]], STONE);
+  for (let x = 170; x <= 890; x += 56) s += rect(x, 1060, 26, 230, '#e2dbc6') + rect(x - 6, 1052, 38, 14, STONED);
+  s += path('M 490 1360 L 490 1200 C 490 1150 590 1150 590 1200 L 590 1360 Z', '#4a4238');
+  s += rect(100, 1350, 880, 40, STONED);
+  // Marolles houses in front; the left four get knocked down
+  const dem = L.find(l => l.beat === 'demolish');
+  const H = [[-10, 250, '#b65a42'], [120, 210, '#e4d4b1'], [250, 240, '#97452f'], [380, 200, '#cbb68c'], [520, 260, '#b65a42'], [660, 220, '#d9c7a0'], [790, 250, '#97452f'], [920, 230, '#e4d4b1']];
+  H.forEach(([x, h, c], i) => {
+    const top = 1640 - h;
+    let g = poly(gable(x, 135, top, 1640, 2), c) + win(x + 35, top + 105, 64, 80) + rect(x + 46, 1560, 40, 80, '#3a2f28');
+    if (dem && i < 4) {
+      const t0 = dem.start + 0.35 + i * 0.35, k = Math.max(0, Math.min(1, (t - t0) / 0.45));
+      if (k >= 1) { s += poly([[x + 5, 1640], [x + 40, 1600], [x + 75, 1622], [x + 110, 1592], [x + 132, 1640]], '#7d6c58'); return; }
+      if (k > 0) {
+        g = `<g transform="translate(${-k * 40} ${k * k * 120}) rotate(${-k * 70} ${x} 1640)">${g}</g>`;
+        for (let j = 0; j < 4; j++) g += ell(x + 20 + j * 35, 1630 - k * 30 - hash(j + i) * 20, 22 + k * 18, 16 + k * 12, '#d8cfbd');
+      }
+    }
+    s += g;
+  });
+  s += rect(-10, 1640, 1100, 300, '#8b8478');
+  for (let r = 0; r < 6; r++) for (let x = -30 + (r % 2) * 40; x < 1080; x += 88) s += `<rect x="${x}" y="${1655 + r * 44}" width="80" height="36" rx="10" fill="${hash(r * 17 + x) > .5 ? '#9a9387' : '#837c70'}" stroke="${INK}" stroke-width="3"/>`;
+  const bub = L.find(l => l.beat === 'bubble');
+  if (bub && t >= bub.start - 0.1 && t < bub.end + 0.4) {
+    s += path('M 700 1470 L 760 1360 L 800 1380 Z', '#fffdf6') + path('M 560 1160 C 560 1080 1060 1080 1060 1160 C 1060 1250 900 1280 820 1274 C 760 1280 560 1250 560 1160 Z', '#fffdf6');
+    s += `<text x="810" y="1160" text-anchor="middle" font-family="Avenir Next Condensed" font-weight="800" font-size="58" fill="${INK}">SCHIEVEN</text><text x="810" y="1222" text-anchor="middle" font-family="Avenir Next Condensed" font-weight="800" font-size="58" fill="${INK}">ARCHITEK!</text>`;
+  }
+  return s;
+}
+
+function map(t, dr) {
+  const sc = 900 / BELGIUM.w, ox = 90, oy = 640;
+  let s = rect(0, 0, 1080, 1920, PAPER);
+  s += `<g transform="translate(${ox} ${oy}) scale(${sc})"><path d="${BELGIUM.d}" fill="#e4d4b1" stroke="${INK}" stroke-width="${LW / sc}" stroke-linejoin="round"/></g>`;
+  const [bx, by] = [ox + BELGIUM.brussels[0] * sc, oy + BELGIUM.brussels[1] * sc], p = [0, 1, 2, 1][Math.floor(dr / 2) % 4];
+  s += `<circle cx="${bx}" cy="${by}" r="${34 + p * 8}" fill="none" stroke="#c0392b" stroke-width="5" opacity="0.7"/>` + `<circle cx="${bx}" cy="${by}" r="17" fill="#c0392b" ${st}/>`;
+  s += `<text x="${bx + 40}" y="${by - 40}" font-family="Avenir Next Condensed" font-weight="800" font-size="56" fill="${INK}">BRUSSELS</text>`;
+  return s;
+}
+
+function wrap(txt, n = 26) {
+  const out = []; let cur = '';
+  for (const w of txt.split(' ')) { if ((cur + ' ' + w).trim().length > n) { out.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); }
+  return cur ? [...out, cur] : out;
+}
+function drawBoxes(rows, y0 = 170, size = 52) {
+  const g = document.getElementById('boxes'); g.innerHTML = '';
+  rows.forEach((txt, i) => {
+    const y = y0 + i * (size + 46);
+    g.insertAdjacentHTML('beforeend', `<text x="86" y="${y + size + 4}" font-family="Avenir Next Condensed" font-weight="700" font-size="${size}" letter-spacing="2" fill="${INK}">${txt}</text>`);
+    const w = g.lastElementChild.getComputedTextLength();
+    g.lastElementChild.insertAdjacentHTML('beforebegin', `<rect x="60" y="${y}" width="${w + 52}" height="${size + 26}" fill="#f6dc72" ${st}/>`);
+  });
+}
+function drawHook(on) {
+  const g = document.getElementById('hook'); g.innerHTML = '';
+  if (!on) return;
+  const [a, b] = TL.hook;
+  g.insertAdjacentHTML('beforeend', `<rect x="70" y="150" width="940" height="330" fill="#f6dc72" ${st}/>` +
+    `<text x="540" y="290" text-anchor="middle" font-family="Avenir Next Condensed" font-weight="800" font-size="140" letter-spacing="4" fill="${INK}">${a}</text>` +
+    `<text x="540" y="430" text-anchor="middle" font-family="Avenir Next Condensed" font-weight="800" font-size="140" letter-spacing="4" fill="${INK}">${b}</text>` +
+    `<rect x="300" y="460" width="480" height="70" fill="#fffdf6" ${st}/>` +
+    `<text x="540" y="510" text-anchor="middle" font-family="Avenir Next Condensed" font-weight="600" font-style="italic" font-size="44" fill="${INK}">${TL.region} · ${TL.kind}</text>`);
+}
+
+window.drawFrame = (time) => {
+  const dr = Math.floor(time * FPS + 1e-6), t = dr / FPS;
+  const L = TL.lines, cur = L.filter(l => t >= l.start - 0.25).pop() || L[0];
+  const scene = t >= TL.end.start ? 'map' : cur.scene;
+  const boil = `url(#boil${Math.floor(dr / 2) % 3})`;
+  const bg = document.getElementById('bg'), fg = document.getElementById('fg');
+  if (bg.dataset.scene !== scene) { bg.dataset.scene = scene; bg.innerHTML = scene === 'street' ? bgStreet : ''; }
+  document.getElementById('dim').innerHTML = '';
+  if (scene === 'street') {
+    const lt = t - cur.start, look = cur === L[L.length - 1] ? (seg(lt, 0.2, 0.5) - seg(lt, 2.4, 2.7)) : 1;
+    fg.innerHTML = `<g filter="${boil}">${character(t, dr, { lift: 0, look, poke: false, chew: false, drip: false, drop: false, forkFry: false, mouth: false, blink: (t % 3.1) < 0.15 })}</g>`;
+  } else if (scene === 'palace') fg.innerHTML = `<g filter="${boil}">${palace(t, dr, L)}</g>`;
+  else fg.innerHTML = `<g filter="${boil}">${map(t, dr)}</g>`;
+  const hookOn = t < TL.hookEnd;
+  drawHook(hookOn);
+  if (scene === 'map') drawBoxes(TL.end.boxes.slice(0, t > TL.end.start + 0.6 ? 2 : 1), 200, 64);
+  else if (hookOn) drawBoxes([], 0);
+  else {
+    // comic caption: the current line
+    drawBoxes(wrap(cur.say.toUpperCase()));
+  }
+  document.getElementById('boxes').setAttribute('filter', boil);
+  document.getElementById('hook').setAttribute('filter', boil);
+};
+</script></body></html>

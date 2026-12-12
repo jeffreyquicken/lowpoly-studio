@@ -3,3 +3,5 @@ episodes/*/audio/
 episodes/*/frames/
 *.sync-conflict-*
 .DS_Store
+insults/*/audio/
+insults/*/out/frames/
