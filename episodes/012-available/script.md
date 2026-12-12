@@ -1,6 +1,6 @@
 # 012 – Available (script, approved 2026-12-12)
 
-Topical: the federal government fell on 2026-12-12. Dirk makes himself available; every qualification is a Belgian-politics habit. Joke on the system and on Dirk; no parties, no names. Callbacks: koterij since 2018 (ep 1, 7 "permit"), "I was not aware" (ep 3), the bilingual family coalition (ep 4). Sets: garden + kitchen. Opens and ends on the koterij (loop). Replaces the "Caretaker" draft (not funny enough).
+Topical: the federal government fell on 2026-12-12. Dirk makes himself available; every qualification is a Belgian-politics habit. Joke on the system and on Dirk; no parties, no names. Callbacks: koterij since 2018 (ep 1, 7 "permit"), "I was not aware" (ep 3), the bilingual family coalition (ep 4). Sets: garden + kitchen. Opens and ends on the koterij (loop). End beat changed on Jeffrey's request: the flag goes down instead of a plank. Replaces the "Caretaker" draft (not funny enough).
 
 | # | Shot | Line (Dirk) |
 |---|---|---|
@@ -11,4 +11,4 @@ Topical: the federal government fell on 2026-12-12. Dirk makes himself available
 | 5 | Marleen, medium | Marleen said: Dirk, you can't even get a majority in this kitchen. |
 | 6 | Dirk, close, finger-up | I said: Marleen... neither can they. |
 | 7 | face | Allez. |
-| end | koterij, 2.5 s | bird lands, plank falls |
+| end | koterij, 3.0 s | a pigeon lands on the Belgian flag; its weight slides the flag down the pole to the roof (new garden beat `bird-flag`) |

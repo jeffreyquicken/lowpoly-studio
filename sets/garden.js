@@ -1,5 +1,5 @@
 // Back garden in the rain: brick row house, terrace, hedge, and Dirk's koterij.
-// Param `koterij` (1..6): every level adds another self-built extension. Param `split` (0/1): the front is painted half white, half brown (the Belgian compromise). Beat `bird-plank`: a bird lands, a plank falls.
+// Param `koterij` (1..6): every level adds another self-built extension. Param `split` (0/1): the front is painted half white, half brown (the Belgian compromise). Beat `bird-plank`: a bird lands, a plank falls. Beat `bird-flag` (needs koterij >= 5): a bird lands on the Belgian flag, its weight slides the flag down the pole to the roof.
 // Param `spain` (0/1): a small Spanish flag on the level-3 roof, left of the tower (needs koterij 6), flapping.
 // Param `sheep` (0/1): a black sheep on the grass in front of the koterij. Beat `sheep-look`: it turns its head to the camera. Shot `sheep`.
 import * as THREE from 'three';
@@ -9,7 +9,7 @@ export const meta = {
   name: 'garden',
   anchors: ['stand', 'by-koterij'],
   shots: ['wide', 'koterij', 'pan-koterij', 'sheep'],
-  beats: ['bird-plank', 'sheep-look'],
+  beats: ['bird-plank', 'sheep-look', 'bird-flag'],
   params: ['koterij', 'split', 'sheep', 'spain'],
 };
 
@@ -85,7 +85,8 @@ export function build(kit) {
   A(new THREE.SphereGeometry(0.28, 8, 4, 0, Math.PI * 2, 0, Math.PI * 0.35), new THREE.MeshLambertMaterial({ color: '#e6e6e6', flatShading: true, side: THREE.DoubleSide }), [1.75, 2.15, 0.6], [1.2, 0, 0.4], undefined, L5);
   A(cyl(0.07, 0.07, 0.9, 7), '#3a3a3a', [-0.75, 3.55, -0.3], undefined, undefined, L5);
   A(cyl(0.015, 0.015, 1.2, 4), '#ddd', [0.4, 3.9, -0.3], undefined, undefined, L5);
-  ['#111', '#f2c618', '#d8232a'].forEach((c, i) => A(box(0.14, 0.3, 0.01), c, [0.48 + i * 0.14, 4.32, -0.3], undefined, undefined, L5));
+  const flag = group(L5);                             // Belgian flag (slides down in the bird-flag beat)
+  ['#111', '#f2c618', '#d8232a'].forEach((c, i) => A(box(0.14, 0.3, 0.01), c, [0.48 + i * 0.14, 4.32, -0.3], undefined, undefined, flag));
   const L6 = lvl();                                   // 6: a little tower. Of course.
   A(box(0.7, 0.9, 0.7), texMat(plankTex('#e2d6b4', '#bfb293')), [-0.2, 3.8, -0.1], undefined, undefined, L6);
   A(new THREE.ConeGeometry(0.6, 0.6, 4), '#8a3f2b', [-0.2, 4.55, -0.1], [0, 45 * DEG, 0], undefined, L6);
@@ -133,6 +134,7 @@ export function build(kit) {
   G.fog = null;
 
   const ROOF = [2.6 + 0.2, 2.32, -2.2 + 0.9];   // bird landing spot on the shed roof edge (set coords)
+  const FLAG = [2.6 + 0.62, 4.47 + 0.08, -2.2 - 0.3];   // bird landing spot on the top edge of the Belgian flag (set coords)
   return {
     group: G, bg: '#9aa6b0', fog: ['#9aa6b0', 6, 22],
     anchors: {
@@ -161,9 +163,22 @@ export function build(kit) {
         rainPos.set([x, y, z, x - 0.02, y + 0.25, z], i * 6);
       }
       rainGeo.attributes.position.needsUpdate = true;
+      // beat bird-flag: bird flies in (0..1.2 s), lands on the flag, a short wobble, then the flag slides down the pole to the roof with the bird on it (1.6..2.4 s)
+      const ft = beat?.name === 'bird-flag' ? beat.t : null;
+      flag.position.y = 0;
+      if (ft !== null && ft > 0) {
+        const f = smooth(Math.min(1, ft / 1.2));
+        const wobble = ft > 1.2 && ft < 1.6 ? -0.03 * Math.sin((ft - 1.2) * 30) * (1.6 - ft) : 0;
+        const drop = ft > 1.6 ? -0.68 * smooth(Math.min(1, (ft - 1.6) / 0.8)) : 0;
+        flag.position.y = wobble + drop;
+        bird.position.set(FLAG[0] + (1 - f) * 3.5, FLAG[1] + (1 - f) * 1.2 + Math.sin(f * Math.PI) * 0.3 + flag.position.y, FLAG[2]);
+        bird.rotation.y = Math.PI;
+        const flap = ft < 1.2 ? Math.sin(ft * 40) * 0.8 : (ft > 1.6 && ft < 1.75 ? 0.6 : 0);
+        wings.forEach((w, i) => { w.rotation.x = (i ? 1 : -1) * flap; });
+      }
       // beat: bird flies in (0..1.2 s), lands, then the plank falls (1.6..2.4 s)
       const bt = beat?.name === 'bird-plank' ? beat.t : null;
-      bird.visible = bt !== null && bt > 0;
+      bird.visible = (bt !== null && bt > 0) || (ft !== null && ft > 0);
       plank.position.set(0, 2.06, 1.0); plank.rotation.set(0, 0, 0);
       if (bt !== null && bt > 0) {
         const f = smooth(bt / 1.2);
