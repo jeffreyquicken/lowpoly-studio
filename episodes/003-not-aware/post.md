@@ -6,12 +6,12 @@
 `episodes/003-not-aware/out/003-not-aware.mp4` (40 s, 1080x1920). Upload this file on every platform, never a download from another app (watermarks get pushed less).
 
 ## 2. Cover (same on all three platforms)
-`episodes/003-not-aware/out/cover.png` is ready: the frame at 24 s with **I used the minister's excuse** as big text, placed so the profile grids don't cut it off. Send it to your phone together with the MP4.
+`episodes/003-not-aware/out/cover.png` is ready: the frame at 17 s with **I used the minister's excuse** as big text, placed so the profile grids don't cut it off. Send it to your phone together with the MP4.
 - Instagram: *Edit cover* → *Add from camera roll* → `cover.png`.
-- TikTok: *Edit cover* → upload `cover.png` if the app offers it. Otherwise pick the frame at 24 s and type the text in the cover editor.
-- YouTube: *Thumbnail* → upload `cover.png` if the app offers it. Otherwise pick the frame at 24 s (the app can't add text then).
+- TikTok: *Edit cover* → upload `cover.png` if the app offers it. Otherwise pick the frame at 17 s and type the text in the cover editor.
+- YouTube: *Thumbnail* → upload `cover.png` if the app offers it. Otherwise pick the frame at 17 s (the app can't add text then).
 
-Re-make it: `node tools/cover.mjs episodes/003-not-aware --t 24 --text "I used the minister's excuse" --stress excuse`
+Re-make it: `node tools/cover.mjs episodes/003-not-aware --t 17 --text "I used the minister's excuse" --stress excuse`
 
 ## 3. Instagram (Reel)
 Caption, paste as is:
