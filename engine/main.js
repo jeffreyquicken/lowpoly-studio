@@ -15,7 +15,7 @@ const [W, H] = FORMATS[episode.format ?? '9:16'];
 const timings = await fetch(`/${ep}/timings.json`).then(r => r.json());
 const L = resolveTimeline(episode, timings);
 
-const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: true });   // alpha: plate sets (decision 0003)
 renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene();
@@ -34,6 +34,8 @@ const rigFor = (id, stance) => {
   if (!rigs[k]) { const r = CHARACTERS[id].build(kit, stance); r.root.visible = false; scene.add(r.root); rigs[k] = r; }
   return rigs[k];
 };
+// plate sets (real photo behind the 3D layer): load the photo before the first frame
+await Promise.all(Object.values(sets).filter(s => s.plate).map(s => { s.plate.img = new Image(); s.plate.img.src = s.plate.src; return s.plate.img.decode(); }));
 const anchorOf = (l, c, j) => { const set = sets[l.set]; return set.anchors[c.at ?? Object.keys(set.anchors)[j]]; };
 L.forEach(l => l.cast.forEach((c, j) => rigFor(c.id, anchorOf(l, c, j).stance)));
 
@@ -42,6 +44,9 @@ const CHAR_SHOT = {               // relative to the speaker's head: distance, s
   close:  { d: 1.2,  dx: 0.1,  dy: -0.03, ly: -0.09, fov: 38 },
   medium: { d: 2.0,  dx: 0.5,  dy: -0.11, ly: -0.24, fov: 46 },
   full:   { d: 3.6,  dx: 0.6,  dy: -0.35, ly: -0.6,  fov: 50 },
+};
+const PLATE_CROP = {             // character shots in a plate set = crops around the speaker's head: zoom, head height in the crop (0 = top)
+  face: { z: 7, hy: 0.42 }, close: { z: 5, hy: 0.36 }, medium: { z: 3.2, hy: 0.3 }, full: { z: 2.0, hy: 0.25 },
 };
 const v3 = (a) => new THREE.Vector3(...a);
 const lineAt = (t) => { let i = 0; while (i + 1 < L.length && t >= L[i + 1].start) i++; return i; };
@@ -52,8 +57,8 @@ function drawFrame(t) {
   const u = Math.min(1, Math.max(0, (t - l.start) / Math.max(0.001, next - l.start)));
   const set = sets[l.set];
   for (const [n, s] of Object.entries(sets)) s.group.visible = n === l.set;
-  scene.background = new THREE.Color(set.bg);
-  scene.fog = set.fog ? new THREE.Fog(...set.fog) : null;
+  scene.background = set.plate ? null : new THREE.Color(set.bg);
+  scene.fog = set.fog && !set.plate ? new THREE.Fog(...set.fog) : null;
 
   // characters
   Object.values(rigs).forEach(r => { r.root.visible = false; });
@@ -79,7 +84,10 @@ function drawFrame(t) {
   set.update(t, l.params, l.beat ? { name: l.beat.name, t: t - (l.start + (l.beat.at ?? 0)) } : null);
   scene.updateMatrixWorld(true);
 
+  if (set.plate) { drawPlate(set, l, u, speakerRig, t); return; }
+
   // camera
+  camera.clearViewOffset(); camera.aspect = W / H;
   let pos, look, fov;
   const s = set.shots[l.shot];
   if (s) {
@@ -99,7 +107,40 @@ function drawFrame(t) {
 
   renderer.render(scene, camera);
   ctx.drawImage(renderer.domElement, 0, 0, W, H);
-  if (!qs.has('nocap')) { drawCaption(ctx, W, H, l, t); drawHook(ctx, W, H, episode.hook, t); }
+  overlays(l, t);
+}
+const overlays = (l, t) => { if (!qs.has('nocap')) { drawCaption(ctx, W, H, l, t); drawHook(ctx, W, H, episode.hook, t); } };
+
+// Plate set: the 3D camera is the photo's camera and never moves. A shot is a crop of the photo; the same crop goes to the
+// 3D frustum (setViewOffset), so characters stay glued to the ground. Slow push-in = zooming the crop.
+function drawPlate(set, l, u, speakerRig, t) {
+  const P = set.plate;
+  camera.clearViewOffset(); camera.aspect = P.w / P.h; camera.fov = P.fov;
+  camera.position.copy(v3(P.pos)).add(set.group.position); camera.rotation.set(P.pitch, P.yaw ?? 0, 0, 'YXZ');
+  camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  const h0 = Math.min(P.h, P.w * H / W), w0 = h0 * W / H;          // largest crop with the output aspect
+  let cx, cy, z;
+  const s = set.shots[l.shot];
+  if (s) [cx, cy, z] = s.crop;
+  else {
+    const c = PLATE_CROP[l.shot] ?? PLATE_CROP.medium;
+    const head = speakerRig.head.getWorldPosition(new THREE.Vector3()).project(camera);
+    z = c.z; cx = (head.x + 1) / 2 * P.w; cy = (1 - head.y) / 2 * P.h + (0.5 - c.hy) * h0 / z;
+  }
+  z *= 1 + 0.05 * u;
+  const w = w0 / z, h = h0 / z;
+  const x = Math.min(P.w - w, Math.max(0, cx - w / 2)), y = Math.min(P.h - h, Math.max(0, cy - h / 2));
+  camera.setViewOffset(P.w, P.h, x, y, w, h);
+  renderer.setClearColor(0x000000, 0);
+  renderer.render(scene, camera);
+  ctx.clearRect(0, 0, W, H);
+  const up = W / w;                                                   // > 1: the photo is upscaled, soften it (depth of field)
+  ctx.filter = up > 1 && P.blur ? `blur(${((up - 1) * P.blur).toFixed(2)}px)` : 'none';
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(P.img, x, y, w, h, 0, 0, W, H);
+  ctx.filter = 'none';
+  ctx.drawImage(renderer.domElement, 0, 0, W, H);
+  overlays(l, t);
 }
 
 const out = document.getElementById('c'); out.width = W; out.height = H; out.style.aspectRatio = `${W} / ${H}`;

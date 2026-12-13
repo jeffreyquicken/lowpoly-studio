@@ -1,0 +1,13 @@
+{
+  "id": "test-plate", "series": "dirk", "title": "Look test: plate set (Dirk on the real Grote Markt, Brussels). CC BY-SA photo: not for publishing.", "format": "9:16",
+  "voice": { "provider": "say", "voice": "Grandpa (English (UK))", "rate": 150 },
+  "defaults": { "set": "grote-markt", "cast": [{ "id": "dirk", "at": "square" }] },
+  "lines": [
+    { "duration": 1.0, "shot": "wide" },
+    { "duration": 1.0, "shot": "square" },
+    { "duration": 1.0, "shot": "full" },
+    { "duration": 1.0, "shot": "medium", "pose": "palms-up", "speaker": "dirk" },
+    { "duration": 1.0, "shot": "close", "face": "frown", "speaker": "dirk" },
+    { "duration": 1.0, "shot": "wide", "cast": [{ "id": "dirk", "at": "square" }, { "id": "marleen", "at": "left" }] }
+  ]
+}
