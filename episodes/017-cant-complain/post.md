@@ -1,17 +1,17 @@
 # Post: 017-cant-complain
 
-**Status:** NOT ready: the voice is the macOS stand-in. Needs Jeffrey's ElevenLabs take (`elevenlabs.md`), then re-render (~40 s expected).
+**Status:** Ready to post (Jeffrey's ElevenLabs take `takes/dirk-017.mp3`).
 
 ## 1. Video
-`episodes/017-cant-complain/out/017-cant-complain.mp4` (1080x1920). Upload this file on every platform, never a download from another app (watermarks get pushed less).
+`episodes/017-cant-complain/out/017-cant-complain.mp4` (52 s, 1080x1920). Upload this file on every platform, never a download from another app (watermarks get pushed less).
 
 ## 2. Cover (same on all three platforms)
-`episodes/017-cant-complain/out/cover.png` is ready: the close-up of the hole (frame at 5 s) with **11 years. / 1 hole.** as big text, placed so the profile grids don't cut it off. Send it to your phone together with the MP4.
+`episodes/017-cant-complain/out/cover.png` is ready: the close-up of the hole (frame at 4.5 s) with **11 years. / 1 hole.** as big text, placed so the profile grids don't cut it off. Send it to your phone together with the MP4.
 - Instagram: *Edit cover* → *Add from camera roll* → `cover.png`.
-- TikTok: *Edit cover* → upload `cover.png` if the app offers it. Otherwise pick the frame at 5 s and type the text in the cover editor.
-- YouTube: *Thumbnail* → upload `cover.png` if the app offers it. Otherwise pick the frame at 5 s (the app can't add text then).
+- TikTok: *Edit cover* → upload `cover.png` if the app offers it. Otherwise pick the frame at 4.5 s and type the text in the cover editor.
+- YouTube: *Thumbnail* → upload `cover.png` if the app offers it. Otherwise pick the frame at 4.5 s (the app can't add text then).
 
-Re-make it: `node tools/cover.mjs episodes/017-cant-complain --t 5.02 --text "11 years.|1 hole." --stress hole`
+Re-make it: `node tools/cover.mjs episodes/017-cant-complain --t 4.5 --text "11 years.|1 hole." --stress hole`
 
 ## 3. Instagram (Reel)
 Caption, paste as is:

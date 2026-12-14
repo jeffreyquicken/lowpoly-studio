@@ -3,37 +3,224 @@
   "series": "dirk",
   "title": "We can't complain",
   "format": "9:16",
-  "voice": { "provider": "say", "voice": "Grandpa (English (UK))", "rate": 150 },
+  "voice": {
+    "provider": "take",
+    "take": "takes/dirk-017.mp3"
+  },
   "defaults": {
     "set": "street",
-    "cast": [{ "id": "dirk", "at": "curb" }, { "id": "marleen", "at": "party", "face": "happy" }],
-    "params": { "hole": 1, "crowd": 1, "night": 0, "poster": 1, "chair": 0, "shovel": 0, "roller": 0, "party": 1, "koterij": 6 }
+    "cast": [
+      {
+        "id": "dirk",
+        "at": "curb"
+      },
+      {
+        "id": "marleen",
+        "at": "party",
+        "face": "happy"
+      }
+    ],
+    "params": {
+      "hole": 1,
+      "crowd": 1,
+      "night": 0,
+      "poster": 1,
+      "chair": 0,
+      "shovel": 0,
+      "roller": 0,
+      "party": 1,
+      "koterij": 6
+    }
   },
-  "hook": { "text": "11 years.|1 hole.", "stress": "1" },
+  "hook": {
+    "text": "11 years.|1 hole.",
+    "stress": "1"
+  },
   "lines": [
-    { "say": "We can't complain.", "stress": "complain.", "shot": "wide",
-      "ambience": { "id": "street-distant", "gain": -14 } },
-    { "say": "Our street had a hole in the road. Eleven years.", "stress": "Eleven", "shot": "hole" },
-    { "say": "Every day, Marleen complained about the hole. She was very happy.", "stress": "happy.", "shot": "party" },
-    { "say": "Last week, the town fixed it. In one day.", "stress": "one", "shot": "wide",
-      "cast": [], "params": { "hole": 0, "crowd": 0, "roller": 1, "party": 0 },
-      "beat": { "name": "roller-leave", "at": 1.2 }, "sfx": [{ "id": "car-start", "beat": 0, "gain": -10 }] },
-    { "say": "Marleen needed something new to complain about.", "stress": "new", "set": "garden", "shot": "wide",
-      "cast": [{ "id": "dirk", "at": "stand" }, { "id": "marleen", "at": "by-koterij", "face": "frown" }],
-      "ambience": { "id": "garden-birds", "gain": -24 } },
-    { "say": "She found the koterij.", "speak": "She found the kotteray.", "stress": "koterij.", "shot": "pan-koterij" },
-    { "say": "The roof. The permit. The colour. Since 2018.", "speak": "The roof. The permit. The colour. Since twenty eighteen.", "stress": "2018.",
-      "cast": [{ "id": "marleen", "at": "by-koterij" }], "speaker": "marleen", "shot": "medium", "pose": "point", "face": "frown", "mouth": false },
-    { "say": "So last night... I made a new hole.", "stress": "new", "set": "street", "shot": "full", "pose": "lean",
-      "cast": [{ "id": "dirk", "at": "hole" }], "params": { "hole": 2, "crowd": 0, "night": 1, "shovel": 1, "roller": 0 },
-      "ambience": { "id": "street-distant", "gain": -18 } },
-    { "say": "This morning, Marleen complained about the hole again. The town will fix it in 2037.", "speak": "This morning, Marleen complained about the hole again. The town will fix it in twenty thirty-seven.", "stress": "2037.", "shot": "wide",
-      "cast": [{ "id": "marleen", "at": "party", "face": "happy" }], "speaker": "dirk",
-      "params": { "hole": 2, "crowd": 1, "night": 0, "shovel": 0 }, "ambience": { "id": "street-distant", "gain": -14 } },
-    { "say": "The koterij is safe. We can't complain.", "speak": "The kotteray is safe. We can't complain.", "stress": "safe.", "set": "garden", "shot": "close", "face": "happy", "pauseAfter": 1.0,
-      "cast": [{ "id": "dirk", "at": "stand" }], "ambience": { "id": "garden-birds", "gain": -24 } },
-    { "say": "Allez.", "speak": "Allay.", "stress": "Allez.", "shot": "face", "pauseAfter": 1.0 },
-    { "duration": 3.5, "shot": "koterij", "cast": [], "beat": { "name": "bird-plank", "at": 0.2 },
-      "sfx": [{ "id": "bird-flutter", "beat": 0, "gain": -10 }, { "id": "bird-chirp", "beat": 1.25, "gain": -12 }, { "id": "plank-thud", "beat": 2.4, "gain": -8 }] }
+    {
+      "say": "We can't complain.",
+      "stress": "complain.",
+      "shot": "wide",
+      "ambience": {
+        "id": "street-distant",
+        "gain": -14
+      }
+    },
+    {
+      "say": "Our street had a hole in the road. Eleven years.",
+      "stress": "Eleven",
+      "shot": "hole"
+    },
+    {
+      "say": "Every day, Marleen complained about the hole. She was very happy.",
+      "stress": "happy.",
+      "shot": "party"
+    },
+    {
+      "say": "Last week, the town fixed it. In one day.",
+      "stress": "one",
+      "shot": "wide",
+      "cast": [],
+      "params": {
+        "hole": 0,
+        "crowd": 0,
+        "roller": 1,
+        "party": 0
+      },
+      "beat": {
+        "name": "roller-leave",
+        "at": 1.2
+      },
+      "sfx": [
+        {
+          "id": "car-start",
+          "beat": 0,
+          "gain": -10
+        }
+      ]
+    },
+    {
+      "say": "Marleen needed something new to complain about.",
+      "stress": "new",
+      "set": "garden",
+      "shot": "wide",
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "stand"
+        },
+        {
+          "id": "marleen",
+          "at": "by-koterij",
+          "face": "frown"
+        }
+      ],
+      "ambience": {
+        "id": "garden-birds",
+        "gain": -24
+      }
+    },
+    {
+      "say": "She found the koterij.",
+      "speak": "She found the kotteray.",
+      "stress": "koterij.",
+      "shot": "pan-koterij"
+    },
+    {
+      "say": "The roof. The permit. The colour. Since 2018.",
+      "speak": "The roof. The permit. The colour. Since twenty eighteen.",
+      "stress": "2018.",
+      "cast": [
+        {
+          "id": "marleen",
+          "at": "by-koterij"
+        }
+      ],
+      "speaker": "marleen",
+      "shot": "medium",
+      "pose": "point",
+      "face": "frown",
+      "mouth": false
+    },
+    {
+      "say": "So last night... I made a new hole.",
+      "stress": "new",
+      "set": "street",
+      "shot": "full",
+      "pose": "lean",
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "hole"
+        }
+      ],
+      "params": {
+        "hole": 2,
+        "crowd": 0,
+        "night": 1,
+        "shovel": 1,
+        "roller": 0
+      },
+      "ambience": {
+        "id": "street-distant",
+        "gain": -18
+      }
+    },
+    {
+      "say": "This morning, Marleen complained about the hole again. The town will take years to fix it.",
+      "speak": "This morning, Marleen complained about the hole again. The town will take years to fix it.",
+      "stress": "years",
+      "shot": "wide",
+      "cast": [
+        {
+          "id": "marleen",
+          "at": "party",
+          "face": "happy"
+        }
+      ],
+      "speaker": "dirk",
+      "params": {
+        "hole": 2,
+        "crowd": 1,
+        "night": 0,
+        "shovel": 0
+      },
+      "ambience": {
+        "id": "street-distant",
+        "gain": -14
+      }
+    },
+    {
+      "say": "The koterij is safe. We can't complain.",
+      "speak": "The kotteray is safe. We can't complain.",
+      "stress": "safe.",
+      "set": "garden",
+      "shot": "close",
+      "face": "happy",
+      "pauseAfter": 1.0,
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "stand"
+        }
+      ],
+      "ambience": {
+        "id": "garden-birds",
+        "gain": -24
+      }
+    },
+    {
+      "say": "Allez.",
+      "speak": "Allay.",
+      "stress": "Allez.",
+      "shot": "face",
+      "pauseAfter": 1.0
+    },
+    {
+      "duration": 3.5,
+      "shot": "koterij",
+      "cast": [],
+      "beat": {
+        "name": "bird-plank",
+        "at": 0.2
+      },
+      "sfx": [
+        {
+          "id": "bird-flutter",
+          "beat": 0,
+          "gain": -10
+        },
+        {
+          "id": "bird-chirp",
+          "beat": 1.25,
+          "gain": -12
+        },
+        {
+          "id": "plank-thud",
+          "beat": 2.4,
+          "gain": -8
+        }
+      ]
+    }
   ]
 }
