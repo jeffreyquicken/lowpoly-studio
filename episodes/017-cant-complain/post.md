@@ -1,6 +1,6 @@
 # Post: 017-cant-complain
 
-**Status:** NOT ready: the voice is the macOS stand-in. Needs Jeffrey's ElevenLabs take (`elevenlabs.md`), then re-render (~30-33 s expected).
+**Status:** NOT ready: the voice is the macOS stand-in. Needs Jeffrey's ElevenLabs take (`elevenlabs.md`), then re-render (~40 s expected).
 
 ## 1. Video
 `episodes/017-cant-complain/out/017-cant-complain.mp4` (1080x1920). Upload this file on every platform, never a download from another app (watermarks get pushed less).
