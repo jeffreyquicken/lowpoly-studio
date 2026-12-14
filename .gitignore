@@ -5,3 +5,5 @@ episodes/*/frames/
 .DS_Store
 insults/*/audio/
 insults/*/out/frames/
+# clip frames of stock plates (license doesn't allow redistributing the raw clip); regenerate with ffmpeg, see the set file
+assets/plates/*/frames/

@@ -1,5 +1,6 @@
 # Check render for a solved track: 1 m ground grid + 1.75 m poles, transparent PNGs to overlay on the clip with ffmpeg. Usage:
 #   blender -b <solve.blend> --python tools/track/check.py -- <solve.blend> <pitch_deg|auto> <cam_height_m> <out_dir>
+# Optional 5th arg <camera.glb>[@fps]: also export the solved camera as glTF (animated, Y up) for the engine.
 # pitch_deg: tripod solve (ground from eye height + horizon). auto: moving camera, ground fitted through the tracked points.
 # args after --: solve.blend pitch_deg cam_height out_dir
 import bpy, sys, math
@@ -22,7 +23,12 @@ else:
     # scale so the first camera sits `height` m above it.
     import random
     random.seed(1)
-    pts = [M1inv @ Vector(t.bundle) for t in T.tracks if t.has_bundle]
+    pts_all = [M1inv @ Vector(t.bundle) for t in T.tracks if t.has_bundle]
+    # floor candidates: points that project into the lower middle of the first frame (camera looks down -Z, +Y up),
+    # like Blender's 'set floor' from tracks on the floor; walls and facades stay out
+    def img(p): return (f * p.x / -p.z, f * p.y / -p.z) if p.z < 0 else (1e9, 1e9)
+    pts = [p for p in pts_all if abs(img(p)[0]) < 0.3 * w and img(p)[1] < -0.12 * h]
+    print('FLOOR_CANDIDATES', len(pts), 'of', len(pts_all))
     up_cam = Vector((0, 1, 0)); best = (0, None)
     med = sorted(p.length for p in pts)[len(pts) // 2]; tol = 0.015 * med
     for _ in range(4000):
@@ -47,6 +53,16 @@ else:
 for fr, M in cams.items():
     cam.matrix_world = place(M1inv @ M)
     cam.keyframe_insert('location', frame=fr); cam.keyframe_insert('rotation_euler', frame=fr)
+print('CAM_FIRST', [round(v, 3) for v in place(M1inv @ cams[min(cams)]).translation], 'CAM_LAST', [round(v, 3) for v in place(M1inv @ cams[max(cams)]).translation])
+if len(a) > 4:                                            # optional: camera.glb for the engine (glTF, Y up), sampled per frame
+    sc.render.fps = int(a[4].split('@')[1]) if '@' in a[4] else 30
+    sc.frame_start, sc.frame_end = min(cams), max(cams)
+    sc.render.resolution_x, sc.render.resolution_y = w, h
+    for o in bpy.data.objects: o.select_set(o == cam)
+    bpy.context.view_layer.objects.active = cam
+    bpy.ops.export_scene.gltf(filepath=a[4].split('@')[0], export_format='GLB', use_selection=True, export_cameras=True,
+                              export_animations=True, export_force_sampling=True, export_yup=True)
+    print('GLB', a[4])
 mat = bpy.data.materials.new('g'); mat.use_nodes = True; nt = mat.node_tree; nt.nodes.clear()
 em = nt.nodes.new('ShaderNodeEmission'); em.inputs[0].default_value = (1, 0.15, 0.1, 1); em.inputs[1].default_value = 3
 o = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(em.outputs[0], o.inputs[0])

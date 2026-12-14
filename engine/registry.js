@@ -10,9 +10,10 @@ import * as garden from '../sets/garden.js';
 import * as platform from '../sets/platform.js';
 import * as frituur from '../sets/frituur.js';
 import * as grotemarkt from '../sets/grote-markt.js';
+import * as alley from '../sets/alley.js';
 import * as street from '../sets/street.js';
 
 export const CHARACTERS = { dirk, marleen, kevin, jeanluc, joost, frietman };
-export const SETS = { kitchen, garden, platform, frituur, 'grote-markt': grotemarkt, street };
+export const SETS = { kitchen, garden, platform, frituur, 'grote-markt': grotemarkt, street, alley };
 // Character-relative shots (computed from the speaker's head), available in every set.
 export const CHAR_SHOTS = ['face', 'close', 'medium', 'full'];

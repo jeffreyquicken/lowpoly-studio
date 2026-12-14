@@ -1,0 +1,10 @@
+{
+  "id": "test-track", "series": "dirk", "title": "Look test: tracked moving camera (Dirk in a real alley, camera walks towards him). Mixkit stock clip, not Belgium: not for publishing.", "format": "9:16",
+  "voice": { "provider": "say", "voice": "Grandpa (English (UK))", "rate": 150 },
+  "defaults": { "set": "alley", "cast": [{ "id": "dirk", "at": "alley" }] },
+  "lines": [
+    { "duration": 2.0, "shot": "wide" },
+    { "duration": 1.5, "shot": "full", "pose": "palms-up", "speaker": "dirk" },
+    { "duration": 1.4, "shot": "wide", "pose": "arms-crossed", "speaker": "dirk", "face": "frown" }
+  ]
+}

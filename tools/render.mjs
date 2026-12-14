@@ -38,7 +38,7 @@ export async function openEpisode(dir, query = '') {
   return { page, close };
 }
 
-const grab = (page, t, type = 'image/png', q) => page.evaluate(([t, type, q]) => { window.drawFrame(t); return document.getElementById('c').toDataURL(type, q); }, [t, type, q])
+const grab = (page, t, type = 'image/png', q) => page.evaluate(async ([t, type, q]) => { await window.drawFrame(t); return document.getElementById('c').toDataURL(type, q); }, [t, type, q])
   .then(u => Buffer.from(u.split(',')[1], 'base64'));
 
 export async function stills(dir, times) {

@@ -19,7 +19,7 @@ const lines = await ep.page.evaluate(() => window.LINES);
 const img = {};
 for (const i of new Set(slides.map(s => s.line))) {
   const l = lines[i]; if (!l) throw new Error(`slides.json: line ${i} not in episode.json`);
-  img[i] = await ep.page.evaluate(t => { window.drawFrame(t); return document.getElementById('c').toDataURL('image/jpeg', 0.92); }, (l.start + l.end) / 2);
+  img[i] = await ep.page.evaluate(async t => { await window.drawFrame(t); return document.getElementById('c').toDataURL('image/jpeg', 0.92); }, (l.start + l.end) / 2);
 }
 await ep.close();
 

@@ -16,7 +16,7 @@ if (!args[0] || !Number.isFinite(t) || !text) {
 }
 const out = join(dir, 'out', 'cover.png');
 const ep = await openEpisode(dir, '&nocap');
-const img = await ep.page.evaluate(t => { window.drawFrame(t); return document.getElementById('c').toDataURL('image/png').split(',')[1]; }, t);
+const img = await ep.page.evaluate(async t => { await window.drawFrame(t); return document.getElementById('c').toDataURL('image/png').split(',')[1]; }, t);
 await ep.close();
 
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

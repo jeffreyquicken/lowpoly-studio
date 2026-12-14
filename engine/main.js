@@ -1,6 +1,7 @@
 // Episode renderer. Every frame comes from drawFrame(t); nothing depends on the previous frame.
 // URL: /engine/index.html?ep=episodes/<id>   (&t=12.5 for a single still, otherwise click to play with voice)
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { makeKit, easeOutBack, smooth, lerp } from './kit.js';
 import { CHARACTERS, SETS } from './registry.js';
 import { resolveTimeline } from './timeline.js';
@@ -34,8 +35,16 @@ const rigFor = (id, stance) => {
   if (!rigs[k]) { const r = CHARACTERS[id].build(kit, stance); r.root.visible = false; scene.add(r.root); rigs[k] = r; }
   return rigs[k];
 };
-// plate sets (real photo behind the 3D layer): load the photo before the first frame
-await Promise.all(Object.values(sets).filter(s => s.plate).map(s => { s.plate.img = new Image(); s.plate.img.src = s.plate.src; return s.plate.img.decode(); }));
+// plate sets (real photo or clip behind the 3D layer, decisions 0003/0004): load the photo, or the tracked camera of a clip
+const loadImg = (src) => { const img = new Image(); img.src = src; return img.decode().then(() => img); };
+await Promise.all(Object.values(sets).filter(s => s.plate).map(async s => {
+  const P = s.plate;
+  if (!P.track) { P.img = await loadImg(P.src); return; }
+  const g = await new GLTFLoader().loadAsync(P.track);               // camera solved in Blender (tools/track), keyframe f at f / fps s
+  P.cam = g.cameras[0]; P.root = g.scene; P.mixer = new THREE.AnimationMixer(g.scene); P.mixer.clipAction(g.animations[0]).play();
+  P.cache = new Map();
+  P.frameImg = (f) => { if (!P.cache.has(f)) P.cache.set(f, loadImg(`${P.frames}${String(f).padStart(4, '0')}.jpg`)); return P.cache.get(f); };
+}));
 const anchorOf = (l, c, j) => { const set = sets[l.set]; return set.anchors[c.at ?? Object.keys(set.anchors)[j]]; };
 L.forEach(l => l.cast.forEach((c, j) => rigFor(c.id, anchorOf(l, c, j).stance)));
 
@@ -51,7 +60,7 @@ const PLATE_CROP = {             // character shots in a plate set = crops aroun
 const v3 = (a) => new THREE.Vector3(...a);
 const lineAt = (t) => { let i = 0; while (i + 1 < L.length && t >= L[i + 1].start) i++; return i; };
 
-function drawFrame(t) {
+async function drawFrame(t) {
   const i = lineAt(t), l = L[i], prev = i > 0 ? L[i - 1] : null;
   const next = L[i + 1]?.start ?? timings.duration;
   const u = Math.min(1, Math.max(0, (t - l.start) / Math.max(0.001, next - l.start)));
@@ -84,7 +93,15 @@ function drawFrame(t) {
   scene.fog = set.fog && !set.plate ? new THREE.Fog(...set.fog) : null;
   scene.updateMatrixWorld(true);
 
-  if (set.plate) { drawPlate(set, l, u, speakerRig, t); return; }
+  if (set.plate) {
+    const P = set.plate;
+    if (P.track) {                                                    // clip time: episode time, or the shot's own piece of the clip
+      const s = set.shots[l.shot], tau = s?.clip != null ? s.clip + (t - l.start) : t + (P.offset ?? 0);
+      P.f = Math.min(P.count, Math.max(1, Math.floor(tau * P.fps) + 1));
+      P.img = await P.frameImg(P.f);
+    }
+    drawPlate(set, l, u, speakerRig, t); return;
+  }
 
   // camera
   camera.clearViewOffset(); camera.aspect = W / H;
@@ -111,12 +128,19 @@ function drawFrame(t) {
 }
 const overlays = (l, t) => { if (!qs.has('nocap')) { drawCaption(ctx, W, H, l, t); drawHook(ctx, W, H, episode.hook, t); } };
 
-// Plate set: the 3D camera is the photo's camera and never moves. A shot is a crop of the photo; the same crop goes to the
+// Plate set: the 3D camera is the photo's camera (or, for a tracked clip, the solved camera of the current frame). A shot is a crop of the photo; the same crop goes to the
 // 3D frustum (setViewOffset), so characters stay glued to the ground. Slow push-in = zooming the crop.
 function drawPlate(set, l, u, speakerRig, t) {
   const P = set.plate;
-  camera.clearViewOffset(); camera.aspect = P.w / P.h; camera.fov = P.fov;
-  camera.position.copy(v3(P.pos)).add(set.group.position); camera.rotation.set(P.pitch, P.yaw ?? 0, 0, 'YXZ');
+  camera.clearViewOffset(); camera.aspect = P.w / P.h;
+  if (P.track) {                                                      // tracked clip: the solved camera of this frame
+    P.mixer.setTime(P.f / P.fps); P.root.updateMatrixWorld(true);
+    P.cam.matrixWorld.decompose(camera.position, camera.quaternion, new THREE.Vector3());
+    camera.position.add(set.group.position); camera.fov = P.cam.fov;
+  } else {
+    camera.fov = P.fov;
+    camera.position.copy(v3(P.pos)).add(set.group.position); camera.rotation.set(P.pitch, P.yaw ?? 0, 0, 'YXZ');
+  }
   camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   const h0 = Math.min(P.h, P.w * H / W), w0 = h0 * W / H;          // largest crop with the output aspect
   let cx, cy, z;
@@ -146,7 +170,7 @@ function drawPlate(set, l, u, speakerRig, t) {
 const out = document.getElementById('c'); out.width = W; out.height = H; out.style.aspectRatio = `${W} / ${H}`;
 const ctx = out.getContext('2d');
 Object.assign(window, { drawFrame, DURATION: timings.duration, FPS, LINES: L.map(({ i, start, end, stressT, shot, set, words }) => ({ i, start, end, stressT, shot, set, words: words.length > 0 })) });
-drawFrame(+(qs.get('t') ?? 0));
+await drawFrame(+(qs.get('t') ?? 0));
 window.ready = true;
 
 // interactive preview: click to play with the voice
