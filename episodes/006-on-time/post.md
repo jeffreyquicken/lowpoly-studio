@@ -22,7 +22,7 @@ My train was on time. NMBS is investigating 🇧🇪
 ```
 Pinned comment: post it yourself right after publishing, then pin it:
 ```
-When was your train last on time? 🇧🇪
+Be honest: when was your train last on time? 🇧🇪
 ```
 
 ## 4. TikTok
