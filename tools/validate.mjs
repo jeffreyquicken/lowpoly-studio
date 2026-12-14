@@ -29,6 +29,7 @@ const Line = z.object({
   stress: z.string().optional(),
   set: z.string().optional(), shot: z.string().optional(), cast: z.array(CastEntry).optional(), speaker: z.string().optional(),
   pose: z.string().optional(), face: z.string().optional(),
+  mouth: z.boolean().optional(),            // false: the speaker acts (pose, face) but the mouth stays shut, e.g. Marleen pointing while Dirk narrates
   params: z.record(z.number()).optional(),
   beat: z.object({ name: z.string(), at: z.number().optional() }).optional(),
   sfx: z.array(Sfx).optional(),

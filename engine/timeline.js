@@ -14,7 +14,7 @@ export function resolveTimeline(episode, timings) {
     const stressWord = tm.words?.find(w => norm(w.w) === norm(ln.stress ?? ''));
     out.push({
       i, set, cast, params, speaker,
-      say: ln.say ?? '', shot: ln.shot ?? 'medium', pose: ln.pose ?? 'rest', face: ln.face ?? 'flat',
+      say: ln.say ?? '', shot: ln.shot ?? 'medium', pose: ln.pose ?? 'rest', face: ln.face ?? 'flat', mouth: ln.mouth ?? true,
       beat: ln.beat ?? null,
       start: tm.start, end: tm.end, words: tm.words ?? [],
       stressT: stressWord ? stressWord.s : tm.start + Math.min(0.4, (tm.end - tm.start) / 2),

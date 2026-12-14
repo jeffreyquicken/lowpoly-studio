@@ -5,18 +5,19 @@
 //   `crowd` 0 = nobody, 1 = neighbours with coffee standing around the hole, chatting, 2 = one neighbour on the far pavement, turned away
 //   `night` 0/1 (dark sky, lamppost on, a few windows lit), `poster` 0/1 (three faded election posters on the lamppost),
 //   `chair` 0/1 (a white plastic garden chair next to the hole), `shovel` 0/1 (shovel stuck in the dirt heap), `roller` 0/1 (road roller on the patch)
+//   `party` 0/1 (the hole's 10th birthday: Belgian-colour bunting from the lamppost to the houses, a cake with 10 candles at the hole)
 // Beats: `roller-leave` (the roller drives off to the right, gone in ~3 s).
-// Anchors: `curb` (pavement behind the hole, facing the camera), `hole` (next to the hole, turned to the camera), `side` (pavement, left of `curb`).
+// Anchors: `curb` (pavement behind the hole, facing the camera), `hole` (next to the hole, turned to the camera), `side` (pavement, left of `curb`), `party` (in the crowd, right behind the hole, facing the camera).
 // Shots: `wide` (the street, houses, the hole), `two` (Dirk at `curb` + whoever is at `side`), `hole` (close, down on the hole), `poster` (the posters on the lamppost), `sign` (hole + roadworks sign), `street` (higher and wider: the whole street).
 import * as THREE from 'three';
 import { smooth, hash } from '../engine/kit.js';
 
 export const meta = {
   name: 'street',
-  anchors: ['curb', 'hole', 'side'],
-  shots: ['wide', 'two', 'hole', 'poster', 'sign', 'street'],
+  anchors: ['curb', 'hole', 'side', 'party'],
+  shots: ['wide', 'two', 'hole', 'poster', 'sign', 'street', 'party'],
   beats: ['roller-leave'],
-  params: ['hole', 'crowd', 'night', 'poster', 'chair', 'shovel', 'roller'],
+  params: ['hole', 'crowd', 'night', 'poster', 'chair', 'shovel', 'roller', 'party'],
 };
 
 const HOLE = [0.55, 0, 0.35];   // centre of the hole in the road
@@ -110,6 +111,7 @@ export function build(kit) {
   poster('2012', '#2f5a8a', '#f2c618', 1.55, 0.05); poster('2018', '#c8322a', '#ffffff', 2.3, -0.06); poster('2024', '#e98a1f', '#1e1e1e', 3.05, 0.03);
 
   // ------------------------------------------------------------------ the hole and its states
+  const flames = [];
   const holeOld = group(G, HOLE), holeNew = group(G, HOLE), patch = group(G, HOLE);
   const rim = (parent, n, r, seed) => { for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + hash(i, seed) * 0.4; A(new THREE.IcosahedronGeometry(0.07 + 0.05 * hash(i, seed + 1), 0), i % 2 ? '#4c4e52' : '#6a6c70', [Math.cos(a) * r, 0.02, Math.sin(a) * r * 0.8], [hash(i, seed + 2), a, 0], [1, 0.45, 1], parent); } };
   // old hole: dark, wide, a puddle, weeds, a faded cone with half its stripe gone
@@ -161,6 +163,39 @@ export function build(kit) {
   A(box(0.7, 0.05, 0.9), '#2a2a2a', [0.1, 1.68, 0], undefined, undefined, roller);
   A(box(0.08, 0.1, 0.08), '#f08a1e', [0.1, 1.76, 0], undefined, undefined, roller);           // beacon
 
+  // ------------------------------------------------------------------ the hole's 10th birthday (param party)
+  const party = group(G);
+  {
+    const a = new THREE.Vector3(LP[0] + 0.05, LP[1] + 3.2, LP[2]), b = new THREE.Vector3(3.4, 3.1, -3.95);
+    const FLAG = ['#1e1e1e', '#f2c618', '#c8322a'];
+    const N = 22;
+    for (let i = 0; i <= N; i++) {
+      const k = i / N, p = a.clone().lerp(b, k); p.y -= 0.9 * Math.sin(Math.PI * k);           // sagging string
+      if (i < N) {
+        const q = a.clone().lerp(b, (i + 1) / N); q.y -= 0.9 * Math.sin(Math.PI * (i + 1) / N);
+        const seg = q.clone().sub(p), len = seg.length();
+        const line = A(box(len, 0.012, 0.012), '#ddd8cc', p.clone().add(q).multiplyScalar(0.5), [0, 0, 0], undefined, party);
+        line.lookAt(q.clone().add(G.position)); line.rotateY(Math.PI / 2);
+      }
+      const tri = new THREE.Shape([new THREE.Vector2(-0.1, 0), new THREE.Vector2(0.1, 0), new THREE.Vector2(0, -0.22)]);
+      const f = A(new THREE.ShapeGeometry(tri), new THREE.MeshLambertMaterial({ color: FLAG[i % 3], side: THREE.DoubleSide }), [p.x, p.y, p.z], [0, Math.atan2(b.z - a.z, b.x - a.x) * -1, 0], undefined, party);
+      f.castShadow = false;
+    }
+    // cake with 10 candles on a little folding table at the front edge of the hole
+    const cake = group(party, [HOLE[0] + 0.75, 0, HOLE[2] + 0.45]);
+    A(box(0.5, 0.03, 0.5), '#e9e6dc', [0, 0.5, 0], undefined, undefined, cake);
+    for (const [lx, lz] of [[-0.2, -0.2], [0.2, -0.2], [-0.2, 0.2], [0.2, 0.2]]) A(box(0.03, 0.5, 0.03), '#8a8f95', [lx, 0.25, lz], undefined, undefined, cake);
+    A(cyl(0.2, 0.2, 0.14, 14), '#f4e3c8', [0, 0.59, 0], undefined, undefined, cake);
+    A(cyl(0.205, 0.205, 0.03, 14), '#c8322a', [0, 0.6, 0], undefined, undefined, cake);
+    A(cyl(0.18, 0.2, 0.02, 14), '#fff8ec', [0, 0.67, 0], undefined, undefined, cake);
+    for (let i = 0; i < 10; i++) {
+      const ang = i / 10 * Math.PI * 2;
+      A(cyl(0.008, 0.008, 0.09, 5), i % 2 ? '#2f6fd0' : '#f2c618', [Math.cos(ang) * 0.13, 0.72, Math.sin(ang) * 0.13], undefined, undefined, cake);
+      const fl = A(new THREE.ConeGeometry(0.012, 0.035, 5), new THREE.MeshBasicMaterial({ color: '#ffb020' }), [Math.cos(ang) * 0.13, 0.785, Math.sin(ang) * 0.13], undefined, undefined, cake);
+      fl.castShadow = false; flames.push(fl);
+    }
+  }
+
   // ------------------------------------------------------------------ neighbours (extras, deterministic): coffee, chatting around the hole
   const crowd = group(G), loner = group(G);
   const COATS = ['#2f3a4a', '#7a3a4a', '#3f5a48', '#8a8a8a', '#7a5a3a', '#4a4a6a', '#a8743f'];
@@ -190,7 +225,7 @@ export function build(kit) {
     return { hd, mouth, i };
   };
   // around the hole, the camera side left open
-  [[-0.9, -0.35], [-0.55, -0.95], [0.35, -1.15], [1.25, -0.75], [1.55, 0.15]].forEach(([dx, dz], i) => {
+  [[-0.95, -0.3], [-0.75, -0.85], [0.75, -1.15], [1.3, -0.6], [1.55, 0.25]].forEach(([dx, dz], i) => {
     const x = HOLE[0] + dx, z = HOLE[2] + dz;
     const ry = Math.atan2(HOLE[0] - x, HOLE[2] - z) + (hash(i, 19) - 0.5) * 0.5;               // facing the hole
     heads.push(neighbour(crowd, i, x, z, ry));
@@ -209,11 +244,13 @@ export function build(kit) {
       curb: { pos: [-0.45, KERB, -2.05], ry: 0, stance: 'stand' },
       hole: { pos: [HOLE[0] + 1.05, 0, HOLE[2] - 0.15], ry: -0.55, stance: 'stand' },
       side: { pos: [-1.2, KERB, -2.15], ry: 0.3, stance: 'stand' },
+      party: { pos: [HOLE[0] + 0.0, 0, HOLE[2] - 1.0], ry: 0, stance: 'stand' },
     },
     shots: {
       wide: { pos: [0.45, 2.7, 5.2], look: [0.4, 0.45, -0.6], fov: 52 },
       two: { pos: [-0.8, 1.7, 1.0], look: [-0.85, 1.45, -2.1], fov: 44 },
       street: { pos: [0.3, 3.4, 10.5], look: [0.3, 1.4, -2.0], fov: 52 },
+      party: { pos: [HOLE[0] + 0.35, 1.5, HOLE[2] + 2.3], look: [HOLE[0] + 0.1, 1.2, HOLE[2] - 0.9], fov: 50 },   // Marleen at `party` behind the hole + the cake
       hole: { pos: [HOLE[0] + 0.1, 1.45, HOLE[2] + 2.1], look: [HOLE[0], 0.15, HOLE[2] - 0.1], fov: 46 },
       poster: { pos: [-1.55, 2.05, 1.1], look: [LP[0], 2.15, LP[2]], fov: 44 },
       sign: { pos: [HOLE[0] - 0.5, 1.35, HOLE[2] + 3.3], look: [HOLE[0] - 0.6, 0.7, HOLE[2] + 0.1], fov: 50 },
@@ -222,6 +259,8 @@ export function build(kit) {
       const h = params.hole ?? 1;
       holeOld.visible = h === 1; holeNew.visible = h === 2; patch.visible = h === 0;
       shovel.visible = (params.shovel ?? 0) >= 1;
+      party.visible = (params.party ?? 0) >= 1;
+      flames.forEach((f, i) => { f.scale.y = 1 + 0.25 * Math.sin(t * 17 + i * 2.1); });
       chair.visible = (params.chair ?? 0) >= 1;
       posters.visible = (params.poster ?? 1) >= 1;
       const c = params.crowd ?? 0;

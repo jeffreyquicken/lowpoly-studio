@@ -1,28 +1,28 @@
-# ElevenLabs script: 017-cant-complain
+# ElevenLabs script: 017-cant-complain (v4)
 
 Voice: designed Flemish Dirk voice (as eps 1-7), model v4. Paste the block below as is; one take for the whole episode.
-Phonetic spelling (de, dis, dere, Allay) gives the Flemish accent; captions keep the normal spelling from `episode.json`.
+Phonetic spelling (de, dis, dere, kotteray, Allay) gives the Flemish accent; captions keep the normal spelling from `episode.json`.
 
 ```
 [content] We can't complain.
 
-[deadpan] Our street had a hole in de road. [pause] For eleven years.
+[deadpan] Our street had a hole in de road. [pause] Eleven years.
 
-It survived tree mayors.
-
-It had its own Facebook group.
-
-[fondly] Every birthday, every funeral... we talked about de hole.
+Every day, Marleen complained about de hole. [fondly] She was very happy.
 
 [flatly] Last week, de town fixed it. [pause] In one day.
 
-[sighs] Now nobody talks to each udder.
+[worried] Marleen needed someting new to complain about.
 
-So last night... [pause] I made a new one.
+[pause] She found de kotteray.
 
-De town says dey will fix it. [pause] In twenty thirty-seven.
+[listing, tired] De roof. De permit. De colour. [pause] Since twenty eighteen.
 
-[satisfied] We can't complain.
+So last night... [pause] I made a new hole.
+
+Dis morning, Marleen complained about de hole again. [pause] De town will fix it in twenty thirty-seven.
+
+[relieved] De kotteray is safe. We can't complain.
 
 [long pause] [deadpan] Allay.
 ```
