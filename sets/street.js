@@ -93,6 +93,7 @@ export function build(kit) {
   A(box(0.42, 0.12, 0.22), '#3d4a52', [LP[0] + 0.85, LP[1] + 4.28, LP[2]]);
   const bulb = A(box(0.34, 0.04, 0.16), lambert('#d9d6c8', { emissive: '#000000' }), [LP[0] + 0.85, LP[1] + 4.21, LP[2]]);
   const lampLight = new THREE.PointLight('#ffd89a', 0, 9, 1.4); lampLight.position.set(LP[0] + 0.85, LP[1] + 4.0, LP[2]); G.add(lampLight);
+  const nightFill = new THREE.PointLight('#ffd2a0', 0, 7, 1.2); nightFill.position.set(HOLE[0] + 1.2, 2.6, HOLE[2] + 2.0); G.add(nightFill);   // the next lamppost, off screen: keeps Dirk readable at the hole
   const posters = group(G, [LP[0], LP[1], LP[2] + 0.09]);
   const poster = (year, bg, fg, y, tilt) => {
     const cv = document.createElement('canvas'); cv.width = 128; cv.height = 180;
@@ -139,9 +140,9 @@ export function build(kit) {
   { const g = signCv.getContext('2d'); g.fillStyle = '#f6f4ee'; g.fillRect(0, 0, 256, 160); g.strokeStyle = '#c8322a'; g.lineWidth = 14; g.strokeRect(7, 7, 242, 146);
     g.fillStyle = '#1e1e1e'; g.textAlign = 'center'; g.font = 'bold 46px Helvetica, Arial, sans-serif'; g.fillText('WERKEN', 128, 70); g.font = 'bold 40px Helvetica, Arial, sans-serif'; g.fillText('TOT 2037', 128, 124); }
   const signTex = new THREE.CanvasTexture(signCv); signTex.colorSpace = THREE.SRGBColorSpace;
-  for (const sx of [-0.33, 0.33]) A(box(0.04, 1.2, 0.04), '#c8322a', [sx, 0.6, 0], undefined, undefined, sign);
+  for (const sx of [-0.33, 0.33]) A(box(0.04, 1.2, 0.04), '#c8322a', [sx, 0.6, -0.045], undefined, undefined, sign);   // posts behind the board (no z-fighting)
   A(box(0.9, 0.56, 0.03), '#f6f4ee', [0, 1.05, 0], undefined, undefined, sign);
-  A(new THREE.PlaneGeometry(0.86, 0.54), new THREE.MeshBasicMaterial({ map: signTex }), [0, 1.05, 0.02], undefined, undefined, sign).castShadow = false;
+  A(new THREE.PlaneGeometry(0.86, 0.54), new THREE.MeshBasicMaterial({ map: signTex }), [0, 1.05, 0.03], undefined, undefined, sign).castShadow = false;
   // fresh patch: a crisp, very black square, a bit shiny
   A(box(1.5, 0.008, 1.2), lambert('#202124'), [0, 0.004, 0], undefined, undefined, patch);
   // garden chair (white plastic monobloc) next to the hole
@@ -233,9 +234,9 @@ export function build(kit) {
       const night = (params.night ?? 0) >= 1;
       set.bg = night ? '#1a2234' : '#cfd6dc';
       set.fog = night ? ['#1a2234', 12, 30] : ['#cfd6dc', 14, 34];
-      hemi.intensity = night ? 0.35 : 1.7; hemi.color.set(night ? '#6a7aa8' : '#e9eef2');
+      hemi.intensity = night ? 0.6 : 1.7; hemi.color.set(night ? '#6a7aa8' : '#e9eef2');
       key.intensity = night ? 0.12 : 0.9;
-      lampLight.intensity = night ? 9 : 0;
+      lampLight.intensity = night ? 9 : 0; nightFill.intensity = night ? 7 : 0;
       bulb.material.emissive.set(night ? '#ffd89a' : '#000000');
       for (const w of windows) w.glass.material.emissive.set(night && w.lit ? '#d9a24a' : '#000000');
       // chatting: heads turn between the hole and each other, mouths flap in turns
