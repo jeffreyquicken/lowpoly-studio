@@ -1,10 +1,11 @@
 # Check render for a solved track: 1 m ground grid + 1.75 m poles, transparent PNGs to overlay on the clip with ffmpeg. Usage:
-#   blender -b <solve.blend> --python tools/track/check.py -- <solve.blend> <pitch_deg> <cam_height_m> <out_dir>
+#   blender -b <solve.blend> --python tools/track/check.py -- <solve.blend> <pitch_deg|auto> <cam_height_m> <out_dir>
+# pitch_deg: tripod solve (ground from eye height + horizon). auto: moving camera, ground fitted through the tracked points.
 # args after --: solve.blend pitch_deg cam_height out_dir
 import bpy, sys, math
-from mathutils import Matrix, Euler
+from mathutils import Matrix, Euler, Vector
 a = sys.argv[sys.argv.index('--') + 1:]
-pitch, height, out = float(a[1]), float(a[2]), a[3]
+pitch_arg, height, out = a[1], float(a[2]), a[3]
 clip = bpy.data.movieclips[0]; T = clip.tracking; R = T.reconstruction
 cams = {c.frame: c.matrix.copy() for c in R.cameras}
 f0 = min(cams); M1inv = cams[f0].inverted()
@@ -12,9 +13,39 @@ sc = bpy.context.scene
 cam_data = bpy.data.cameras.new('cam'); cam = bpy.data.objects.new('cam', cam_data); sc.collection.objects.link(cam); sc.camera = cam
 w, h = clip.size; f = T.camera.focal_length_pixels
 cam_data.sensor_fit = 'VERTICAL'; cam_data.sensor_height = 24; cam_data.lens = f * 24 / h
-base = Matrix.Translation((0, 0, height)) @ Euler((math.radians(90 + pitch), 0, 0)).to_matrix().to_4x4()
+if pitch_arg != 'auto':
+    # tripod: no depth. Ground from eye height + horizon (pitch of the first frame).
+    base = Matrix.Translation((0, 0, height)) @ Euler((math.radians(90 + float(pitch_arg)), 0, 0)).to_matrix().to_4x4()
+    place = lambda C: base @ C
+else:
+    # moving camera: fit the ground plane through the tracked points (RANSAC, normal near the first camera's up),
+    # scale so the first camera sits `height` m above it.
+    import random
+    random.seed(1)
+    pts = [M1inv @ Vector(t.bundle) for t in T.tracks if t.has_bundle]
+    up_cam = Vector((0, 1, 0)); best = (0, None)
+    med = sorted(p.length for p in pts)[len(pts) // 2]; tol = 0.015 * med
+    for _ in range(4000):
+        a_, b_, c_ = random.sample(pts, 3); n = (b_ - a_).cross(c_ - a_)
+        if n.length < 1e-9: continue
+        n.normalize(); n = n if n.dot(up_cam) > 0 else -n
+        if n.dot(up_cam) < math.cos(math.radians(40)): continue
+        d = -n.dot(a_)
+        if d <= 0: continue                                  # camera (origin) must be above the plane
+        inl = sum(1 for p in pts if abs(n.dot(p) + d) < tol)
+        if inl > best[0]: best = (inl, (n, d))
+    n, d = best[1]
+    print('GROUND', best[0], 'of', len(pts), 'inliers; cam height (solve units)', round(d, 4))
+    s_ = height / d
+    fwd = Vector((0, 0, -1)); fwd = (fwd - n * fwd.dot(n)).normalized()
+    Rw = Matrix((fwd.cross(n).normalized(), fwd, n))                              # cam1 coords -> world (x right, y forward, z up)
+    foot = -n * d                                                                   # point on the ground under camera 1
+    def place(C):
+        loc = Rw @ (C.translation - foot) * s_
+        rot = (Rw @ C.to_3x3()).to_4x4()
+        return Matrix.Translation(loc) @ rot
 for fr, M in cams.items():
-    cam.matrix_world = base @ (M1inv @ M)
+    cam.matrix_world = place(M1inv @ M)
     cam.keyframe_insert('location', frame=fr); cam.keyframe_insert('rotation_euler', frame=fr)
 mat = bpy.data.materials.new('g'); mat.use_nodes = True; nt = mat.node_tree; nt.nodes.clear()
 em = nt.nodes.new('ShaderNodeEmission'); em.inputs[0].default_value = (1, 0.15, 0.1, 1); em.inputs[1].default_value = 3

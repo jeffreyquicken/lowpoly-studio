@@ -1,7 +1,7 @@
 # Camera track of a clip in Blender, headless (decision 0004). Usage:
 #   blender -b --factory-startup --python tools/track/solve.py -- <frames_dir> <first> <last> <tripod 0|1> <focal_px guess> <out.json>
 # Writes out.json (per-frame camera matrices, solved focal, error) + out.blend (clip + tracks, input for check.py).
-# Auto-detects features every 15 frames, tracks forward, solves, then drops tracks with high error and re-solves (8 -> 1.5 px).
+# Auto-detects features every 15 frames, tracks forward, solves, then drops tracks with high error and re-solves (8 -> 1.5 px) until under 0.5 px.
 # args after --: frames_dir first_frame last_frame tripod(0/1) focal_px out_json
 import bpy, sys, json, glob, os
 a = sys.argv[sys.argv.index('--') + 1:]
@@ -25,14 +25,18 @@ with bpy.context.temp_override(window=win, area=area, region=region, edit_moviec
         bpy.ops.clip.select_all(action='DESELECT')
         bpy.ops.clip.detect_features(placement='FRAME', margin=20, threshold=0.05, min_distance=70)
         bpy.ops.clip.track_markers(backwards=False, sequence=True)
+        print('TRACKED from', start, 'tracks', len(T.tracks), flush=True)
     print('TRACKS', len(T.tracks))
     bpy.ops.clip.clean_tracks(frames=10, error=0, action='DELETE_TRACK')
     print('TRACKS_CLEAN', len(T.tracks))
     O = T.objects[0]; O.keyframe_a, O.keyframe_b = f0, min(f1, f0 + 30)
-    bpy.ops.clip.solve_camera()
+    if not tripod and hasattr(S, 'use_keyframe_selection'): S.use_keyframe_selection = True   # let Blender pick keyframes with enough parallax
+    print('SOLVING', flush=True); bpy.ops.clip.solve_camera()
+    print('FIRST', round(T.reconstruction.average_error, 3), flush=True)
     for err in (8, 5, 3, 2, 1.5):                         # standard clean-up: drop tracks with high reprojection error, re-solve
         bpy.ops.clip.clean_tracks(frames=10, error=err, action='DELETE_TRACK'); bpy.ops.clip.solve_camera()
         print('ITER', err, len(T.tracks), round(T.reconstruction.average_error, 3), round(T.camera.focal_length_pixels, 1))
+        if T.reconstruction.is_valid and T.reconstruction.average_error < 0.5: break   # good enough: more cleaning can make it worse
 R = T.reconstruction
 print('SOLVED', R.is_valid, 'ERROR', round(R.average_error, 3), 'CAMS', len(R.cameras), 'FOCAL', round(T.camera.focal_length_pixels, 1))
 json.dump({'w': clip.size[0], 'h': clip.size[1], 'focal_px': T.camera.focal_length_pixels, 'error': R.average_error,
