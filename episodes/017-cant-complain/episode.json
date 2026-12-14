@@ -1,0 +1,36 @@
+{
+  "id": "017-cant-complain",
+  "series": "dirk",
+  "title": "We can't complain",
+  "format": "9:16",
+  "voice": { "provider": "say", "voice": "Grandpa (English (UK))", "rate": 150 },
+  "defaults": {
+    "set": "street",
+    "cast": [{ "id": "dirk", "at": "curb" }],
+    "params": { "hole": 1, "crowd": 1, "night": 0, "poster": 1, "chair": 0, "shovel": 0, "roller": 0 }
+  },
+  "hook": { "text": "11 years.|1 hole.", "stress": "1" },
+  "lines": [
+    { "say": "We can't complain.", "stress": "complain.", "shot": "wide",
+      "ambience": { "id": "street-distant", "gain": -14 } },
+    { "say": "Our street had a hole in the road. For eleven years.", "stress": "eleven", "shot": "hole" },
+    { "say": "It survived three mayors.", "stress": "three", "shot": "poster" },
+    { "say": "It had its own Facebook group.", "stress": "Facebook", "shot": "close", "pose": "finger-up" },
+    { "say": "Every birthday, every funeral, we talked about the hole.", "stress": "funeral,", "shot": "two", "pose": "palms-up", "params": { "crowd": 0 },
+      "cast": [{ "id": "dirk", "at": "curb" }, { "id": "marleen", "at": "side", "face": "happy" }] },
+    { "say": "Last week, the town fixed it. In one day.", "stress": "one", "shot": "wide",
+      "cast": [], "params": { "hole": 0, "crowd": 0, "roller": 1 },
+      "beat": { "name": "roller-leave", "at": 1.2 }, "sfx": [{ "id": "car-start", "beat": 0, "gain": -10 }] },
+    { "say": "Now nobody talks to each other.", "stress": "nobody", "shot": "street", "face": "flat",
+      "cast": [{ "id": "dirk", "at": "curb" }, { "id": "marleen", "at": "side", "face": "frown" }],
+      "params": { "hole": 0, "crowd": 2, "roller": 0 } },
+    { "say": "So last night... I made a new one.", "stress": "new", "shot": "full", "pose": "lean",
+      "cast": [{ "id": "dirk", "at": "hole" }], "params": { "hole": 2, "crowd": 0, "night": 1, "shovel": 1 } },
+    { "say": "The town says they will fix it. In 2037.", "speak": "The town says they will fix it. In twenty thirty-seven.", "stress": "2037.", "shot": "sign",
+      "cast": [], "params": { "hole": 2, "crowd": 1, "night": 0, "shovel": 0 } },
+    { "say": "We can't complain.", "stress": "complain.", "shot": "close", "face": "happy", "pauseAfter": 1.0,
+      "cast": [{ "id": "dirk", "at": "curb" }] },
+    { "say": "Allez.", "speak": "Allay.", "stress": "Allez.", "shot": "face" },
+    { "duration": 2.0, "shot": "wide", "params": { "hole": 2, "crowd": 1, "chair": 1 } }
+  ]
+}

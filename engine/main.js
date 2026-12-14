@@ -57,8 +57,6 @@ function drawFrame(t) {
   const u = Math.min(1, Math.max(0, (t - l.start) / Math.max(0.001, next - l.start)));
   const set = sets[l.set];
   for (const [n, s] of Object.entries(sets)) s.group.visible = n === l.set;
-  scene.background = set.plate ? null : new THREE.Color(set.bg);
-  scene.fog = set.fog && !set.plate ? new THREE.Fog(...set.fog) : null;
 
   // characters
   Object.values(rigs).forEach(r => { r.root.visible = false; });
@@ -82,6 +80,8 @@ function drawFrame(t) {
   if (!speakerRig && l.cast[0]) speakerRig = rigFor(l.cast[0].id, anchorOf(l, l.cast[0], 0).stance);
 
   set.update(t, l.params, l.beat ? { name: l.beat.name, t: t - (l.start + (l.beat.at ?? 0)) } : null);
+  scene.background = set.plate ? null : new THREE.Color(set.bg);   // after update: a set may change its sky per param (street `night`)
+  scene.fog = set.fog && !set.plate ? new THREE.Fog(...set.fog) : null;
   scene.updateMatrixWorld(true);
 
   if (set.plate) { drawPlate(set, l, u, speakerRig, t); return; }

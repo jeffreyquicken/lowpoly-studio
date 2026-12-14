@@ -1,0 +1,61 @@
+{
+ "total": 49.465729,
+ "cues": [
+  {
+   "kind": "ambience",
+   "id": "garden-birds",
+   "t": 0,
+   "len": 26.23,
+   "gain": -24
+  },
+  {
+   "kind": "music",
+   "id": "music-ukulele",
+   "t": 0,
+   "len": 49.466,
+   "gain": -20
+  },
+  {
+   "kind": "ambience",
+   "id": "kitchen-room",
+   "t": 25.93,
+   "len": 20.536,
+   "gain": -30
+  },
+  {
+   "kind": "sfx",
+   "id": "cava-pour",
+   "t": 34.11,
+   "len": 2.87,
+   "gain": -18
+  },
+  {
+   "kind": "sfx",
+   "id": "bird-flutter",
+   "t": 46.166,
+   "len": 1.358,
+   "gain": -10
+  },
+  {
+   "kind": "ambience",
+   "id": "garden-birds",
+   "t": 46.166,
+   "len": 3.3,
+   "gain": -24
+  },
+  {
+   "kind": "sfx",
+   "id": "bird-chirp",
+   "t": 47.466,
+   "len": 0.309,
+   "gain": -12
+  },
+  {
+   "kind": "sfx",
+   "id": "whoosh",
+   "t": 47.766,
+   "len": 0.49,
+   "gain": -22
+  }
+ ]
+}
