@@ -8,7 +8,7 @@ const SPEC = {
   skin: '#e3b296', skinDark: '#c98f74', shirt: '#a9c3da', vest: '#2f4a3c', vestLine: '#1f3329',
   pants: '#5b5f6a', shoes: '#3b2a20', belly: 0.7, glasses: '#2a2a2a',
   hair: { style: 'bald-rim', color: '#b9b3aa', brow: '#9a948b' },
-  extras: (kit, head, rig) => { walrusMoustache(kit, head); phone(kit, rig); },
+  extras: (kit, head, rig) => { walrusMoustache(kit, head); phone(kit, rig); cup(kit, rig); },
 };
 
 export function build(kit, stance, seed = 11) { return buildHumanoid(kit, SPEC, stance, seed); }
@@ -34,4 +34,14 @@ function phone(kit, rig) {
   const body = new THREE.Mesh(kit.box(0.075, 0.15, 0.012), kit.mat('#1e1e22')); p.add(body);
   const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.065, 0.13), new THREE.MeshBasicMaterial({ color: '#cfe3f2' })); screen.position.z = 0.007; p.add(screen);
   p.visible = false; rig.hold('R', p); rig.poseProps.phone = p;
+}
+
+// Mulled-wine cup (pose `cup`, ep 018): a red market mug with a white star and handle, held level in his right hand.
+function cup(kit, rig) {
+  const c = new THREE.Group(); c.position.set(0, -0.04, 0.05); c.scale.setScalar(1.3);
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.032, 0.085, 9), kit.mat('#b3262a')); c.add(m);
+  const wine = new THREE.Mesh(new THREE.CylinderGeometry(0.031, 0.031, 0.004, 9), kit.mat('#5a1420')); wine.position.y = 0.036; c.add(wine);
+  const star = new THREE.Mesh(new THREE.CircleGeometry(0.016, 5), new THREE.MeshBasicMaterial({ color: '#f6f0dc' })); star.position.set(0, 0.005, 0.0355); c.add(star);
+  const handle = new THREE.Mesh(new THREE.TorusGeometry(0.022, 0.007, 4, 8), kit.mat('#b3262a')); handle.position.set(0.045, 0, 0); c.add(handle);
+  c.visible = false; rig.hold('R', c, { upright: true }); rig.poseProps.cup = c;
 }

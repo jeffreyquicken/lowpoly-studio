@@ -17,6 +17,7 @@ export const POSES = {
   'arms-crossed': { all: { R: { sh: [-0.35, 0, -0.06], el: [-1.65, 0, 1.25] }, L: { sh: [-0.3, 0, -0.08], el: [-1.55, 0, 1.15] } } },
   shake:       { all: { R: { sh: [-1.2, 0, -0.02], el: [-0.85, 0, 0.62] }, lean: 0.08 } },   // salting a plate in front of you (Marleen's pocket salt)
   phone:       { all: { R: { sh: [-0.5, 0, 0.02], el: [-1.75, 0, 0.55] }, tilt: 0.03 } },   // reading a message on a phone held at chest height (Dirk shows his phone)
+  cup:         { all: { R: { sh: [-0.45, 0, 0.0], el: [-1.6, 0, 0.5] }, tilt: 0.02 } },   // holding a mulled-wine cup at chest height (Dirk shows his cup)
   lean:        { all: { R: { sh: [-0.6, 0, -0.1], el: [-1.0, 0, 0.6] }, lean: 0.12 } },
 };
 

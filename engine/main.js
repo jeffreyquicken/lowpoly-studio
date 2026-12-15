@@ -39,9 +39,11 @@ const rigFor = (id, stance) => {
 const loadImg = (src) => { const img = new Image(); img.src = src; return img.decode().then(() => img); };
 await Promise.all(Object.values(sets).filter(s => s.plate).map(async s => {
   const P = s.plate;
-  if (!P.track) { P.img = await loadImg(P.src); return; }
-  const g = await new GLTFLoader().loadAsync(P.track);               // camera solved in Blender (tools/track), keyframe f at f / fps s
-  P.cam = g.cameras[0]; P.root = g.scene; P.mixer = new THREE.AnimationMixer(g.scene); P.mixer.clipAction(g.animations[0]).play();
+  if (!P.track && !P.frames) { P.img = await loadImg(P.src); return; }
+  if (P.track) {
+    const g = await new GLTFLoader().loadAsync(P.track);             // camera solved in Blender (tools/track), keyframe f at f / fps s
+    P.cam = g.cameras[0]; P.root = g.scene; P.mixer = new THREE.AnimationMixer(g.scene); P.mixer.clipAction(g.animations[0]).play();
+  }                                                                   // frames without track: a clip from a fixed camera (tripod), calibrated like a photo
   P.cache = new Map();
   P.frameImg = (f) => { if (!P.cache.has(f)) P.cache.set(f, loadImg(`${P.frames}${String(f).padStart(4, '0')}.jpg`)); return P.cache.get(f); };
 }));
@@ -97,6 +99,12 @@ async function drawFrame(t) {
     const P = set.plate;
     if (P.track) {                                                    // clip time: episode time, or the shot's own piece of the clip
       const s = set.shots[l.shot], tau = s?.clip != null ? s.clip + (t - l.start) : t + (P.offset ?? 0);
+      P.f = Math.min(P.count, Math.max(1, Math.floor(tau * P.fps) + 1));
+      P.img = await P.frameImg(P.f);
+    } else if (P.frames) {                                            // fixed-camera clip shorter than the episode: every line plays its own piece,
+      const s = set.shots[l.shot], span = P.count / P.fps, len = next - l.start;   // starting at the shot's `clip` or a per-line offset, wrapping only if the line is longer than the clip
+      const off = s?.clip ?? (len < span ? (i * 2.9) % (span - len) : 0);
+      const tau = (off + (t - l.start)) % span;
       P.f = Math.min(P.count, Math.max(1, Math.floor(tau * P.fps) + 1));
       P.img = await P.frameImg(P.f);
     }

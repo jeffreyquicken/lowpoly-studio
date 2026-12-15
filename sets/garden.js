@@ -2,6 +2,7 @@
 // Param `koterij` (1..6): every level adds another self-built extension. Param `split` (0/1): the front is painted half white, half brown (the Belgian compromise). Beat `bird-plank`: a bird lands, a plank falls. Beat `bird-flag` (needs koterij >= 5): a bird lands on the Belgian flag, its weight slides the flag down the pole to the roof.
 // Param `spain` (0/1): a small Spanish flag on the level-3 roof, left of the tower (needs koterij 6), flapping.
 // Param `wrapped` (0/1): the original shed is gift-wrapped: red ribbon around it and a big bow on the front (year-end 'Wrapped' carousel).
+// Param `cuprack` (0/1): a wooden rack in front of the koterij with 32 market mugs (ep 018), shot `cuprack`. Beat `bird-cup`: a bird lands on the rack, the top-right mug falls.
 // Param `sheep` (0/1): a black sheep on the grass in front of the koterij. Beat `sheep-look`: it turns its head to the camera. Shot `sheep`.
 import * as THREE from 'three';
 import { smooth, hash } from '../engine/kit.js';
@@ -9,9 +10,9 @@ import { smooth, hash } from '../engine/kit.js';
 export const meta = {
   name: 'garden',
   anchors: ['stand', 'by-koterij'],
-  shots: ['wide', 'koterij', 'pan-koterij', 'sheep'],
-  beats: ['bird-plank', 'sheep-look', 'bird-flag'],
-  params: ['koterij', 'split', 'sheep', 'spain', 'wrapped'],
+  shots: ['wide', 'koterij', 'pan-koterij', 'sheep', 'cuprack'],
+  beats: ['bird-plank', 'sheep-look', 'bird-flag', 'bird-cup'],
+  params: ['koterij', 'split', 'sheep', 'spain', 'wrapped', 'cuprack'],
 };
 
 export function build(kit) {
@@ -131,6 +132,23 @@ export function build(kit) {
     A(box(0.014, 0.016, 0.016), '#000', [0.157, 0.035, sz * 0.05], undefined, undefined, sheepHead);                     // pupils
   }
 
+  // cup rack (param cuprack): 4 shelves x 8 market mugs, one colour per year; the top-right one falls in the bird-cup beat
+  const MUG = ['#b3262a', '#2f6b3e', '#2c4f8a', '#f1ece0', '#d8a21c', '#6e4766', '#1f1f24', '#c75a2a'];
+  const rack = group(G, [0.7, 0, 0.2], [0, -6 * DEG, 0]);   // free-standing on the grass, koterij behind it on the right
+  for (const x of [-0.5, 0.5]) A(box(0.05, 1.5, 0.3), '#7a5a3a', [x, 0.75, 0], undefined, undefined, rack);
+  const rackMugs = [];
+  for (let r = 0; r < 4; r++) {
+    A(box(1.05, 0.035, 0.3), '#8a6a48', [0, 0.32 + r * 0.36, 0], undefined, undefined, rack);
+    for (let c = 0; c < 8; c++) {
+      const g = group(rack, [-0.41 + c * 0.117, 0.34 + r * 0.36, 0.02], [0, -0.5 + hash(r * 8 + c, 9) * 0.6, 0]);
+      const col = MUG[(r * 8 + c) % MUG.length];
+      A(cyl(0.042, 0.037, 0.1, 8), col, [0, 0.05, 0], undefined, undefined, g);
+      A(new THREE.TorusGeometry(0.026, 0.008, 4, 8), col, [0.052, 0.052, 0], undefined, undefined, g);
+      rackMugs.push(g);
+    }
+  }
+  const lastMug = rackMugs[31], LM0 = lastMug.position.clone(), LR0 = lastMug.rotation.clone();
+
   // rain: deterministic streaks around the camera area
   const N = 700, rainPos = new Float32Array(N * 6), seeds = [];
   for (let i = 0; i < N; i++) seeds.push([hash(i, 3) * 10 - 4, hash(i, 5) * 6, hash(i, 7) * 9 - 3]);
@@ -157,6 +175,7 @@ export function build(kit) {
       wide: { pos: [0.6, 1.7, 6.4], look: [1.0, 1.4, -1.5], fov: 55 },
       koterij: { pos: [1.2, 1.7, 6.2], look: [2.8, 1.9, -2.0], fov: 44 },
       sheep: { pos: [1.9, 1.2, 5.6], look: [2.6, 1.4, -0.6], fov: 52 },   // the black sheep, koterij behind it
+      cuprack: { pos: [0.95, 1.25, 3.5], look: [0.8, 1.05, -0.5], fov: 46 },   // the mug rack, koterij behind it
       'pan-koterij': { over: 0.55, from: { pos: [-1.2, 1.6, 4.2], look: [-1.5, 1.4, -2.5], fov: 48 }, to: { pos: [1.2, 1.6, 4.8], look: [2.4, 1.8, -2.0], fov: 52 } },
     },
     update(t, params, beat) {
@@ -164,6 +183,7 @@ export function build(kit) {
       levels.forEach((g, i) => { g.visible = i < n; });
       paint.visible = (params.split ?? 0) >= 1; paint.children[3].visible = n >= 2;
       sheep.visible = (params.sheep ?? 0) >= 1;
+      rack.visible = (params.cuprack ?? 0) >= 1;
       ribbon.visible = (params.wrapped ?? 0) >= 1;
       spain.visible = (params.spain ?? 0) >= 1 && n >= 6;
       cloth.rotation.y = 0.25 * Math.sin(t * 5.5) - 0.3; cloth.rotation.z = 0.04 * Math.sin(t * 7.1);
@@ -191,7 +211,23 @@ export function build(kit) {
       }
       // beat: bird flies in (0..1.2 s), lands, then the plank falls (1.6..2.4 s)
       const bt = beat?.name === 'bird-plank' ? beat.t : null;
-      bird.visible = (bt !== null && bt > 0) || (ft !== null && ft > 0);
+      // beat bird-cup: bird flies in (0..1.2 s), lands on the top-right mug's shelf edge, the mug tips and falls to the grass (1.6..2.2 s)
+      const ct = beat?.name === 'bird-cup' ? beat.t : null;
+      lastMug.position.copy(LM0); lastMug.rotation.copy(LR0);
+      if (ct !== null && ct > 0) {
+        const f = smooth(Math.min(1, ct / 1.2));
+        const land = rack.localToWorld(new THREE.Vector3(0.36, 1.48, 0.02)).sub(G.position);
+        bird.position.set(land.x + (1 - f) * 3.5, land.y + (1 - f) * 1.6 + Math.sin(f * Math.PI) * 0.3, land.z);
+        bird.rotation.y = Math.PI;
+        const flap = ct < 1.2 ? Math.sin(ct * 40) * 0.8 : (ct > 1.4 && ct < 1.55 ? 0.6 : 0);
+        wings.forEach((w, i) => { w.rotation.x = (i ? 1 : -1) * flap; });
+        if (ct > 1.6) {
+          const p = Math.min(1, (ct - 1.6) / 0.55);
+          lastMug.position.set(LM0.x + 0.12 * p, LM0.y - 1.4 * p * p, LM0.z + 0.25 * p);
+          lastMug.rotation.set(LR0.x + 1.6 * p, LR0.y, LR0.z - 2.2 * p);
+        }
+      }
+      bird.visible = (bt !== null && bt > 0) || (ft !== null && ft > 0) || (ct !== null && ct > 0);
       plank.position.set(0, 2.06, 1.0); plank.rotation.set(0, 0, 0);
       if (bt !== null && bt > 0) {
         const f = smooth(bt / 1.2);

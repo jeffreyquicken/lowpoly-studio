@@ -1,0 +1,195 @@
+{
+  "id": "018-the-cup",
+  "series": "dirk",
+  "title": "The cup",
+  "format": "9:16",
+  "voice": {
+    "provider": "say",
+    "voice": "Grandpa (English (UK))",
+    "rate": 150
+  },
+  "defaults": {
+    "set": "xmas-market",
+    "cast": [
+      {
+        "id": "dirk",
+        "at": "left"
+      },
+      {
+        "id": "marleen",
+        "at": "right",
+        "face": "flat"
+      },
+      {
+        "id": "vendor",
+        "at": "vendor",
+        "face": "flat"
+      }
+    ],
+    "params": {
+      "cups": 0,
+      "bag": 0
+    }
+  },
+  "hook": {
+    "text": "€5 wine.|€3 cup.",
+    "stress": "€3"
+  },
+  "music": {
+    "id": "music-pizzicato",
+    "gain": -22
+  },
+  "lines": [
+    {
+      "say": "At the Christmas market, the wine costs five euro. The cup costs three.",
+      "stress": "three.",
+      "shot": "booth",
+      "pose": "cup",
+      "ambience": {
+        "id": "market-ambience",
+        "gain": -16
+      }
+    },
+    {
+      "say": "You get the three back if you return the cup. Nobody returns the cup.",
+      "stress": "Nobody",
+      "shot": "medium",
+      "pose": "cup"
+    },
+    {
+      "say": "Marleen has one from every year. Thirty-one cups. That's ninety-three euro. In a kitchen cupboard.",
+      "stress": "ninety-three",
+      "shot": "wide",
+      "pose": "palms-up",
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "left"
+        },
+        {
+          "id": "marleen",
+          "at": "right",
+          "face": "smug"
+        },
+        {
+          "id": "vendor",
+          "at": "vendor",
+          "face": "flat"
+        }
+      ],
+      "params": {
+        "cups": 0,
+        "bag": 1
+      },
+      "sfx": [
+        {
+          "id": "mug-clinks",
+          "word": "Thirty-one",
+          "dur": 1.2,
+          "gain": -10,
+          "fadeOut": 0.3
+        }
+      ]
+    },
+    {
+      "say": "So this year, we brought them all back.",
+      "stress": "all",
+      "shot": "counter",
+      "cast": [
+        {
+          "id": "vendor",
+          "at": "vendor",
+          "face": "wide"
+        }
+      ],
+      "params": {
+        "cups": 31,
+        "bag": 0
+      },
+      "sfx": [
+        {
+          "id": "mug-clinks",
+          "at": 0.1,
+          "dur": 1.6,
+          "gain": -8,
+          "fadeOut": 0.4
+        }
+      ]
+    },
+    {
+      "say": "They only take this year's cup.",
+      "stress": "this",
+      "shot": "medium",
+      "speaker": "vendor",
+      "mouth": false,
+      "pose": "finger-up",
+      "face": "flat",
+      "cast": [
+        {
+          "id": "vendor",
+          "at": "vendor"
+        }
+      ]
+    },
+    {
+      "say": "So now we have thirty-two.",
+      "stress": "thirty-two.",
+      "shot": "close",
+      "speaker": "dirk",
+      "pose": "cup",
+      "pauseAfter": 1.0,
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "left"
+        },
+        {
+          "id": "marleen",
+          "at": "right",
+          "face": "flat"
+        },
+        {
+          "id": "vendor",
+          "at": "vendor",
+          "face": "flat"
+        }
+      ]
+    },
+    {
+      "say": "Allez.",
+      "speak": "Allay.",
+      "shot": "face",
+      "pauseAfter": 0.4
+    },
+    {
+      "duration": 2.4,
+      "set": "garden",
+      "cast": [],
+      "shot": "cuprack",
+      "params": {
+        "koterij": 6,
+        "cuprack": 1
+      },
+      "beat": {
+        "name": "bird-cup",
+        "at": 0.1
+      },
+      "ambience": {
+        "id": "garden-birds",
+        "gain": -14
+      },
+      "sfx": [
+        {
+          "id": "bird-land",
+          "beat": 1.15,
+          "gain": -6
+        },
+        {
+          "id": "mug-hit",
+          "beat": 2.15,
+          "gain": -2
+        }
+      ]
+    }
+  ]
+}

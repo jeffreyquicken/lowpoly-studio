@@ -1,11 +1,12 @@
 # Status
 
-_Last updated: 2026-12-14_
+_Last updated: 2026-12-15_
 
 ## Goal (current phase)
 Episode 1 of Dirk ("Meet Dirk") rendered end to end from `episode.json` with one command, so the format can be tested on TikTok/Reels/Shorts. Done = MP4 that Jeffrey approves.
 
 ## Done (recent)
+- 2026-12-15 Ep 018-the-cup (first mixed-reality episode, Christmas market: €5 wine + €3 deposit cup, nobody returns it, Marleen has 31, they bring them all back, "they only take this year's cup", now 32; end beat garden `bird-cup`). Stock plate instead of Jeffrey's footage: new set `xmas-market` = 10 s fixed-camera clip of the Hof (DE) market at night (Wikimedia Commons, PantheraLeo1359531, CC BY 4.0: publishable with credit, in `post.md`) + a 3D mulled-wine booth on the empty pavement (sign, kettle, fairy lights, `cups`, `bag`). Engine: `frames` without `track` (fixed camera, per-line piece of the clip). New character `vendor` (Santa hat), pose `cup` (Dirk's mug), garden param `cuprack` + shot + beat `bird-cup`. Sfx (CC0): `market-ambience`, `mug-clinks`, `mug-hit`. `say` stand-in 32.3 s; `elevenlabs.md`, `post.md` (NOT ready), cover at 2.8 s. Stills checked, not watched end to end, not listened to.
 - 2026-12-14 Moving plates in the engine (decision 0004): set `alley` (Mixkit stock clip, Venice alley: test only), tracked camera as glTF from Blender, clip frame per t, `drawFrame` async (render/cover/carousel await it). Look test `episodes/test-track` (5.6 s): Dirk stands in the alley while the camera walks towards him, feet stay on the cobbles; MP4 sent to Jeffrey. Not watched end to end. Next: Jeffrey's own iPhone clip (tracking app route or plain video), then the first outdoor episode.
 - 2026-12-14 Moving plates phase 0 (decision 0004): Blender 5.3.1 installed, camera tracking runs headless and automatically (`tools/track/solve.py`): Antwerp Grote Markt clip (CC BY), tripod solve 0.52 px error; check render (`tools/track/check.py`, 1 m grid + 1.75 m poles) stays on the cobbles, sent to Jeffrey. Moving camera: Mixkit alley clip 4600 at 0.28 px, ground fitted automatically (`check.py auto`), check video sent. Engine part not built yet.
 - 2026-12-14 Ep 017 with Jeffrey's ElevenLabs take (`takes/dirk-017.mp3`, 82/84 words, Allez caught): the take says "The town will take years to fix it" instead of "…in 2037": caption follows the take (sign still says 2037). 51.6 s (Jeffrey: keep the length). Cover at 4.5 s. `post.md` ready. TTS spelling from now on: kotterij, Allez, Marléén as written (studio skill). Stills checked, not watched end to end, not listened to.
