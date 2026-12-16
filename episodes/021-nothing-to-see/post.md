@@ -4,7 +4,7 @@
 Mixed reality: the Grand-Place is a real photo (empty, 30 March 2020, CC0); Dirk and the tourist are 3D.
 
 ## 1. Video
-`episodes/021-nothing-to-see/out/021-nothing-to-see.mp4` (40 s with the stand-in; expect ~28–30 s with a take, 1080x1920). Upload this file on every platform, never a download from another app (watermarks get pushed less).
+`episodes/021-nothing-to-see/out/021-nothing-to-see.mp4` (41 s, 1080x1920). Upload this file on every platform, never a download from another app (watermarks get pushed less).
 
 ## 2. Cover (same on all three platforms)
 `episodes/021-nothing-to-see/out/cover.png` is ready: Dirk and the tourist on the empty Grand-Place (frame at 4 s), with **Is this / France?** as big text. Send it to your phone together with the MP4.
