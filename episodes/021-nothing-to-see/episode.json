@@ -4,9 +4,8 @@
   "title": "Nothing to see",
   "format": "9:16",
   "voice": {
-    "provider": "say",
-    "voice": "Grandpa (English (UK))",
-    "rate": 150
+    "provider": "take",
+    "take": "takes/dirk-021-v2.mp3"
   },
   "defaults": {
     "set": "grand-place",

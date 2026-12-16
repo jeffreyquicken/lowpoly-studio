@@ -1,6 +1,6 @@
 # Post: 021-nothing-to-see
 
-**Status:** NOT ready: the voice is the macOS `say` stand-in. Needs Jeffrey's ElevenLabs take (`elevenlabs.md`), then re-render.
+**Status:** Ready to post. Jeffrey's ElevenLabs take (`takes/dirk-021.mp3`), with the 'Allez.' from ep 003 spliced in (`takes/dirk-021-v2.mp3`).
 Mixed reality: the Grand-Place is a real photo (empty, 30 March 2020, CC0); Dirk and the tourist are 3D.
 
 ## 1. Video
