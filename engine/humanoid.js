@@ -101,6 +101,7 @@ export function buildHumanoid(kit, spec, stance = 'stand', seed = 1) {
   const mouth = H(box(S.lips ? 0.056 : 0.05, S.lips ? 0.011 : 0.008, 0.012), S.lips ?? '#5a2a24', [0, -0.106, 0.138]);
   mouth.castShadow = false;
   const mw = S.lips ? 0.056 : 0.05, mh = S.lips ? 0.011 : 0.008;
+  const teeth = H(box(mw * 0.8, 0.012, 0.006), '#f4f1e8', [0, -0.1, 0.141]); teeth.castShadow = false; teeth.visible = false;   // upper teeth (face `shout`)
   const corners = [-1, 1].map(sx => { const c = H(box(0.018, mh, 0.012), S.lips ?? '#5a2a24', [sx * (mw / 2 + 0.003), -0.1, 0.137], [0, 0, sx * 0.6]); c.castShadow = false; return c; });   // smile corners (face `smug`)
 
   // props: hold(side, obj, {upright}) parents obj to a hand; upright props stay level whatever the arm does
@@ -122,7 +123,7 @@ export function buildHumanoid(kit, spec, stance = 'stand', seed = 1) {
     frown:  { open: 0.5, brow: -0.006, browRot: 0.28, look: 0 },
     happy:  { open: 0.3, brow: 0.006, browRot: -0.15, look: 0 },
     smug:   { open: 0.28, brow: 0.002, browRot: -0.1, look: 0, smile: [0.4, 1], browUp: 0.01, tilt: 0.06 },   // half-lidded, lopsided grin, one brow up
-    shout:  { open: 1.0, brow: -0.003, browRot: 0.5, look: 0, mouthMin: 0.85, mouthGain: 6.5, mouthWide: 1.5, tilt: -0.04 },   // eyes wide, brows down hard, mouth forced open (Dirk snaps, ep 021)
+    shout:  { open: 0.7, brow: -0.002, browRot: -0.55, browScale: [1.2, 2.2], look: 0, mouthMin: 0.85, mouthGain: 6.5, mouthWide: 1.7, teeth: true, tilt: -0.04 },   // angry: glaring eyes, thick brows with the inner ends pulled down, mouth wide open with the upper teeth showing (Dirk snaps, ep 021). Note: positive browRot raises the inner ends (worried), negative = angry
   };
   function update(st) {
     const A = resolvePose(st.from ?? BASE[stance], stance), Bp = resolvePose(st.to ?? BASE[stance], stance), k = st.k ?? 1;
@@ -144,10 +145,11 @@ export function buildHumanoid(kit, spec, stance = 'stand', seed = 1) {
     const open = t > b0 && t < b0 + 0.13 ? 0 : f.open;
     lids.forEach((l, i) => { const h = Math.max(0.0005, (1 - open) * 0.024); l.scale.y = h / 0.024; l.position.y = 0.036 - h / 2; });
     eyes.forEach((e, i) => { e.position.x = (i ? 1 : -1) * 0.058 + f.look; });
-    brows.forEach((b, i) => { b.position.y = 0.058 + f.brow + (i ? f.browUp ?? 0 : 0); b.rotation.z = (i ? -1 : 1) * f.browRot; });
+    brows.forEach((b, i) => { b.position.y = 0.058 + f.brow + (i ? f.browUp ?? 0 : 0); b.rotation.z = (i ? -1 : 1) * f.browRot; b.scale.set(f.browScale?.[0] ?? 1, f.browScale?.[1] ?? 1, 1); });
     const m = Math.min(1, Math.max(f.mouthMin ?? 0, st.mouth ?? 0));
     const mg = f.mouthGain ?? 3.2;
     mouth.scale.y = 1 + m * mg; mouth.scale.x = f.mouthWide ?? 1; mouth.position.y = -0.106 - m * 0.012 * mg / 3.2;
+    teeth.visible = !!f.teeth; if (f.teeth) { teeth.scale.x = f.mouthWide ?? 1; teeth.position.y = mouth.position.y + mh * (1 + m * mg) / 2 - 0.007; }
     const sm = f.smile ?? [0, 0];
     mouth.rotation.z = (sm[1] - sm[0]) * 0.12;
     corners.forEach((c, i) => { c.visible = sm[i] > 0; c.position.y = -0.106 + 0.004 + 0.006 * sm[i]; });

@@ -72,7 +72,7 @@ export function build(kit) {
   A(box(4.6, 0.95, 0.6), '#aeb2b6', [0.3, 0.48, -2.9]);
   for (const x of [-0.6, 0.4, 1.4]) {
     A(box(0.8, 0.12, 0.5), '#8c9196', [x, 1.0, -2.9]);
-    A(box(0.62, 0.02, 0.36), '#d6a23a', [x, 1.05, -2.9]);                                    // hot oil
+    A(box(0.62, 0.02, 0.36), '#d6a23a', [x, 1.06, -2.9]);                                    // hot oil (top 1 cm above the fryer top: same height z-fought)
     A(box(0.34, 0.18, 0.28), new THREE.MeshLambertMaterial({ color: '#c0c4c8', wireframe: true }), [x - 0.12, 1.2, -2.85]);
     A(box(0.04, 0.04, 0.4), '#222', [x - 0.12, 1.25, -2.55]);
   }
