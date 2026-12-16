@@ -2,7 +2,7 @@
 // the sauce board (32 sauces) on the back wall, a queue of customers. No real shop name or brand.
 // Anchors: `front` (Dirk facing the camera, counter behind him), `order` (Dirk at the counter, back to the camera), `fryer` (behind the counter).
 // Params: `queue` (0/1 customers in line).
-// Beats: `stare` (the queue looks up from their phones at `order`, 0.4 s, and keeps looking). Use `queue: 0` for character shots at `front` (the queue stands where the camera is).
+// Beats: `stare` (the queue looks up from their phones at `order`, 0.4 s, and keeps looking), `flag` (a tiny Belgian flag is stuck into the cone of fries on the counter, ~1 s; shot `fries`). Use `queue: 0` for character shots at `front` (the queue stands where the camera is).
 // Shots: `wide` (from the side: queue, Dirk at the counter, the frietman), `board` (the sauce board), `board-pan` (close, slowly down the list), `counter` (over the counter towards the fryers), `stare` (from behind the counter: Dirk's face and the queue).
 import * as THREE from 'three';
 import { smooth, hash } from '../engine/kit.js';
@@ -10,8 +10,8 @@ import { smooth, hash } from '../engine/kit.js';
 export const meta = {
   name: 'frituur',
   anchors: ['front', 'order', 'fryer'],
-  shots: ['wide', 'board', 'board-pan', 'counter', 'stare'],
-  beats: ['stare'],
+  shots: ['wide', 'board', 'board-pan', 'counter', 'stare', 'fries'],
+  beats: ['stare', 'flag'],
   params: ['queue'],
 };
 
@@ -62,6 +62,11 @@ export function build(kit) {
   A(new THREE.IcosahedronGeometry(0.085, 0), '#e8b440', [0, 0.27, 0], undefined, [1, 0.45, 1], fries);   // heap
   for (let i = 0; i < 26; i++) { const a = i * 2.4, r = 0.075 * Math.sqrt(hash(i, 41)); A(box(0.017, 0.045 + 0.04 * hash(i, 43), 0.017), i % 3 ? '#f0c24a' : '#dca636', [Math.sin(a) * r, 0.3 + 0.025 * hash(i, 47), Math.cos(a) * r], [1.1 * (hash(i, 53) - 0.5), a, 1.1 * (hash(i, 59) - 0.5)], undefined, fries); }
   A(new THREE.IcosahedronGeometry(0.035, 0), '#f6f0d8', [0.01, 0.34, 0.01], undefined, [1.2, 0.6, 1.1], fries);   // a dollop of mayonnaise, of course
+  // beat `flag` (ep 021): a tiny Belgian flag on a cocktail stick comes down from above and is stuck into the fries, then wobbles
+  const flag = group(fries, [0.03, 0.33, -0.01]);
+  A(box(0.006, 0.2, 0.006), '#e8d6a8', [0, 0.1, 0], undefined, undefined, flag);
+  ['#1d1d1b', '#f4cf1f', '#d92a2a'].forEach((c, i) => A(box(0.028, 0.06, 0.003), c, [0.017 + i * 0.028, 0.17, 0], undefined, undefined, flag));
+  flag.visible = false;
 
   // behind the counter: back bench with fryers (steel), baskets, the frying oil glow
   A(box(4.6, 0.95, 0.6), '#aeb2b6', [0.3, 0.48, -2.9]);
@@ -156,9 +161,18 @@ export function build(kit) {
       'board-pan': { over: 1, from: { pos: [-2.0, 2.8, -0.9], look: [-2.0, 2.95, -3.24], fov: 40 }, to: { pos: [-2.0, 2.2, -0.9], look: [-2.0, 1.95, -3.24], fov: 40 } },   // close, down the left column of the sauce list
       stare: { pos: [-0.3, 1.9, -2.7], look: [-0.15, 1.4, 1.2], fov: 50 },
       counter: { pos: [-0.2, 1.65, 1.6], look: [0.1, 1.35, -2.2], fov: 46 },
+      fries: { pos: [-0.3, 1.62, -0.6], look: [-0.33, 1.47, -1.25], fov: 40 },   // close on the cone of fries on the counter (end beat `flag`)
     },
     update(t, params, beat) {
       queue.visible = (params.queue ?? 1) >= 1;
+      const fl = beat?.name === 'flag' ? beat.t : null;
+      flag.visible = fl !== null;
+      if (fl !== null) {   // 0..0.35 s down from above, then a damped wobble
+        const d = smooth(Math.min(1, Math.max(0, fl / 0.35)));
+        flag.position.y = 0.33 + 0.5 * (1 - d);
+        const w = fl > 0.35 ? 0.18 * Math.exp(-(fl - 0.35) * 4) * Math.sin((fl - 0.35) * 22) : 0;
+        flag.rotation.z = w;
+      }
       const st = beat?.name === 'stare' ? beat.t : null;
       const k = st === null ? 0 : smooth(Math.min(1, Math.max(0, st / 0.4)));
       for (const h of heads) {

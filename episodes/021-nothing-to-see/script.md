@@ -1,4 +1,4 @@
-# 021 – Nothing to see (DRAFT v3, awaiting Jeffrey's OK; nothing built)
+# 021 – Nothing to see (v3, approved 2026-12-16; built with the `say` stand-in, needs his take)
 
 The Belgian spirit, no politics, no running gags: Dirk plays down everything world-class about Belgium (modesty + self-mockery), until the fries: he snaps, the only time Dirk raises his voice, then immediately plays that down too. Pattern per line: world-class thing -> Dirk downplays it (v3: monks/priest lines cut, they broke the pattern; Jeffrey 2026-12-16).
 To build: tourist extra with map on the `grote-markt` plate (CC BY-SA photo, so far look tests only: check licence/credit or pick another plate), Dirk shrug pose, shouting face + extreme close shot, frituur beat: flag stuck in a cone of fries.
