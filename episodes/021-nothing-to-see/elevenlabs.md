@@ -1,25 +1,23 @@
-# ElevenLabs script: 021-nothing-to-see
+# ElevenLabs script: 021-nothing-to-see (v4)
 
 Voice: designed Flemish Dirk voice (as the other episodes), model v4. Paste the block below as is; one take for the whole episode.
-Phonetic spelling (de, dis, dere, Allez) gives the Flemish accent; captions keep the normal spelling from `episode.json`.
-Line 7 is the only time Dirk ever raises his voice: let it be a real outburst, then straight back to deadpan.
+Phonetic spelling (de, dere, dey) gives the Flemish accent; captions keep the normal spelling from `episode.json`.
+"Fine." is the same flat shrug three times. Line 6 is the only time Dirk ever raises his voice: a real outburst, then straight back to deadpan.
 
 ```
-[deadpan] A tourist asked me: what is dere to see in Belgium? I said: [flatly] nothing. Some old buildings.
+[deadpan] A tourist asked me: is dis France? I said: [flatly] close enough.
 
-He went to Bruges. He sent me a photo. [pause] He was crying.
+De saxophone? Belgian. Everybody tinks American. [shrugs] Fine.
 
-I said: [unimpressed] it's okay. A bit old. Should be renovated.
+Jean-Claude Van Damme? Belgian. Everybody tinks American. [shrugs] Fine.
 
-De beer? [shrugs] Ça va. It's something to drink.
+De Big Bang? A Belgian priest. Everybody tinks Einstein. [shrugs] Fine.
 
-De chocolate? [flatly] It's chocolate.
-
-De fries... [long pause] Dey're French.
+De fries? Everybody tinks... [pause] French.
 
 [long pause] [shouting] DE FRIES ARE BELGIAN!
 
-[pause] [calm, embarrassed] Sorry... [deadpan] De fries are not bad.
+[pause] [calm, embarrassed] Sorry... [deadpan] Dey can keep Van Damme.
 
 [long pause] [deadpan] Allez.
 ```

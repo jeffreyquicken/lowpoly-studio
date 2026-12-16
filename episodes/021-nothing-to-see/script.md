@@ -1,21 +1,21 @@
-# 021 – Nothing to see (v3, approved 2026-12-16; built with the `say` stand-in, needs his take)
+# 021 – Nothing to see (v4, approved 2026-12-16; built with the `say` stand-in, needs his take)
 
-The Belgian spirit, no politics, no running gags: Dirk plays down everything world-class about Belgium (modesty + self-mockery), until the fries: he snaps, the only time Dirk raises his voice, then immediately plays that down too. Pattern per line: world-class thing -> Dirk downplays it (v3: monks/priest lines cut, they broke the pattern; Jeffrey 2026-12-16).
-To build: tourist extra with map on the `grote-markt` plate (CC BY-SA photo, so far look tests only: check licence/credit or pick another plate), Dirk shrug pose, shouting face + extreme close shot, frituur beat: flag stuck in a cone of fries.
+The Belgian spirit, no politics, no running gags. v4 (Jeffrey: Belgians are proud of beer/chocolate, so playing those down felt wrong): the real Belgian modesty is shrugging when the world credits Belgian things to others. "Fine." three times, then the fries: Dirk snaps, the only time he ever raises his voice. Punchline: he'd happily give away Van Damme (callback to line 3).
+Facts: Adolphe Sax (Belgian); Jean-Claude Van Damme (from Brussels); Georges Lemaître, Belgian priest, proposed the Big Bang (Einstein was sceptical at first).
+Built: plate set `grand-place` (CC0 photo), extra `tourist`, face `shout`, frituur shot `fries` + beat `flag`.
 
-Hook text: "Nothing to see here." (over the Grote Markt plate: the picture contradicts the text)
+Hook text: "Is this France?" (over the Grand-Place wide: Dirk + tourist)
 
 | # | Shot | Line (Dirk) | Stress |
 |---|---|---|---|
-| 1 | plate Grote Markt: Dirk small in frame, a tourist with a map | A tourist asked me: what is there to see in Belgium? I said: nothing. Some old buildings. | nothing |
-| 2 | Dirk close | He went to Bruges. He sent me a photo. He was crying. | crying |
-| 3 | Dirk medium, shrugs | I said: it's okay. A bit old. Should be renovated. | renovated |
-| 4 | Dirk close | The beer? Ça va. It's something to drink. | drink |
-| 5 | Dirk medium | The chocolate? It's chocolate. | chocolate |
-| 6 | Dirk close | The fries? …They're French. | French |
-| 7 | Dirk frozen 1.5 s, then extreme close-up, shouting | THE FRIES ARE BELGIAN. | BELGIAN |
-| 8 | Dirk medium, calm again, adjusts his glasses | Sorry. …The fries are not bad. | not bad |
-| 9 | face | Allez. | |
-| end | frituur: cone of fries on the counter, a tiny Belgian flag is stuck into it from off-screen (2 s) | – | |
+| 1 | Grand-Place `wide`: Dirk + tourist with map | A tourist asked me: is this France? I said: close enough. | enough |
+| 2 | Dirk close, palms up | The saxophone? Belgian. Everybody thinks American. Fine. | Fine |
+| 3 | Dirk medium, shrug | Jean-Claude Van Damme? Belgian. Everybody thinks American. Fine. | Fine |
+| 4 | `square`, finger up | The Big Bang? A Belgian priest. Everybody thinks Einstein. Fine. | Fine |
+| 5 | Dirk close | The fries? Everybody thinks… French. | French |
+| 6 | frozen 1.6 s, then `face`, shouting | THE FRIES ARE BELGIAN. | BELGIAN |
+| 7 | Dirk medium, calm again | Sorry… They can keep Van Damme. | Damme |
+| 8 | face | Allez. | |
+| end | frituur `fries`: a tiny Belgian flag is stuck into the fries (2.2 s) | – | |
 
-~70 words, ~28 s.
+~65 words, ~26 s with a take.

@@ -3,27 +3,116 @@
   "series": "dirk",
   "title": "Nothing to see",
   "format": "9:16",
-  "voice": { "provider": "say", "voice": "Grandpa (English (UK))", "rate": 150 },
+  "voice": {
+    "provider": "say",
+    "voice": "Grandpa (English (UK))",
+    "rate": 150
+  },
   "defaults": {
     "set": "grand-place",
-    "cast": [{ "id": "dirk", "at": "square" }, { "id": "tourist", "at": "tourist", "face": "flat" }]
+    "cast": [
+      {
+        "id": "dirk",
+        "at": "square"
+      },
+      {
+        "id": "tourist",
+        "at": "tourist",
+        "face": "flat"
+      }
+    ]
   },
-  "hook": { "text": "Nothing to see|here.", "stress": "Nothing" },
+  "hook": {
+    "text": "Is this|France?",
+    "stress": "France?"
+  },
   "lines": [
-    { "say": "A tourist asked me: what is there to see in Belgium? I said: nothing. Some old buildings.", "stress": "nothing.", "shot": "wide",
-      "ambience": { "id": "street-distant", "gain": -12 } },
-    { "say": "He went to Bruges. He sent me a photo. He was crying.", "stress": "crying.", "shot": "close", "pose": "phone" },
-    { "say": "I said: it's okay. A bit old. Should be renovated.", "stress": "renovated.", "shot": "medium", "pose": "shrug" },
-    { "say": "The beer? Ça va. It's something to drink.", "speak": "The beer? Sa va. It's something to drink.", "stress": "drink.", "shot": "close", "pose": "palms-up" },
-    { "say": "The chocolate? It's chocolate.", "stress": "chocolate.", "shot": "square", "pose": "arms-crossed" },
-    { "say": "The fries... They're French.", "stress": "French.", "shot": "close", "face": "side", "pauseAfter": 1.6 },
-    { "say": "THE FRIES ARE BELGIAN.", "speak": "The fries are Belgian!", "stress": "BELGIAN.", "shot": "face", "face": "shout", "pose": "point", "pauseBefore": 0.0, "pauseAfter": 1.2,
-      "sfx": [{ "id": "whoosh", "at": 0, "gain": -10 }] },
-    { "say": "Sorry... The fries are not bad.", "stress": "bad.", "shot": "medium", "face": "closed" },
-    { "say": "Allez.", "speak": "Allay.", "shot": "face", "pauseAfter": 0.4 },
-    { "duration": 2.2, "set": "frituur", "cast": [], "shot": "fries", "params": { "queue": 0 },
-      "beat": { "name": "flag", "at": 0.6 },
-      "ambience": { "id": "frituur-ambience", "gain": -14 },
-      "sfx": [{ "id": "tick", "beat": 0.35, "gain": -6 }] }
+    {
+      "say": "A tourist asked me: is this France? I said: close enough.",
+      "stress": "enough.",
+      "shot": "wide",
+      "ambience": {
+        "id": "street-distant",
+        "gain": -12
+      }
+    },
+    {
+      "say": "The saxophone? Belgian. Everybody thinks American. Fine.",
+      "stress": "Fine.",
+      "shot": "close",
+      "pose": "palms-up"
+    },
+    {
+      "say": "Jean-Claude Van Damme? Belgian. Everybody thinks American. Fine.",
+      "stress": "Fine.",
+      "shot": "medium",
+      "pose": "shrug"
+    },
+    {
+      "say": "The Big Bang? A Belgian priest. Everybody thinks Einstein. Fine.",
+      "stress": "Fine.",
+      "shot": "square",
+      "pose": "finger-up"
+    },
+    {
+      "say": "The fries? Everybody thinks... French.",
+      "stress": "French.",
+      "shot": "close",
+      "face": "side",
+      "pauseAfter": 1.6
+    },
+    {
+      "say": "THE FRIES ARE BELGIAN.",
+      "speak": "The fries are Belgian!",
+      "stress": "BELGIAN.",
+      "shot": "face",
+      "face": "shout",
+      "pose": "point",
+      "pauseBefore": 0.0,
+      "pauseAfter": 1.2,
+      "sfx": [
+        {
+          "id": "whoosh",
+          "at": 0,
+          "gain": -10
+        }
+      ]
+    },
+    {
+      "say": "Sorry... They can keep Van Damme.",
+      "stress": "Damme.",
+      "shot": "medium",
+      "face": "closed"
+    },
+    {
+      "say": "Allez.",
+      "speak": "Allay.",
+      "shot": "face",
+      "pauseAfter": 0.4
+    },
+    {
+      "duration": 2.2,
+      "set": "frituur",
+      "cast": [],
+      "shot": "fries",
+      "params": {
+        "queue": 0
+      },
+      "beat": {
+        "name": "flag",
+        "at": 0.6
+      },
+      "ambience": {
+        "id": "frituur-ambience",
+        "gain": -14
+      },
+      "sfx": [
+        {
+          "id": "tick",
+          "beat": 0.35,
+          "gain": -6
+        }
+      ]
+    }
   ]
 }
