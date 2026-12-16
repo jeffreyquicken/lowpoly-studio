@@ -23,7 +23,7 @@ The world can have everything Belgian. Almost everything 🇧🇪
 ```
 Pinned comment: post it yourself right after publishing, then pin it:
 ```
-What else does the world think isn't Belgian? 🇧🇪
+Which one hurts the most: the saxophone, Van Damme or the fries? 🇧🇪
 ```
 
 ## 4. TikTok
@@ -50,7 +50,7 @@ Background photo: "Grand Place, Bruxelles, 30-03-2020" by Twindoors, CC0, Wikime
 
 ## 6. After posting
 - 18:30, same time on all three platforms.
-- Answer every comment in the first hour (the pinned question invites people to list Belgian things the world gets wrong).
+- Answer every comment in the first hour (the pinned choice question gets one-word answers; reply in character).
 - After ~24 h: send the Instagram Reel insights screens. Not political, everyday-Belgium: compare shares per 1k with 007 (frietkot).
 
 Credits: the photo is CC0 and the sounds are CC0, nothing is required (the YouTube description credits the photo anyway; see `out/credits.txt`).
