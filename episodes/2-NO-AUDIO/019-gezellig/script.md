@@ -1,7 +1,7 @@
 # 019 – Gezellig (v3, approved 2026-12-17; built with the `say` stand-in, needs his take)
 
 From viewer DMs (Marleen should visit the koterij) + Jeffrey's angle: Dirk doesn't want to share the koterij, it's his me-time. Follows 017 and 022 (veranda stays). v3: tightened to ~70 words, "a Flemish woman" -> "Marleen".
-Built: garden params `armchair` (open door + Dirk's armchair), koterij 7 (roof shed with window), anchors `door`, `visitor`, `armchair`, `roof-shed`, shots `door`, `roof-shed`, `sill`, beat `cava-sill`.
+Built: garden params `armchair` (open door + Dirk's armchair), koterij 7 (roof shed with window), anchors `door`, `visitor`, `armchair`, `roof-shed`, shots `door`, `roof-shed`, `sill`, beat `beer-sill`.
 
 Hook text: "Marleen|wants in."
 
@@ -15,6 +15,6 @@ Hook text: "Marleen|wants in."
 | 6 | `roof-shed`: the new roof shed, Dirk in its window | So I built a koterij for my koterij. | my |
 | 7 | `sill`: Dirk in the window | Marleen doesn't know it exists. Neither does the government. | government |
 | 8 | face | Allez. | |
-| end | `sill`: a cava glass is put down on the sill from off-screen (2.2 s) | – | |
+| end | `sill`: Dirk's beer glass is put down on the sill from off-screen (2.2 s) | – | |
 
 ~70 words, 39 s with `say`.

@@ -4,7 +4,7 @@
 // Param `wrapped` (0/1): the original shed is gift-wrapped: red ribbon around it and a big bow on the front (year-end 'Wrapped' carousel).
 // Param `cuprack` (0/1): a wooden rack in front of the koterij with 32 market mugs (ep 018), shot `cuprack`. Beat `bird-cup`: a bird lands on the rack, the top-right mug falls.
 // Param `veranda` (0/1): a brand-new white PVC glass veranda on the left of the shed, protective film still on, price sticker (ep 022). Shot `veranda`; anchor `look` (someone staring at the koterij, back three-quarters to the camera).
-// Param `koterij` 7 (ep 019): a koterij for the koterij, a small plank shed on the block extension's flat roof with a window (anchor `roof-shed`: Dirk inside, looking out; shots `roof-shed`, `sill`; beat `cava-sill`: a cava glass slides onto its windowsill from off-screen).
+// Param `koterij` 7 (ep 019): a koterij for the koterij, a small plank shed on the block extension's flat roof with a window (anchor `roof-shed`: Dirk inside, looking out; shots `roof-shed`, `sill`; beat `beer-sill`: Dirk's beer glass is put down on its windowsill from off-screen).
 // Param `armchair` (0/1): the shed door stands open and Dirk's brown armchair sits in the doorway (anchor `armchair`, sit). Anchors `door` (Dirk filling the doorway) + `visitor` (next to him, turned to him), shot `door`.
 // Param `sheep` (0/1): a black sheep on the grass in front of the koterij. Beat `sheep-look`: it turns its head to the camera. Shot `sheep`.
 import * as THREE from 'three';
@@ -14,7 +14,7 @@ export const meta = {
   name: 'garden',
   anchors: ['stand', 'by-koterij', 'look', 'door', 'visitor', 'armchair', 'roof-shed'],
   shots: ['wide', 'koterij', 'pan-koterij', 'sheep', 'cuprack', 'veranda', 'door', 'roof-shed', 'sill'],
-  beats: ['bird-plank', 'sheep-look', 'bird-flag', 'bird-cup', 'cava-sill'],
+  beats: ['bird-plank', 'sheep-look', 'bird-flag', 'bird-cup', 'beer-sill'],
   params: ['koterij', 'split', 'sheep', 'spain', 'wrapped', 'cuprack', 'veranda', 'armchair'],
 };
 
@@ -150,11 +150,11 @@ export function build(kit) {
   A(box(0.8, 0.04, 0.16), '#c9b98e', [RS[0], RS[1] + 1.21, RS[2] + 0.56], undefined, undefined, L7);   // windowsill
   A(box(1.45, 0.05, 1.3), texMat(corrTex), [RS[0], RS[1] + 2.0, RS[2]], [0.1, 0, 0], undefined, L7);
   const SILL = [2.6 + RS[0], RS[1] + 1.23, -2.2 + RS[2] + 0.56];   // set coords of the sill top
-  // cava glass for the cava-sill beat
-  const cava = group(G);
-  const flute = [[0, 0], [0.03, 0], [0.03, 0.008], [0.006, 0.015], [0.005, 0.09], [0.022, 0.11], [0.026, 0.19], [0.024, 0.22]].map(([x, y]) => new THREE.Vector2(x, y));
-  A(new THREE.LatheGeometry(flute, 8), new THREE.MeshLambertMaterial({ color: '#f0e2a8', transparent: true, opacity: 0.85, flatShading: true }), [0, 0, 0], undefined, undefined, cava);
-  A(box(0.04, 0.03, 0.04), '#fff6d0', [0, 0.2, 0], undefined, undefined, cava);   // bubbles on top
+  // Dirk's beer glass for the beer-sill beat (same glass as in the kitchen: amber tulip glass with a foam head)
+  const beer = group(G);
+  const tulip = [[0, 0], [0.035, 0], [0.035, 0.01], [0.012, 0.02], [0.01, 0.08], [0.045, 0.12], [0.05, 0.17], [0.04, 0.22]].map(([x, y]) => new THREE.Vector2(x, y));
+  A(new THREE.LatheGeometry(tulip, 8), new THREE.MeshLambertMaterial({ color: '#e0a33a', flatShading: true, transparent: true, opacity: 0.9 }), [0, 0, 0], undefined, undefined, beer);
+  A(cyl(0.042, 0.04, 0.045, 8), '#fbf6ea', [0, 0.215, 0], undefined, undefined, beer);   // foam
 
   // Spanish flag on the tower (param spain): pole + red-yellow-red cloth that flaps
   const spain = group(G, [1.85, 3.3, -1.65]);   // front-left corner of the level-3 roof, left of the tower
@@ -247,13 +247,13 @@ export function build(kit) {
       rack.visible = (params.cuprack ?? 0) >= 1;
       veranda.visible = (params.veranda ?? 0) >= 1;
       const arm = (params.armchair ?? 0) >= 1; open.visible = arm; door.visible = !arm;
-      // beat cava-sill: a cava glass comes in from the left, low (0.3..0.9 s) and is put down on the sill, settles
-      const cv = beat?.name === 'cava-sill' ? beat.t : null;
-      cava.visible = cv !== null && cv > 0.3;
-      if (cava.visible) {
+      // beat beer-sill: Dirk's beer glass comes in from the left, low (0.3..0.9 s) and is put down on the sill, settles
+      const cv = beat?.name === 'beer-sill' ? beat.t : null;
+      beer.visible = cv !== null && cv > 0.3;
+      if (beer.visible) {
         const f = smooth(Math.min(1, (cv - 0.3) / 0.6));
-        cava.position.set(SILL[0] - 0.25 - (1 - f) * 0.9, SILL[1] + (1 - f) * -0.25 + Math.sin(f * Math.PI) * 0.12, SILL[2]);
-        cava.rotation.set(0, 0, (1 - f) * -0.25);
+        beer.position.set(SILL[0] - 0.25 - (1 - f) * 0.9, SILL[1] + (1 - f) * -0.25 + Math.sin(f * Math.PI) * 0.12, SILL[2]);
+        beer.rotation.set(0, 0, (1 - f) * -0.25);
       }
       ribbon.visible = (params.wrapped ?? 0) >= 1;
       spain.visible = (params.spain ?? 0) >= 1 && n >= 6;

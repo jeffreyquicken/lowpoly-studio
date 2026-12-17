@@ -80,7 +80,7 @@
       "duration": 2.2,
       "shot": "sill",
       "cast": [{ "id": "dirk", "at": "roof-shed", "face": "wide" }],
-      "beat": { "name": "cava-sill", "at": 0.0 },
+      "beat": { "name": "beer-sill", "at": 0.0 },
       "sfx": [{ "id": "glass-clink", "beat": 0.9, "gain": -8 }]
     }
   ]
