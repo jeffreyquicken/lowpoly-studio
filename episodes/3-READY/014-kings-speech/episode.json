@@ -4,9 +4,8 @@
   "title": "The King's speech",
   "format": "9:16",
   "voice": {
-    "provider": "say",
-    "voice": "Grandpa (English (UK))",
-    "rate": 150
+    "provider": "take",
+    "take": "takes/dirk-014.mp3"
   },
   "defaults": {
     "set": "kitchen",
