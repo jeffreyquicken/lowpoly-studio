@@ -3,15 +3,15 @@
 **Status:** Ready to post (Jeffrey's ElevenLabs take, `takes/dirk-012.mp3`).
 
 ## 1. Video
-`episodes/012-available/out/012-available.mp4` (49 s, 1080x1920). Upload this file on every platform, never a download from another app (watermarks get pushed less).
+`episodes/001-POSTED/012-available/out/012-available.mp4` (49 s, 1080x1920). Upload this file on every platform, never a download from another app (watermarks get pushed less).
 
 ## 2. Cover (same on all three platforms)
-`episodes/012-available/out/cover.png` is ready: the frame at 30 s (Dirk at the table with his "coalition": Marleen, Kevin, Jean-Luc) with **Dirk for prime minister** as big text. Send it to your phone together with the MP4.
+`episodes/001-POSTED/012-available/out/cover.png` is ready: the frame at 30 s (Dirk at the table with his "coalition": Marleen, Kevin, Jean-Luc) with **Dirk for prime minister** as big text. Send it to your phone together with the MP4.
 - Instagram: *Edit cover* → *Add from camera roll* → `cover.png`.
 - TikTok: *Edit cover* → upload `cover.png` if the app offers it. Otherwise pick the frame at 30 s and type the text in the cover editor.
 - YouTube: *Thumbnail* → upload `cover.png` if the app offers it. Otherwise pick the frame at 30 s (the app can't add text then).
 
-Re-make it: `node tools/cover.mjs episodes/012-available --t 30 --text "Dirk for prime minister" --stress minister`
+Re-make it: `node tools/cover.mjs episodes/001-POSTED/012-available --t 30 --text "Dirk for prime minister" --stress minister`
 
 ## 3. Instagram (Reel)
 Caption, paste as is:

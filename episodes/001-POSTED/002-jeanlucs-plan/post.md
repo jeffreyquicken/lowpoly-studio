@@ -3,15 +3,15 @@
 **Status:** Posted 2026-12-10. Only the cover fix below is still to do.
 
 ## 1. Video
-`episodes/002-jeanlucs-plan/out/002-jeanlucs-plan.mp4` (34 s, 1080x1920). Upload this file on every platform, never a download from another app (watermarks get pushed less).
+`episodes/001-POSTED/002-jeanlucs-plan/out/002-jeanlucs-plan.mp4` (34 s, 1080x1920). Upload this file on every platform, never a download from another app (watermarks get pushed less).
 
 ## 2. Cover (same on all three platforms)
-`episodes/002-jeanlucs-plan/out/cover.png` is ready: the frame at 30.6 s with **Jean-Luc has a plan** as big text, placed so the profile grids don't cut it off. Send it to your phone together with the MP4.
+`episodes/001-POSTED/002-jeanlucs-plan/out/cover.png` is ready: the frame at 30.6 s with **Jean-Luc has a plan** as big text, placed so the profile grids don't cut it off. Send it to your phone together with the MP4.
 - Instagram: *Edit cover* → *Add from camera roll* → `cover.png`.
 - TikTok: *Edit cover* → upload `cover.png` if the app offers it. Otherwise pick the frame at 30.6 s and type the text in the cover editor.
 - YouTube: *Thumbnail* → upload `cover.png` if the app offers it. Otherwise pick the frame at 30.6 s (the app can't add text then).
 
-Re-make it: `node tools/cover.mjs episodes/002-jeanlucs-plan --t 30.6 --text "Jean-Luc has a plan" --stress plan`
+Re-make it: `node tools/cover.mjs episodes/001-POSTED/002-jeanlucs-plan --t 30.6 --text "Jean-Luc has a plan" --stress plan`
 
 ## 3. Instagram (Reel)
 Caption, paste as is:
