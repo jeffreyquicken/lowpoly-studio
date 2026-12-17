@@ -1,0 +1,82 @@
+{
+  "id": "022-not-bad",
+  "series": "dirk",
+  "title": "Not bad",
+  "format": "9:16",
+  "voice": { "provider": "say", "voice": "Grandpa (English (UK))", "rate": 150 },
+  "defaults": {
+    "set": "kitchen",
+    "cast": [{ "id": "dirk", "at": "seat" }, { "id": "marleen", "at": "counter" }],
+    "params": { "stew": 1, "koterij": 6, "veranda": 1 }
+  },
+  "hook": { "text": "Highest Belgian|compliment:", "stress": "compliment:" },
+  "music": { "id": "music-ukulele", "gain": -20, "duck": true },
+  "lines": [
+    {
+      "say": "In Belgium, the highest compliment is: not bad.",
+      "stress": "bad.",
+      "shot": "stew",
+      "ambience": { "id": "kitchen-room", "gain": -24 }
+    },
+    {
+      "say": "Our wedding: not bad. Kevin's birth: not bad. Marleen's stoofvlees, thirty-one years: not bad.",
+      "speak": "Our wedding: not bad. Kevin's birth: not bad. Marleen's stoaf-flays, thirty-one years: not bad.",
+      "stress": "thirty-one",
+      "shot": "close",
+      "speaker": "dirk"
+    },
+    {
+      "say": "Yesterday I said: Marleen, this is delicious.",
+      "stress": "delicious.",
+      "shot": "medium",
+      "pose": "finger-up",
+      "face": "happy"
+    },
+    {
+      "say": "She put down her glass. She said: what did you do?",
+      "stress": "do?",
+      "cast": [{ "id": "marleen", "at": "counter" }],
+      "speaker": "marleen",
+      "mouth": false,
+      "shot": "medium",
+      "face": "wide",
+      "sfx": [{ "id": "glass-clink", "word": "glass.", "gain": -10 }]
+    },
+    {
+      "say": "She went straight to the koterij.",
+      "speak": "She went straight to the kotteray.",
+      "stress": "koterij.",
+      "set": "garden",
+      "cast": [{ "id": "marleen", "at": "look" }],
+      "speaker": "marleen",
+      "mouth": false,
+      "shot": "veranda",
+      "ambience": { "id": "rain-loop", "gain": -22 }
+    },
+    {
+      "say": "New veranda. No permit. Not bad.",
+      "stress": "bad.",
+      "cast": [{ "id": "dirk", "at": "by-koterij" }],
+      "speaker": "dirk",
+      "shot": "close",
+      "pose": "shrug"
+    },
+    {
+      "say": "Allez.",
+      "speak": "Allay.",
+      "pauseBefore": 1.0,
+      "shot": "face",
+      "pauseAfter": 0.5
+    },
+    {
+      "duration": 2.6,
+      "shot": "veranda",
+      "cast": [],
+      "beat": { "name": "bird-plank", "at": 0.0 },
+      "sfx": [
+        { "id": "bird-flutter", "beat": 0, "gain": -10 },
+        { "id": "plank-thud", "beat": 2.1, "gain": -6 }
+      ]
+    }
+  ]
+}

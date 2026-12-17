@@ -1,15 +1,17 @@
 // Kitchen: 70s brown tiles, rain on the window, deep fryer, gingham oilcloth, warm pendant lamp.
 // Param `border` (0/1): a language border taped across the table (French left, Flemish right) with salt on the line,
 // pepper and mayonnaise on either side, and a third chair at the left end (anchor `seat-left`). Param `salt` (default 1): 0 = the salt is gone.
+// Param `stew` (0/1): stoofvlees dinner (pot, fries, Dirk's plate, steam); shot `stew`.
 // Param `salts` (0..4): Kevin's compromise replaces the salt: 1 Flemish, 2 + French, 3 + Brussels (on the tape), 4 + a tiny German one. Shot `salts`: static close-up of them.
 import * as THREE from 'three';
+import { hash } from '../engine/kit.js';
 
 export const meta = {
   name: 'kitchen',
   anchors: ['seat', 'seat-side', 'seat-left', 'stand', 'counter', 'window'],
-  shots: ['wide', 'table', 'banner', 'dinner', 'border', 'salts', 'marleen'],
+  shots: ['wide', 'table', 'banner', 'dinner', 'border', 'salts', 'marleen', 'stew'],
   beats: [],
-  params: ['border', 'salt', 'salts'],
+  params: ['border', 'salt', 'salts', 'stew'],
 };
 
 export function build(kit) {
@@ -142,6 +144,27 @@ export function build(kit) {
     add(box(0.46, 0.5, 0.04), '#7d5636', [0, 0.75, -0.2], undefined, undefined, g);
     for (const a of [-0.13, 0, 0.13]) add(box(0.06, 0.4, 0.045), '#6a4527', [a, 0.73, -0.19], undefined, undefined, g); }
 
+  // stoofvlees dinner (param stew): cast-iron pot with stew + ladle, bowl of fries, Dirk's plate at `seat` (stew + fries), rising steam
+  const stew = group(G, [0, 0, 0]);
+  const S = (geo, m, p, r, sc) => add(geo, m, p, r, sc, stew);
+  const POT = [-0.05, TY + 0.025, TZ + 0.2];
+  S(cyl(0.17, 0.15, 0.16, 10), '#2a2a2c', [POT[0], POT[1] + 0.08, POT[2]]);
+  S(cyl(0.18, 0.18, 0.02, 10), '#38383b', [POT[0], POT[1] + 0.16, POT[2]]);
+  S(cyl(0.155, 0.155, 0.01, 10), '#5a2e16', [POT[0], POT[1] + 0.165, POT[2]]);
+  for (let i = 0; i < 9; i++) S(box(0.045, 0.03, 0.045), i % 2 ? '#4a2210' : '#6b3418', [POT[0] + Math.cos(i * 2.4) * 0.09 * (i % 3) / 2, POT[1] + 0.17, POT[2] + Math.sin(i * 2.4) * 0.09 * (i % 3) / 2], [0, i, 0]);
+  for (const s of [-1, 1]) S(box(0.06, 0.025, 0.04), '#2a2a2c', [POT[0] + s * 0.19, POT[1] + 0.13, POT[2]]);
+  S(box(0.02, 0.02, 0.3), '#b8b8b2', [POT[0] + 0.07, POT[1] + 0.24, POT[2] + 0.06], [0.6, 0.3, 0]);   // ladle handle
+  const FB = [-0.45, TY + 0.025, TZ + 0.12];
+  S(cyl(0.13, 0.09, 0.08, 10), '#f4f1ea', [FB[0], FB[1] + 0.04, FB[2]]);
+  for (let i = 0; i < 16; i++) S(box(0.018, 0.018, 0.12), i % 2 ? '#e8b84a' : '#f0c860', [FB[0] + (hash(i, 1) - 0.5) * 0.15, FB[1] + 0.09 + hash(i, 2) * 0.04, FB[2] + (hash(i, 3) - 0.5) * 0.12], [hash(i, 4) * 0.6, hash(i, 5) * 3, 0]);
+  const PL = [0, TY + 0.035, TZ - 0.27];
+  S(cyl(0.13, 0.11, 0.02, 10), '#f4f1ea', PL);
+  S(cyl(0.065, 0.065, 0.012, 8), '#5a2e16', [PL[0] - 0.035, PL[1] + 0.012, PL[2]]);
+  for (let i = 0; i < 4; i++) S(box(0.035, 0.025, 0.035), '#4a2210', [PL[0] - 0.05 + (i % 2) * 0.035, PL[1] + 0.025, PL[2] - 0.02 + (i >> 1) * 0.035], [0, i, 0]);
+  for (let i = 0; i < 7; i++) S(box(0.015, 0.015, 0.09), '#f0c860', [PL[0] + 0.05 + (i % 3) * 0.018, PL[1] + 0.02 + (i > 3 ? 0.012 : 0), PL[2] + (hash(i, 7) - 0.5) * 0.06], [0, 0.3 + hash(i, 8), 0]);
+  const steamM = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.12, depthWrite: false });
+  const steam = [0, 1, 2, 3, 4].map(() => S(new THREE.IcosahedronGeometry(0.04, 0), steamM, [POT[0], POT[1] + 0.2, POT[2]]));
+
   // lights (inside the set group, so they switch off with the set)
   G.add(new THREE.HemisphereLight('#ffe9c8', '#a08a74', 1.25));
   const win = new THREE.DirectionalLight('#9fb4d6', 1.0); win.position.set(-2.2, 2.6, -1.0); win.target.position.set(0.3, 0.8, 0.4);
@@ -166,6 +189,7 @@ export function build(kit) {
       dinner: { pos: [0, 2.0, 3.6], look: [0, 0.85, 0.15], fov: 66 },   // border dinner: three seats and the taped table
       border: { pos: [0.05, 1.5, 1.8], look: [0, 0.78, 0.3], fov: 46 },   // the salt on the language border
       salts: { from: { pos: [0.08, 1.3, 1.55], look: [0.06, 0.8, 0.25], fov: 40 }, to: { pos: [0.08, 1.3, 1.55], look: [0.06, 0.8, 0.25], fov: 40 } },
+      stew: { pos: [0.55, 1.5, 1.9], look: [-0.05, 1.0, -0.05], fov: 50 },   // the pot of stoofvlees on the table, Dirk behind it at `seat`
       marleen: { pos: [-0.05, 1.55, 0.95], look: [-0.03, 0.9, -0.12], fov: 50 },   // Marleen at the far seat, her hands and plate   // static, so the shakers pop in without a jump between lines
       banner: { pos: [-0.1, 1.6, 7.6], look: [-0.1, 1.6, -0.6], fov: 25 },   // 16:9 channel banner: heads in the centre band
     },
@@ -176,6 +200,9 @@ export function build(kit) {
       salt.visible = (params.salt ?? 1) >= 1 && n === 0;
       salts.forEach((s, i) => { s.visible = n > i; });
       pepper.visible = mayo.visible = n === 0;   // the compromise replaces the whole condiment question
+      const st = (params.stew ?? 0) >= 1;
+      stew.visible = st; if (st) news.visible = false;
+      steam.forEach((m, i) => { const k = ((t * 0.35 + i / 5) % 1); m.position.set(POT[0] + Math.sin(t * 1.3 + i * 2) * 0.04, POT[1] + 0.2 + k * 0.45, POT[2] + Math.cos(t + i) * 0.03); m.scale.setScalar(0.35 + k * 0.8); });
     },
   };
 }

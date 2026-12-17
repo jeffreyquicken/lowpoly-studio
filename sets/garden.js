@@ -3,16 +3,17 @@
 // Param `spain` (0/1): a small Spanish flag on the level-3 roof, left of the tower (needs koterij 6), flapping.
 // Param `wrapped` (0/1): the original shed is gift-wrapped: red ribbon around it and a big bow on the front (year-end 'Wrapped' carousel).
 // Param `cuprack` (0/1): a wooden rack in front of the koterij with 32 market mugs (ep 018), shot `cuprack`. Beat `bird-cup`: a bird lands on the rack, the top-right mug falls.
+// Param `veranda` (0/1): a brand-new white PVC glass veranda on the left of the shed, protective film still on, price sticker (ep 022). Shot `veranda`; anchor `look` (someone staring at the koterij, back three-quarters to the camera).
 // Param `sheep` (0/1): a black sheep on the grass in front of the koterij. Beat `sheep-look`: it turns its head to the camera. Shot `sheep`.
 import * as THREE from 'three';
 import { smooth, hash } from '../engine/kit.js';
 
 export const meta = {
   name: 'garden',
-  anchors: ['stand', 'by-koterij'],
-  shots: ['wide', 'koterij', 'pan-koterij', 'sheep', 'cuprack'],
+  anchors: ['stand', 'by-koterij', 'look'],
+  shots: ['wide', 'koterij', 'pan-koterij', 'sheep', 'cuprack', 'veranda'],
   beats: ['bird-plank', 'sheep-look', 'bird-flag', 'bird-cup'],
-  params: ['koterij', 'split', 'sheep', 'spain', 'wrapped', 'cuprack'],
+  params: ['koterij', 'split', 'sheep', 'spain', 'wrapped', 'cuprack', 'veranda'],
 };
 
 export function build(kit) {
@@ -104,6 +105,26 @@ export function build(kit) {
   A(box(0.7, 0.9, 0.7), texMat(plankTex('#e2d6b4', '#bfb293')), [-0.2, 3.8, -0.1], undefined, undefined, L6);
   A(new THREE.ConeGeometry(0.6, 0.6, 4), '#8a3f2b', [-0.2, 4.55, -0.1], [0, 45 * DEG, 0], undefined, L6);
 
+  // brand-new veranda (param veranda): white PVC frame, glass walls and sloped glass roof against the shed's left side,
+  // blue protective film still on one pane, a yellow price sticker. Clean and square next to everything else.
+  const veranda = group(K, [-1.85, 0, 0.1]);
+  const PVC = '#fbfbf8', GLASS = new THREE.MeshLambertMaterial({ color: '#cfe6f0', transparent: true, opacity: 0.4, side: THREE.DoubleSide });
+  const VW = 1.4, VD = 1.7, VH = 2.0;
+  A(box(VW + 0.06, 0.08, VD + 0.06), '#d8d6d0', [0, 0.04, 0], undefined, undefined, veranda);                 // concrete base
+  for (const [x, z] of [[-VW / 2, -VD / 2], [-VW / 2, VD / 2], [VW / 2, VD / 2], [0, VD / 2], [-VW / 2, 0]]) A(box(0.07, VH, 0.07), PVC, [x, VH / 2, z], undefined, undefined, veranda);
+  for (const y of [0.1, 0.9, VH]) { A(box(VW, 0.06, 0.07), PVC, [0, y, VD / 2], undefined, undefined, veranda); A(box(0.07, 0.06, VD), PVC, [-VW / 2, y, 0], undefined, undefined, veranda); }
+  A(new THREE.PlaneGeometry(VW, VH - 0.1), GLASS, [0, VH / 2 + 0.05, VD / 2], undefined, undefined, veranda);
+  A(new THREE.PlaneGeometry(VD, VH - 0.1), GLASS, [-VW / 2, VH / 2 + 0.05, 0], [0, 90 * DEG, 0], undefined, veranda);
+  const roof = group(veranda, [0, VH + 0.18, 0], [0, 0, -0.22]);                                              // slopes down to the left
+  A(box(VW + 0.25, 0.03, VD + 0.15), GLASS, [0, 0, 0], undefined, undefined, roof);
+  for (const z of [-VD / 2, 0, VD / 2]) A(box(VW + 0.25, 0.06, 0.06), PVC, [0, 0.02, z], undefined, undefined, roof);
+  A(box(0.6, 0.85, 0.005), new THREE.MeshLambertMaterial({ color: '#8fc3e8', transparent: true, opacity: 0.55 }), [0.32, 1.42, VD / 2 + 0.04], [0, 0, 0.02], undefined, veranda);   // protective film
+  A(box(0.18, 0.12, 0.006), '#f2d21c', [-0.38, 1.5, VD / 2 + 0.045], [0, 0, -0.1], undefined, veranda);       // price sticker
+  A(box(0.12, 0.025, 0.007), '#c0392b', [-0.38, 1.5, VD / 2 + 0.05], [0, 0, -0.1], undefined, veranda);
+  A(box(0.03, 0.15, 0.04), '#c9c9c4', [0.55, 1.0, VD / 2 + 0.05], undefined, undefined, veranda);                // door handle
+  A(box(0.45, 0.42, 0.45), '#eceae4', [-0.25, 0.29, -0.2], undefined, undefined, veranda);                       // a white garden chair, inside
+  A(box(0.45, 0.4, 0.05), '#eceae4', [-0.25, 0.65, -0.42], undefined, undefined, veranda);
+
   // Spanish flag on the tower (param spain): pole + red-yellow-red cloth that flaps
   const spain = group(G, [1.85, 3.3, -1.65]);   // front-left corner of the level-3 roof, left of the tower
   A(cyl(0.012, 0.012, 0.75, 4), '#ddd', [0, 0.37, 0], undefined, undefined, spain);
@@ -170,11 +191,13 @@ export function build(kit) {
     anchors: {
       stand: { pos: [0.2, 0, 0.6], ry: 0, stance: 'stand' },
       'by-koterij': { pos: [1.2, 0, 0.3], ry: -12 * DEG, stance: 'stand' },
+      look: { pos: [-0.2, 0, 1.4], ry: 150 * DEG, stance: 'stand' },   // staring at the koterij / veranda, back three-quarters to the camera
     },
     shots: {
       wide: { pos: [0.6, 1.7, 6.4], look: [1.0, 1.4, -1.5], fov: 55 },
       koterij: { pos: [1.2, 1.7, 6.2], look: [2.8, 1.9, -2.0], fov: 44 },
       sheep: { pos: [1.9, 1.2, 5.6], look: [2.6, 1.4, -0.6], fov: 52 },   // the black sheep, koterij behind it
+      veranda: { pos: [-0.4, 1.8, 5.6], look: [1.3, 1.5, -1.8], fov: 50 },   // the new veranda + the koterij, `look` in the foreground
       cuprack: { pos: [0.95, 1.25, 3.5], look: [0.8, 1.05, -0.5], fov: 46 },   // the mug rack, koterij behind it
       'pan-koterij': { over: 0.55, from: { pos: [-1.2, 1.6, 4.2], look: [-1.5, 1.4, -2.5], fov: 48 }, to: { pos: [1.2, 1.6, 4.8], look: [2.4, 1.8, -2.0], fov: 52 } },
     },
@@ -184,6 +207,7 @@ export function build(kit) {
       paint.visible = (params.split ?? 0) >= 1; paint.children[3].visible = n >= 2;
       sheep.visible = (params.sheep ?? 0) >= 1;
       rack.visible = (params.cuprack ?? 0) >= 1;
+      veranda.visible = (params.veranda ?? 0) >= 1;
       ribbon.visible = (params.wrapped ?? 0) >= 1;
       spain.visible = (params.spain ?? 0) >= 1 && n >= 6;
       cloth.rotation.y = 0.25 * Math.sin(t * 5.5) - 0.3; cloth.rotation.z = 0.04 * Math.sin(t * 7.1);
