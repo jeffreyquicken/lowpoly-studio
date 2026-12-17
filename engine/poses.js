@@ -35,3 +35,6 @@ export function resolvePose(name, stance) {
   };
 }
 export const POSE_NAMES = Object.keys(POSES);
+// Poses that hold a prop (phone, cup, speech sheet): they are in place from the start of the line instead of landing on the stressed word,
+// so the prop doesn't pop in halfway through a sentence.
+export const HELD_POSES = new Set(['phone', 'cup', 'speech']);

@@ -3,20 +3,47 @@
   "series": "dirk",
   "title": "The King's speech",
   "format": "9:16",
-  "voice": { "provider": "say", "voice": "Grandpa (English (UK))", "rate": 150 },
+  "voice": {
+    "provider": "say",
+    "voice": "Grandpa (English (UK))",
+    "rate": 150
+  },
   "defaults": {
     "set": "kitchen",
     "cast": [
-      { "id": "dirk", "at": "stand" },
-      { "id": "marleen", "at": "seat" },
-      { "id": "jeanluc", "at": "seat-side" },
-      { "id": "kevin", "at": "counter" }
+      {
+        "id": "dirk",
+        "at": "stand"
+      },
+      {
+        "id": "marleen",
+        "at": "seat"
+      },
+      {
+        "id": "jeanluc",
+        "at": "seat-side"
+      },
+      {
+        "id": "kevin",
+        "at": "counter"
+      }
     ],
     "speaker": "dirk",
-    "params": { "xmas": 1, "koterij": 7, "veranda": 1 }
+    "params": {
+      "xmas": 1,
+      "koterij": 7,
+      "veranda": 1
+    }
   },
-  "hook": { "text": "My Christmas|speech.", "stress": "speech." },
-  "music": { "id": "music-ukulele", "gain": -20, "duck": true },
+  "hook": {
+    "text": "My Christmas|speech.",
+    "stress": "speech."
+  },
+  "music": {
+    "id": "music-ukulele",
+    "gain": -20,
+    "duck": true
+  },
   "lines": [
     {
       "say": "Every Christmas Eve, the King gives a speech. This year, I gave one too.",
@@ -24,7 +51,10 @@
       "shot": "speech",
       "speaker": "dirk",
       "pose": "speech",
-      "ambience": { "id": "kitchen-room", "gain": -24 }
+      "ambience": {
+        "id": "kitchen-room",
+        "gain": -24
+      }
     },
     {
       "say": "Head of the family. Next to the tree. Very serious. About unity.",
@@ -47,12 +77,23 @@
       "speaker": "dirk",
       "shot": "medium",
       "pose": "speech",
-      "sfx": [{ "id": "paper-shuffle", "at": 0.1, "gain": -10 }]
+      "sfx": [
+        {
+          "id": "paper-shuffle",
+          "at": 0.1,
+          "gain": -10
+        }
+      ]
     },
     {
       "say": "The speech was about unity. It took two hours. When I finished, everybody had gone home. In three directions.",
       "stress": "three",
-      "cast": [{ "id": "dirk", "at": "stand" }],
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "stand"
+        }
+      ],
       "shot": "speech",
       "pose": "speech"
     },
@@ -61,13 +102,25 @@
       "speak": "Allay.",
       "pauseBefore": 1.0,
       "shot": "face",
-      "pauseAfter": 0.5
+      "pauseAfter": 0.5,
+      "pose": "speech"
     },
     {
       "duration": 2.2,
       "shot": "tree",
-      "beat": { "name": "lights-out", "at": 0.2 },
-      "sfx": [{ "id": "tick", "beat": 0.3, "gain": -14 }]
+      "beat": {
+        "name": "lights-out",
+        "at": 0.2
+      },
+      "sfx": [
+        {
+          "id": "tick",
+          "beat": 0.3,
+          "gain": -14
+        }
+      ],
+      "speaker": "dirk",
+      "pose": "speech"
     }
   ]
 }

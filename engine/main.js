@@ -5,6 +5,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { makeKit, easeOutBack, smooth, lerp } from './kit.js';
 import { CHARACTERS, SETS } from './registry.js';
 import { resolveTimeline } from './timeline.js';
+import { HELD_POSES } from './poses.js';
 import { drawCaption, drawHook } from './captions.js';
 
 const FORMATS = { '9:16': [1080, 1920], '16:9': [2560, 1440] };   // 16:9 = YouTube banner size
@@ -79,7 +80,8 @@ async function drawFrame(t) {
     r.root.position.copy(set.group.position).add(v3(a.pos)); r.root.rotation.set(0, a.ry ?? 0, 0);
     const speaking = c.id === l.speaker;
     if (speaking) speakerRig = r;
-    const t0 = Math.max(l.start, l.stressT - 0.35), dur = Math.max(0.15, l.stressT - t0);
+    const held = speaking && HELD_POSES.has(l.pose);   // held props: in place from the line start (cut), not on the stressed word
+    const t0 = held ? l.start - 0.4 : Math.max(l.start, l.stressT - 0.35), dur = held ? 0.4 : Math.max(0.15, l.stressT - t0);
     const from = speaking && prev && prev.set === l.set && prev.speaker === c.id ? prev.pose : 'rest';
     r.update({
       t, from, to: speaking ? l.pose : 'rest', k: easeOutBack((t - t0) / dur),
