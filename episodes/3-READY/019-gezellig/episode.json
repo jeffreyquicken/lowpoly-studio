@@ -3,14 +3,37 @@
   "series": "dirk",
   "title": "Gezellig",
   "format": "9:16",
-  "voice": { "provider": "say", "voice": "Grandpa (English (UK))", "rate": 150 },
+  "voice": {
+    "provider": "take",
+    "take": "takes/dirk-019.mp3"
+  },
   "defaults": {
     "set": "garden",
-    "cast": [{ "id": "dirk", "at": "door" }, { "id": "marleen", "at": "visitor" }],
-    "params": { "koterij": 6, "veranda": 1, "armchair": 0 }
+    "cast": [
+      {
+        "id": "dirk",
+        "at": "door"
+      },
+      {
+        "id": "marleen",
+        "at": "visitor"
+      }
+    ],
+    "params": {
+      "koterij": 6,
+      "veranda": 1,
+      "armchair": 0
+    }
   },
-  "hook": { "text": "Marleen|wants in.", "stress": "in." },
-  "music": { "id": "music-ukulele", "gain": -20, "duck": true },
+  "hook": {
+    "text": "Marleen|wants in.",
+    "stress": "in."
+  },
+  "music": {
+    "id": "music-ukulele",
+    "gain": -20,
+    "duck": true
+  },
   "lines": [
     {
       "say": "Marleen wants to see inside the koterij.",
@@ -19,7 +42,10 @@
       "shot": "door",
       "speaker": "dirk",
       "pose": "arms-crossed",
-      "ambience": { "id": "garden-birds", "gain": -24 }
+      "ambience": {
+        "id": "garden-birds",
+        "gain": -24
+      }
     },
     {
       "say": "We share everything. The house. The car. Not the koterij.",
@@ -37,19 +63,40 @@
       "say": "She visited anyway. Sat in my chair. Said: gezellig.",
       "speak": "She visited anyway. Sat in my chair. Said: guh-zellig.",
       "stress": "gezellig.",
-      "params": { "koterij": 6, "veranda": 1, "armchair": 1 },
-      "cast": [{ "id": "marleen", "at": "armchair", "face": "happy" }],
+      "params": {
+        "koterij": 6,
+        "veranda": 1,
+        "armchair": 1
+      },
+      "cast": [
+        {
+          "id": "marleen",
+          "at": "armchair",
+          "face": "happy"
+        }
+      ],
       "speaker": "marleen",
       "mouth": false,
       "face": "happy",
       "shot": "medium",
-      "sfx": [{ "id": "chair-creak", "word": "chair.", "gain": -8 }]
+      "sfx": [
+        {
+          "id": "chair-creak",
+          "word": "chair.",
+          "gain": -8
+        }
+      ]
     },
     {
       "say": "When Marleen says gezellig, she is not visiting. She is moving in.",
       "speak": "When Marleen says guh-zellig, she is not visiting. She is moving in.",
       "stress": "moving",
-      "cast": [{ "id": "dirk", "at": "stand" }],
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "stand"
+        }
+      ],
       "speaker": "dirk",
       "shot": "close",
       "face": "frown"
@@ -58,10 +105,25 @@
       "say": "So I built a koterij for my koterij.",
       "speak": "So I built a kotteray for my kotteray.",
       "stress": "my",
-      "params": { "koterij": 7, "veranda": 1, "armchair": 1 },
-      "cast": [{ "id": "dirk", "at": "roof-shed" }],
+      "params": {
+        "koterij": 7,
+        "veranda": 1,
+        "armchair": 1
+      },
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "roof-shed"
+        }
+      ],
       "shot": "roof-shed",
-      "sfx": [{ "id": "hammer-nails", "at": 0, "gain": -14 }]
+      "sfx": [
+        {
+          "id": "hammer-nails",
+          "at": 0,
+          "gain": -14
+        }
+      ]
     },
     {
       "say": "Marleen doesn't know it exists. Neither does the government.",
@@ -79,9 +141,24 @@
     {
       "duration": 2.2,
       "shot": "sill",
-      "cast": [{ "id": "dirk", "at": "roof-shed", "face": "wide" }],
-      "beat": { "name": "beer-sill", "at": 0.0 },
-      "sfx": [{ "id": "glass-clink", "beat": 0.9, "gain": -8 }]
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "roof-shed",
+          "face": "wide"
+        }
+      ],
+      "beat": {
+        "name": "beer-sill",
+        "at": 0.0
+      },
+      "sfx": [
+        {
+          "id": "glass-clink",
+          "beat": 0.9,
+          "gain": -8
+        }
+      ]
     }
   ]
 }

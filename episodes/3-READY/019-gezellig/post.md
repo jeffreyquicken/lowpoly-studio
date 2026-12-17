@@ -1,17 +1,17 @@
 # Post: 019-gezellig
 
-**Status:** NOT ready: the voice is the macOS `say` stand-in. Needs Jeffrey's ElevenLabs take (`elevenlabs.md`), then re-render (cover time and duration change with the take).
+**Status:** Ready to post (Jeffrey's ElevenLabs take, 2026-12-17).
 
 ## 1. Video
-`episodes/2-NO-AUDIO/019-gezellig/out/019-gezellig.mp4` (39 s with the stand-in, 1080x1920). Upload this file on every platform, never a download from another app (watermarks get pushed less).
+`episodes/3-READY/019-gezellig/out/019-gezellig.mp4` (46 s, 1080x1920). Upload this file on every platform, never a download from another app (watermarks get pushed less).
 
 ## 2. Cover (same on all three platforms)
-`episodes/2-NO-AUDIO/019-gezellig/out/cover.png` is ready: the frame at 28.5 s (the new roof shed, Dirk in its window) with **A koterij for my koterij** as big text. Send it to your phone together with the MP4.
+`episodes/3-READY/019-gezellig/out/cover.png` is ready: the frame at 33 s (the new roof shed, Dirk in its window) with **A koterij for my koterij** as big text. Send it to your phone together with the MP4.
 - Instagram: *Edit cover* → *Add from camera roll* → `cover.png`.
-- TikTok: *Edit cover* → upload `cover.png` if the app offers it. Otherwise pick the frame at 28.5 s and type the text in the cover editor.
-- YouTube: *Thumbnail* → upload `cover.png` if the app offers it. Otherwise pick the frame at 28.5 s (the app can't add text then).
+- TikTok: *Edit cover* → upload `cover.png` if the app offers it. Otherwise pick the frame at 33 s and type the text in the cover editor.
+- YouTube: *Thumbnail* → upload `cover.png` if the app offers it. Otherwise pick the frame at 33 s (the app can't add text then).
 
-Re-make it: `node tools/cover.mjs episodes/2-NO-AUDIO/019-gezellig --t 28.5 --text "A koterij for my koterij" --stress koterij`
+Re-make it: `node tools/cover.mjs episodes/3-READY/019-gezellig --t 33 --text "A koterij for my koterij" --stress koterij`
 
 ## 3. Instagram (Reel)
 Caption, paste as is:

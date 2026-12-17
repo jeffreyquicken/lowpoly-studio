@@ -1,4 +1,4 @@
-# 019 – Gezellig (v3, approved 2026-12-17; built with the `say` stand-in, needs his take)
+# 019 – Gezellig (v3, approved 2026-12-17; built with his ElevenLabs take, ready)
 
 From viewer DMs (Marleen should visit the koterij) + Jeffrey's angle: Dirk doesn't want to share the koterij, it's his me-time. Follows 017 and 022 (veranda stays). v3: tightened to ~70 words, "a Flemish woman" -> "Marleen".
 Built: garden params `armchair` (open door + Dirk's armchair), koterij 7 (roof shed with window), anchors `door`, `visitor`, `armchair`, `roof-shed`, shots `door`, `roof-shed`, `sill`, beat `beer-sill`.
@@ -17,4 +17,4 @@ Hook text: "Marleen|wants in."
 | 8 | face | Allez. | |
 | end | `sill`: Dirk's beer glass is put down on the sill from off-screen (2.2 s) | – | |
 
-~70 words, 39 s with `say`.
+~70 words, 45.7 s with his take (words file fixed by hand: koterij, Marleen, gezellig, Allez at 41.33 s).
