@@ -18,6 +18,7 @@ export const POSES = {
   shake:       { all: { R: { sh: [-1.2, 0, -0.02], el: [-0.85, 0, 0.62] }, lean: 0.08 } },   // salting a plate in front of you (Marleen's pocket salt)
   phone:       { all: { R: { sh: [-0.5, 0, 0.02], el: [-1.75, 0, 0.55] }, tilt: 0.03 } },   // reading a message on a phone held at chest height (Dirk shows his phone)
   cup:         { all: { R: { sh: [-0.45, 0, 0.0], el: [-1.6, 0, 0.5] }, tilt: 0.02 } },   // holding a mulled-wine cup at chest height (Dirk shows his cup)
+  speech:      { all: { R: { sh: [-0.55, 0, 0.05], el: [-1.55, 0, 0.45] }, tilt: -0.04 } },   // reading a sheet of paper at chest height, very formal (Dirk's Christmas speech, ep 014)
   lean:        { all: { R: { sh: [-0.6, 0, -0.1], el: [-1.0, 0, 0.6] }, lean: 0.12 } },
 };
 

@@ -8,7 +8,7 @@ const SPEC = {
   skin: '#e3b296', skinDark: '#c98f74', shirt: '#a9c3da', vest: '#2f4a3c', vestLine: '#1f3329',
   pants: '#5b5f6a', shoes: '#3b2a20', belly: 0.7, glasses: '#2a2a2a',
   hair: { style: 'bald-rim', color: '#b9b3aa', brow: '#9a948b' },
-  extras: (kit, head, rig) => { walrusMoustache(kit, head); phone(kit, rig); cup(kit, rig); },
+  extras: (kit, head, rig) => { walrusMoustache(kit, head); phone(kit, rig); cup(kit, rig); paper(kit, rig); },
 };
 
 export function build(kit, stance, seed = 11) { return buildHumanoid(kit, SPEC, stance, seed); }
@@ -44,4 +44,12 @@ function cup(kit, rig) {
   const star = new THREE.Mesh(new THREE.CircleGeometry(0.016, 5), new THREE.MeshBasicMaterial({ color: '#f6f0dc' })); star.position.set(0, 0.005, 0.0355); c.add(star);
   const handle = new THREE.Mesh(new THREE.TorusGeometry(0.022, 0.007, 4, 8), kit.mat('#b3262a')); handle.position.set(0.045, 0, 0); c.add(handle);
   c.visible = false; rig.hold('R', c, { upright: true }); rig.poseProps.cup = c;
+}
+
+// Speech sheet (pose `speech`, ep 014): an A4 sheet with lines of text in his right hand, tilted towards his face.
+function paper(kit, rig) {
+  const p = new THREE.Group(); p.position.set(-0.04, -0.06, 0.05); p.rotation.set(-0.5, 0.2, 0);
+  const sheet = new THREE.Mesh(new THREE.PlaneGeometry(0.21, 0.297), new THREE.MeshBasicMaterial({ color: '#f4f1ea', side: THREE.DoubleSide })); p.add(sheet);
+  for (let i = 0; i < 9; i++) { const l = new THREE.Mesh(new THREE.PlaneGeometry(i % 3 === 2 ? 0.1 : 0.16, 0.008), new THREE.MeshBasicMaterial({ color: '#8a8a8a' })); l.position.set(i % 3 === 2 ? -0.03 : 0, 0.11 - i * 0.026, 0.001); p.add(l); }
+  p.visible = false; rig.hold('R', p); rig.poseProps.speech = p;
 }

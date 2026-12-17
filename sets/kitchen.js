@@ -2,6 +2,7 @@
 // Param `border` (0/1): a language border taped across the table (French left, Flemish right) with salt on the line,
 // pepper and mayonnaise on either side, and a third chair at the left end (anchor `seat-left`). Param `salt` (default 1): 0 = the salt is gone.
 // Param `stew` (0/1): stoofvlees dinner (pot, fries, Dirk's plate, steam); shot `stew`.
+// Param `xmas` (0/1): a Christmas tree in the front-left corner with a star and a string of lights; beat `lights-out` (the lights flicker and go out, ~1.2 s). Shots `speech` (Dirk at `stand` by the tree + the table) and `tree` (Dirk + tree, closer).
 // Param `salts` (0..4): Kevin's compromise replaces the salt: 1 Flemish, 2 + French, 3 + Brussels (on the tape), 4 + a tiny German one. Shot `salts`: static close-up of them.
 import * as THREE from 'three';
 import { hash } from '../engine/kit.js';
@@ -9,9 +10,9 @@ import { hash } from '../engine/kit.js';
 export const meta = {
   name: 'kitchen',
   anchors: ['seat', 'seat-side', 'seat-left', 'stand', 'counter', 'window'],
-  shots: ['wide', 'table', 'banner', 'dinner', 'border', 'salts', 'marleen', 'stew'],
-  beats: [],
-  params: ['border', 'salt', 'salts', 'stew'],
+  shots: ['wide', 'table', 'banner', 'dinner', 'border', 'salts', 'marleen', 'stew', 'speech', 'tree'],
+  params: ['border', 'salt', 'salts', 'stew', 'xmas'],
+  beats: ['lights-out'],
 };
 
 export function build(kit) {
@@ -165,6 +166,21 @@ export function build(kit) {
   const steamM = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.12, depthWrite: false });
   const steam = [0, 1, 2, 3, 4].map(() => S(new THREE.IcosahedronGeometry(0.04, 0), steamM, [POT[0], POT[1] + 0.2, POT[2]]));
 
+  // Christmas tree (param xmas): stacked cones, a pot, a star, a string of coloured lights that can go out (beat lights-out)
+  const xmas = group(G, [-1.85, 0, 0.0]);
+  A(cyl(0.2, 0.16, 0.3, 8), '#8a3f2b', [0, 0.15, 0], undefined, undefined, xmas);
+  A(cyl(0.05, 0.05, 0.25, 6), '#5a3a26', [0, 0.4, 0], undefined, undefined, xmas);
+  [[0.55, 0.75, 0.5], [0.45, 0.65, 1.0], [0.34, 0.55, 1.42], [0.22, 0.42, 1.78]].forEach(([r, h, y], i) => A(new THREE.ConeGeometry(r, h, 8), i % 2 ? '#2f5a34' : '#376a3c', [0, y + h / 2 - 0.1, 0], [0, i * 0.4, 0], undefined, xmas));
+  A(new THREE.OctahedronGeometry(0.09, 0), new THREE.MeshBasicMaterial({ color: '#f2d21c' }), [0, 2.2, 0], undefined, [1, 1.3, 0.4], xmas);
+  const LIGHT_C = ['#ff4a3a', '#ffd23a', '#4ab0ff', '#7cff6a'];
+  const bulbs = [];
+  for (let i = 0; i < 34; i++) {
+    const f = i / 34, y = 0.55 + f * 1.45, r = 0.5 * (1 - f * 0.75) + 0.02, a = f * Math.PI * 7;
+    const m = new THREE.MeshBasicMaterial({ color: LIGHT_C[i % 4] });
+    bulbs.push(A(new THREE.SphereGeometry(0.025, 5, 4), m, [Math.cos(a) * r, y, Math.sin(a) * r], undefined, undefined, xmas));
+  }
+  const treeGlow = new THREE.PointLight('#ffcf8a', 0.8, 2.5, 1.6); treeGlow.position.set(-1.85, 1.2, 0.4); G.add(treeGlow);
+
   // lights (inside the set group, so they switch off with the set)
   G.add(new THREE.HemisphereLight('#ffe9c8', '#a08a74', 1.25));
   const win = new THREE.DirectionalLight('#9fb4d6', 1.0); win.position.set(-2.2, 2.6, -1.0); win.target.position.set(0.3, 0.8, 0.4);
@@ -189,17 +205,25 @@ export function build(kit) {
       dinner: { pos: [0, 2.0, 3.6], look: [0, 0.85, 0.15], fov: 66 },   // border dinner: three seats and the taped table
       border: { pos: [0.05, 1.5, 1.8], look: [0, 0.78, 0.3], fov: 46 },   // the salt on the language border
       salts: { from: { pos: [0.08, 1.3, 1.55], look: [0.06, 0.8, 0.25], fov: 40 }, to: { pos: [0.08, 1.3, 1.55], look: [0.06, 0.8, 0.25], fov: 40 } },
+      speech: { pos: [0.7, 1.75, 4.4], look: [-0.45, 1.0, -0.2], fov: 66 },   // Dirk at `stand` by the Christmas tree + the table
+      tree: { pos: [-0.9, 1.55, 2.6], look: [-1.45, 1.25, 0.2], fov: 50 },   // Dirk + the tree, closer
       stew: { pos: [0.55, 1.5, 1.9], look: [-0.05, 1.0, -0.05], fov: 50 },   // the pot of stoofvlees on the table, Dirk behind it at `seat`
       marleen: { pos: [-0.05, 1.55, 0.95], look: [-0.03, 0.9, -0.12], fov: 50 },   // Marleen at the far seat, her hands and plate   // static, so the shakers pop in without a jump between lines
       banner: { pos: [-0.1, 1.6, 7.6], look: [-0.1, 1.6, -0.6], fov: 25 },   // 16:9 channel banner: heads in the centre band
     },
-    update(t, params) {
+    update(t, params, beat) {
       const on = (params.border ?? 0) >= 1;
       border.visible = on; chairLeft.visible = on; everyday.forEach(o => { o.visible = !on; });
       const n = params.salts ?? 0;
       salt.visible = (params.salt ?? 1) >= 1 && n === 0;
       salts.forEach((s, i) => { s.visible = n > i; });
       pepper.visible = mayo.visible = n === 0;   // the compromise replaces the whole condiment question
+      const xm = (params.xmas ?? 0) >= 1; xmas.visible = xm; treeGlow.visible = xm;
+      // beat lights-out: twinkle normally; with the beat the lights flicker (0.3..1.0 s) and then stay off
+      const lt = beat?.name === 'lights-out' ? beat.t : null;
+      const lit = lt === null || lt < 0.3 || (lt < 1.0 && Math.sin(lt * 47) > 0.1);
+      bulbs.forEach((b, i) => { b.material.color.set(lit ? LIGHT_C[i % 4] : '#2a2a2a'); b.scale.setScalar(lit ? 0.85 + 0.25 * Math.sin(t * 3 + i * 1.7) : 0.85); });
+      treeGlow.intensity = lit ? 0.8 : 0;
       const st = (params.stew ?? 0) >= 1;
       stew.visible = st; if (st) news.visible = false;
       steam.forEach((m, i) => { const k = ((t * 0.35 + i / 5) % 1); m.position.set(POT[0] + Math.sin(t * 1.3 + i * 2) * 0.04, POT[1] + 0.2 + k * 0.45, POT[2] + Math.cos(t + i) * 0.03); m.scale.setScalar(0.35 + k * 0.8); });
