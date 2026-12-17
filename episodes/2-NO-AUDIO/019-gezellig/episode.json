@@ -1,0 +1,87 @@
+{
+  "id": "019-gezellig",
+  "series": "dirk",
+  "title": "Gezellig",
+  "format": "9:16",
+  "voice": { "provider": "say", "voice": "Grandpa (English (UK))", "rate": 150 },
+  "defaults": {
+    "set": "garden",
+    "cast": [{ "id": "dirk", "at": "door" }, { "id": "marleen", "at": "visitor" }],
+    "params": { "koterij": 6, "veranda": 1, "armchair": 0 }
+  },
+  "hook": { "text": "Marleen|wants in.", "stress": "in." },
+  "music": { "id": "music-ukulele", "gain": -20, "duck": true },
+  "lines": [
+    {
+      "say": "Marleen wants to see inside the koterij.",
+      "speak": "Marleen wants to see inside the kotteray.",
+      "stress": "inside",
+      "shot": "door",
+      "speaker": "dirk",
+      "pose": "arms-crossed",
+      "ambience": { "id": "garden-birds", "gain": -24 }
+    },
+    {
+      "say": "We share everything. The house. The car. Not the koterij.",
+      "speak": "We share everything. The house. The car. Not the kotteray.",
+      "stress": "Not",
+      "shot": "close"
+    },
+    {
+      "say": "It has no permit. Officially, it doesn't exist. You can't visit it.",
+      "stress": "visit",
+      "shot": "medium",
+      "pose": "finger-up"
+    },
+    {
+      "say": "She visited anyway. Sat in my chair. Said: gezellig.",
+      "speak": "She visited anyway. Sat in my chair. Said: guh-zellig.",
+      "stress": "gezellig.",
+      "params": { "koterij": 6, "veranda": 1, "armchair": 1 },
+      "cast": [{ "id": "marleen", "at": "armchair", "face": "happy" }],
+      "speaker": "marleen",
+      "mouth": false,
+      "face": "happy",
+      "shot": "medium",
+      "sfx": [{ "id": "chair-creak", "word": "chair.", "gain": -8 }]
+    },
+    {
+      "say": "When Marleen says gezellig, she is not visiting. She is moving in.",
+      "speak": "When Marleen says guh-zellig, she is not visiting. She is moving in.",
+      "stress": "moving",
+      "cast": [{ "id": "dirk", "at": "stand" }],
+      "speaker": "dirk",
+      "shot": "close",
+      "face": "frown"
+    },
+    {
+      "say": "So I built a koterij for my koterij.",
+      "speak": "So I built a kotteray for my kotteray.",
+      "stress": "my",
+      "params": { "koterij": 7, "veranda": 1, "armchair": 1 },
+      "cast": [{ "id": "dirk", "at": "roof-shed" }],
+      "shot": "roof-shed",
+      "sfx": [{ "id": "hammer-nails", "at": 0, "gain": -14 }]
+    },
+    {
+      "say": "Marleen doesn't know it exists. Neither does the government.",
+      "stress": "government.",
+      "shot": "sill",
+      "pose": "rest"
+    },
+    {
+      "say": "Allez.",
+      "speak": "Allay.",
+      "pauseBefore": 1.0,
+      "shot": "face",
+      "pauseAfter": 0.5
+    },
+    {
+      "duration": 2.2,
+      "shot": "sill",
+      "cast": [{ "id": "dirk", "at": "roof-shed", "face": "wide" }],
+      "beat": { "name": "cava-sill", "at": 0.0 },
+      "sfx": [{ "id": "glass-clink", "beat": 0.9, "gain": -8 }]
+    }
+  ]
+}

@@ -4,16 +4,18 @@
 // Param `wrapped` (0/1): the original shed is gift-wrapped: red ribbon around it and a big bow on the front (year-end 'Wrapped' carousel).
 // Param `cuprack` (0/1): a wooden rack in front of the koterij with 32 market mugs (ep 018), shot `cuprack`. Beat `bird-cup`: a bird lands on the rack, the top-right mug falls.
 // Param `veranda` (0/1): a brand-new white PVC glass veranda on the left of the shed, protective film still on, price sticker (ep 022). Shot `veranda`; anchor `look` (someone staring at the koterij, back three-quarters to the camera).
+// Param `koterij` 7 (ep 019): a koterij for the koterij, a small plank shed on the block extension's flat roof with a window (anchor `roof-shed`: Dirk inside, looking out; shots `roof-shed`, `sill`; beat `cava-sill`: a cava glass slides onto its windowsill from off-screen).
+// Param `armchair` (0/1): the shed door stands open and Dirk's brown armchair sits in the doorway (anchor `armchair`, sit). Anchors `door` (Dirk filling the doorway) + `visitor` (next to him, turned to him), shot `door`.
 // Param `sheep` (0/1): a black sheep on the grass in front of the koterij. Beat `sheep-look`: it turns its head to the camera. Shot `sheep`.
 import * as THREE from 'three';
 import { smooth, hash } from '../engine/kit.js';
 
 export const meta = {
   name: 'garden',
-  anchors: ['stand', 'by-koterij', 'look'],
-  shots: ['wide', 'koterij', 'pan-koterij', 'sheep', 'cuprack', 'veranda'],
-  beats: ['bird-plank', 'sheep-look', 'bird-flag', 'bird-cup'],
-  params: ['koterij', 'split', 'sheep', 'spain', 'wrapped', 'cuprack', 'veranda'],
+  anchors: ['stand', 'by-koterij', 'look', 'door', 'visitor', 'armchair', 'roof-shed'],
+  shots: ['wide', 'koterij', 'pan-koterij', 'sheep', 'cuprack', 'veranda', 'door', 'roof-shed', 'sill'],
+  beats: ['bird-plank', 'sheep-look', 'bird-flag', 'bird-cup', 'cava-sill'],
+  params: ['koterij', 'split', 'sheep', 'spain', 'wrapped', 'cuprack', 'veranda', 'armchair'],
 };
 
 export function build(kit) {
@@ -60,7 +62,7 @@ export function build(kit) {
   const L1 = lvl();                                   // 1: the original shed, cream planks, green corrugated roof
   A(box(2.2, 2.1, 1.9), texMat(plankTex('#e2d6b4', '#bfb293')), [0, 1.05, 0], undefined, undefined, L1);
   A(box(2.5, 0.06, 2.3), texMat(corrTex), [0, 2.2, 0.05], [0.12, 0, 0], undefined, L1);
-  A(box(0.8, 1.8, 0.05), '#6b4a30', [-0.45, 0.9, 0.96], undefined, undefined, L1);
+  const door = A(box(0.8, 1.8, 0.05), '#6b4a30', [-0.45, 0.9, 0.96], undefined, undefined, L1);
   A(box(0.05, 0.05, 0.05), '#d8c060', [-0.15, 0.95, 0.99], undefined, undefined, L1);
   A(box(0.55, 0.45, 0.05), '#a9c2d4', [0.55, 1.35, 0.96], undefined, undefined, L1);
   const plank = A(box(2.3, 0.12, 0.04), '#c9b98e', [0, 2.06, 1.0], undefined, undefined, L1);   // fascia plank (falls in the beat)
@@ -124,6 +126,35 @@ export function build(kit) {
   A(box(0.03, 0.15, 0.04), '#c9c9c4', [0.55, 1.0, VD / 2 + 0.05], undefined, undefined, veranda);                // door handle
   A(box(0.45, 0.42, 0.45), '#eceae4', [-0.25, 0.29, -0.2], undefined, undefined, veranda);                       // a white garden chair, inside
   A(box(0.45, 0.4, 0.05), '#eceae4', [-0.25, 0.65, -0.42], undefined, undefined, veranda);
+
+  // open door + armchair (param armchair): dark doorway, the door swung open to the left, Dirk's brown armchair in front of it
+  const open = group(K);
+  A(box(0.78, 1.78, 0.02), '#241a12', [-0.45, 0.9, 0.955], undefined, undefined, open);
+  A(box(0.05, 1.8, 0.8), '#6b4a30', [-0.86, 0.9, 1.37], undefined, undefined, open);
+  const chairA = group(open, [-0.45, 0, 1.5]);
+  const LEATHER = '#6a3a22', LEATHER2 = '#58301b';
+  A(box(0.8, 0.42, 0.72), LEATHER, [0, 0.21, 0], undefined, undefined, chairA);
+  A(box(0.8, 0.75, 0.2), LEATHER2, [0, 0.72, -0.28], [-0.12, 0, 0], undefined, chairA);
+  for (const x of [-0.4, 0.4]) A(box(0.14, 0.26, 0.72), LEATHER2, [x, 0.52, 0], undefined, undefined, chairA);
+  A(box(0.62, 0.08, 0.55), '#7a4528', [0, 0.45, 0.05], undefined, undefined, chairA);   // cushion
+  // level 7 (koterij 7): a koterij for the koterij on the flat roof of the block extension, window at Dirk's head height
+  const L7 = lvl();
+  const RS = [1.75, 1.86, -0.25];
+  const shedM = texMat(plankTex('#9c7b52', '#7a5d3c'));
+  const S7 = (w, h, d, p) => A(box(w, h, d), shedM, [RS[0] + p[0], RS[1] + p[1], RS[2] + p[2]], undefined, undefined, L7);
+  S7(1.2, 1.95, 0.06, [0, 0.975, -0.5]);
+  for (const x of [-0.6, 0.6]) S7(0.06, 1.95, 1.0, [x, 0.975, 0]);
+  S7(1.2, 1.2, 0.06, [0, 0.6, 0.5]);
+  S7(1.2, 0.25, 0.06, [0, 1.825, 0.5]);
+  for (const x of [-0.45, 0.45]) S7(0.3, 0.6, 0.06, [x, 1.5, 0.5]);
+  A(box(0.8, 0.04, 0.16), '#c9b98e', [RS[0], RS[1] + 1.21, RS[2] + 0.56], undefined, undefined, L7);   // windowsill
+  A(box(1.45, 0.05, 1.3), texMat(corrTex), [RS[0], RS[1] + 2.0, RS[2]], [0.1, 0, 0], undefined, L7);
+  const SILL = [2.6 + RS[0], RS[1] + 1.23, -2.2 + RS[2] + 0.56];   // set coords of the sill top
+  // cava glass for the cava-sill beat
+  const cava = group(G);
+  const flute = [[0, 0], [0.03, 0], [0.03, 0.008], [0.006, 0.015], [0.005, 0.09], [0.022, 0.11], [0.026, 0.19], [0.024, 0.22]].map(([x, y]) => new THREE.Vector2(x, y));
+  A(new THREE.LatheGeometry(flute, 8), new THREE.MeshLambertMaterial({ color: '#f0e2a8', transparent: true, opacity: 0.85, flatShading: true }), [0, 0, 0], undefined, undefined, cava);
+  A(box(0.04, 0.03, 0.04), '#fff6d0', [0, 0.2, 0], undefined, undefined, cava);   // bubbles on top
 
   // Spanish flag on the tower (param spain): pole + red-yellow-red cloth that flaps
   const spain = group(G, [1.85, 3.3, -1.65]);   // front-left corner of the level-3 roof, left of the tower
@@ -192,22 +223,38 @@ export function build(kit) {
       stand: { pos: [0.2, 0, 0.6], ry: 0, stance: 'stand' },
       'by-koterij': { pos: [1.2, 0, 0.3], ry: -12 * DEG, stance: 'stand' },
       look: { pos: [-0.2, 0, 1.4], ry: 150 * DEG, stance: 'stand' },   // staring at the koterij / veranda, back three-quarters to the camera
+      door: { pos: [2.15, 0, -0.95], ry: 0, stance: 'stand' },              // Dirk filling the shed doorway
+      visitor: { pos: [3.05, 0, -0.6], ry: -70 * DEG, stance: 'stand' },     // next to the door, turned to whoever is at `door`
+      armchair: { pos: [2.15, 0, -0.65], ry: 0, stance: 'sit' },             // in the armchair in the doorway (param armchair)
+      'roof-shed': { pos: [4.35, 1.5, -2.25], ry: 0, stance: 'stand' },     // inside the level-7 roof shed, face in the window (koterij 7)
     },
     shots: {
       wide: { pos: [0.6, 1.7, 6.4], look: [1.0, 1.4, -1.5], fov: 55 },
       koterij: { pos: [1.2, 1.7, 6.2], look: [2.8, 1.9, -2.0], fov: 44 },
       sheep: { pos: [1.9, 1.2, 5.6], look: [2.6, 1.4, -0.6], fov: 52 },   // the black sheep, koterij behind it
+      door: { pos: [2.3, 1.45, 3.3], look: [2.55, 1.15, -0.8], fov: 52 },     // the shed door: Dirk in the doorway + visitor
+      'roof-shed': { pos: [3.2, 2.5, 6.8], look: [3.7, 2.5, -2.2], fov: 50 }, // whole koterij incl. the level-7 roof shed
+      sill: { pos: [4.25, 3.4, -0.55], look: [4.3, 3.25, -1.9], fov: 42 },    // the roof shed's window and sill (Dirk's face in it)
       veranda: { pos: [-0.4, 1.8, 5.6], look: [1.3, 1.5, -1.8], fov: 50 },   // the new veranda + the koterij, `look` in the foreground
       cuprack: { pos: [0.95, 1.25, 3.5], look: [0.8, 1.05, -0.5], fov: 46 },   // the mug rack, koterij behind it
       'pan-koterij': { over: 0.55, from: { pos: [-1.2, 1.6, 4.2], look: [-1.5, 1.4, -2.5], fov: 48 }, to: { pos: [1.2, 1.6, 4.8], look: [2.4, 1.8, -2.0], fov: 52 } },
     },
     update(t, params, beat) {
-      const n = Math.max(1, Math.min(6, Math.round(params.koterij ?? 1)));
+      const n = Math.max(1, Math.min(7, Math.round(params.koterij ?? 1)));
       levels.forEach((g, i) => { g.visible = i < n; });
       paint.visible = (params.split ?? 0) >= 1; paint.children[3].visible = n >= 2;
       sheep.visible = (params.sheep ?? 0) >= 1;
       rack.visible = (params.cuprack ?? 0) >= 1;
       veranda.visible = (params.veranda ?? 0) >= 1;
+      const arm = (params.armchair ?? 0) >= 1; open.visible = arm; door.visible = !arm;
+      // beat cava-sill: a cava glass comes in from the left, low (0.3..0.9 s) and is put down on the sill, settles
+      const cv = beat?.name === 'cava-sill' ? beat.t : null;
+      cava.visible = cv !== null && cv > 0.3;
+      if (cava.visible) {
+        const f = smooth(Math.min(1, (cv - 0.3) / 0.6));
+        cava.position.set(SILL[0] - 0.25 - (1 - f) * 0.9, SILL[1] + (1 - f) * -0.25 + Math.sin(f * Math.PI) * 0.12, SILL[2]);
+        cava.rotation.set(0, 0, (1 - f) * -0.25);
+      }
       ribbon.visible = (params.wrapped ?? 0) >= 1;
       spain.visible = (params.spain ?? 0) >= 1 && n >= 6;
       cloth.rotation.y = 0.25 * Math.sin(t * 5.5) - 0.3; cloth.rotation.z = 0.04 * Math.sin(t * 7.1);
