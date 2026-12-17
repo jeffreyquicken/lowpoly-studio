@@ -1,17 +1,17 @@
 # Post: 022-not-bad
 
-**Status:** NOT ready: the voice is the macOS `say` stand-in. Needs Jeffrey's ElevenLabs take (`elevenlabs.md`), then re-render.
+**Status:** Ready to post (Jeffrey's ElevenLabs take, 2026-12-17).
 
 ## 1. Video
-`episodes/022-not-bad/out/022-not-bad.mp4` (34 s, 1080x1920). Upload this file on every platform, never a download from another app (watermarks get pushed less).
+`episodes/022-not-bad/out/022-not-bad.mp4` (41 s, 1080x1920). Upload this file on every platform, never a download from another app (watermarks get pushed less).
 
 ## 2. Cover (same on all three platforms)
-`episodes/022-not-bad/out/cover.png` is ready: the frame at 24 s (Marleen staring at the new veranda) with **Never say delicious** as big text. Send it to your phone together with the MP4.
+`episodes/022-not-bad/out/cover.png` is ready: the frame at 29 s (Marleen staring at the new veranda) with **Never say delicious** as big text. Send it to your phone together with the MP4.
 - Instagram: *Edit cover* → *Add from camera roll* → `cover.png`.
-- TikTok: *Edit cover* → upload `cover.png` if the app offers it. Otherwise pick the frame at 24 s and type the text in the cover editor.
-- YouTube: *Thumbnail* → upload `cover.png` if the app offers it. Otherwise pick the frame at 24 s (the app can't add text then).
+- TikTok: *Edit cover* → upload `cover.png` if the app offers it. Otherwise pick the frame at 29 s and type the text in the cover editor.
+- YouTube: *Thumbnail* → upload `cover.png` if the app offers it. Otherwise pick the frame at 29 s (the app can't add text then).
 
-Re-make it: `node tools/cover.mjs episodes/022-not-bad --t 24 --text "Never say delicious" --stress delicious`
+Re-make it: `node tools/cover.mjs episodes/022-not-bad --t 29 --text "Never say delicious" --stress delicious`
 
 ## 3. Instagram (Reel)
 Caption, paste as is:

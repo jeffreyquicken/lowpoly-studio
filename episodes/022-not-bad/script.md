@@ -1,4 +1,4 @@
-# 022 – Not bad (approved 2026-12-17; built with the `say` stand-in, needs his take)
+# 022 – Not bad (approved 2026-12-17; built with his ElevenLabs take, ready)
 
 Belgian understatement: "not bad" is the highest compliment. Dirk says "delicious" once, so Marleen knows he did something: new veranda on the koterij. Replaces five rejected traffic-jam angles and a rejected "Nothing to see 2".
 Built: kitchen param `stew` + shot `stew`; garden param `veranda` (new white PVC veranda, film + price sticker), shot `veranda`, anchor `look`.
@@ -16,4 +16,4 @@ Hook text: "Highest Belgian|compliment:" (over the stoofvlees pot, Dirk behind i
 | 7 | face | Allez. | |
 | end | garden `veranda`: bird lands, plank falls (2.6 s) | – | |
 
-~65 words, 34 s with `say`.
+~65 words, 41 s with his take (whisper words fixed by hand: stoofvlees, koterij, Marleen).
