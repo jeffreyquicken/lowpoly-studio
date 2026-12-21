@@ -1,6 +1,6 @@
 # Post: wrapped-2026 (carousel, not a video)
 
-**Status:** Ready to post. Suggested date: 16–18 Dec, in the 18:30 slot (while everyone is posting their Wrapped).
+**Status:** Ready to post. Post Wed 23 Dec, 18:30 (moved from 16–18 Dec).
 
 ## 1. Images
 `episodes/wrapped-2026/out/slides/01.png` … `11.png` (1080x1350, 4:5). Send all 11 to your phone, in order. Slide 1 is the cover.

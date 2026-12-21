@@ -1,6 +1,6 @@
 # Post: 005-black-sheep
 
-**Status:** Ready to post.
+**Status:** Ready to post. Post Tue 22 Dec 18:30 (caption updated 2026-12-21: the government fell).
 
 ## 1. Video
 `episodes/3-READY/005-black-sheep/out/005-black-sheep.mp4` (42 s, 1080x1920). Upload this file on every platform, never a download from another app (watermarks get pushed less).
@@ -16,7 +16,7 @@ Re-make it: `node tools/cover.mjs episodes/3-READY/005-black-sheep --t 40.6 --te
 ## 3. Instagram (Reel)
 Caption, paste as is:
 ```
-Ten billion missing. Every party found the culprit. Together, that is everybody 🇧🇪
+No government. Still ten billion missing. Every party found the culprit. Together, that is everybody 🇧🇪
 
 #belgium #belgianhumor #dadjokes #animation #politics
 ```
@@ -28,7 +28,7 @@ Who is the black sheep in your house? 🇧🇪
 ## 4. TikTok
 Caption, paste as is:
 ```
-Ten billion missing. Every party found the culprit. Together, that is everybody 🇧🇪
+No government. Still ten billion missing. Every party found the culprit. Together, that is everybody 🇧🇪
 
 #belgium #belgianhumor #dadjokes #animation #politics
 ```
@@ -40,7 +40,7 @@ Every party knows who took the ten billion
 ```
 Description:
 ```
-Ten billion missing. Every party found the culprit. Together, that is everybody 🇧🇪
+No government. Still ten billion missing. Every party found the culprit. Together, that is everybody 🇧🇪
 
 #belgium #belgianhumor #dadjokes #animation #politics
 ```
