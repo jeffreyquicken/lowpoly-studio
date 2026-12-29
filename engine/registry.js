@@ -16,8 +16,9 @@ import * as alley from '../sets/alley.js';
 import * as street from '../sets/street.js';
 import * as xmasmarket from '../sets/xmas-market.js';
 import * as grandplace from '../sets/grand-place.js';
+import * as crossroads from '../sets/crossroads.js';
 
 export const CHARACTERS = { dirk, marleen, kevin, jeanluc, joost, frietman, vendor, tourist };
-export const SETS = { kitchen, garden, platform, frituur, 'grote-markt': grotemarkt, street, alley, 'xmas-market': xmasmarket, 'grand-place': grandplace };
+export const SETS = { kitchen, garden, platform, frituur, 'grote-markt': grotemarkt, street, alley, 'xmas-market': xmasmarket, 'grand-place': grandplace, crossroads };
 // Character-relative shots (computed from the speaker's head), available in every set.
 export const CHAR_SHOTS = ['face', 'close', 'medium', 'full'];

@@ -1,0 +1,180 @@
+{
+  "id": "020-right-of-way",
+  "series": "dirk",
+  "title": "Right of way",
+  "format": "9:16",
+  "voice": {
+    "provider": "say",
+    "voice": "Grandpa (English (UK))",
+    "rate": 150
+  },
+  "defaults": {
+    "set": "crossroads",
+    "cast": [],
+    "params": {
+      "night": 0,
+      "queue": 0,
+      "counter": 0
+    }
+  },
+  "hook": {
+    "text": "4 cars.|Nobody goes.",
+    "stress": "Nobody",
+    "until": 2.5
+  },
+  "lines": [
+    {
+      "say": "Four cars. One crossing. Nobody goes.",
+      "stress": "Nobody",
+      "speaker": "dirk",
+      "cast": [],
+      "shot": "top",
+      "ambience": {
+        "id": "street-distant",
+        "gain": -14
+      }
+    },
+    {
+      "say": "Everybody has someone on his right.",
+      "stress": "Everybody",
+      "speaker": "dirk",
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "driver"
+        }
+      ],
+      "shot": "close",
+      "face": "side"
+    },
+    {
+      "say": "Without a sign, the car from the right goes first. Big road, small road. Doesn't matter.",
+      "stress": "Doesn't",
+      "speaker": "dirk",
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "driver"
+        }
+      ],
+      "shot": "drive",
+      "beat": {
+        "name": "shoot",
+        "at": 0.5
+      },
+      "sfx": [
+        {
+          "id": "whoosh",
+          "beat": 0.75,
+          "gain": -8
+        },
+        {
+          "id": "car-horn",
+          "beat": 1.05,
+          "gain": -10,
+          "dur": 0.7,
+          "fadeOut": 0.2
+        }
+      ],
+      "params": {
+        "south": 0
+      }
+    },
+    {
+      "say": "So a Belgian doesn't drive. He brakes. At every side street. Just in case.",
+      "stress": "case.",
+      "speaker": "dirk",
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "driver"
+        }
+      ],
+      "shot": "queue",
+      "params": {
+        "queue": 1,
+        "south": 0
+      },
+      "beat": {
+        "name": "crawl",
+        "at": 0.0
+      }
+    },
+    {
+      "say": "Our street. Eleven side streets. Four hundred meters. Twenty minutes.",
+      "stress": "Twenty",
+      "speaker": "dirk",
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "driver"
+        }
+      ],
+      "shot": "count",
+      "params": {
+        "queue": 1,
+        "counter": 1,
+        "south": 0
+      },
+      "beat": {
+        "name": "count",
+        "at": 0.5
+      }
+    },
+    {
+      "say": "We have a WhatsApp group now. Marleen brings apéro.",
+      "speak": "We have a WhatsApp group now. Marleen brings apero.",
+      "stress": "apéro.",
+      "speaker": "dirk",
+      "cast": [
+        {
+          "id": "marleen",
+          "at": "center",
+          "face": "flat"
+        }
+      ],
+      "shot": "night",
+      "params": {
+        "night": 1,
+        "queue": 0,
+        "counter": 0,
+        "south": 0
+      },
+      "sfx": [
+        {
+          "id": "glass-clink",
+          "word": "apéro.",
+          "gain": -8
+        }
+      ]
+    },
+    {
+      "say": "Allez.",
+      "speak": "Allay.",
+      "speaker": "dirk",
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "driver"
+        }
+      ],
+      "shot": "face",
+      "pauseAfter": 0.4
+    },
+    {
+      "duration": 2.4,
+      "speaker": "dirk",
+      "cast": [
+        {
+          "id": "dirk",
+          "at": "driver"
+        }
+      ],
+      "shot": "end",
+      "beat": {
+        "name": "pigeon",
+        "at": 0.0
+      }
+    }
+  ]
+}

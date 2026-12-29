@@ -70,6 +70,9 @@ async function drawFrame(t) {
   const set = sets[l.set];
   for (const [n, s] of Object.entries(sets)) s.group.visible = n === l.set;
 
+  // the set updates first: a set may move an anchor (a car with the driver in it, ep 020)
+  set.update(t, l.params, l.beat ? { name: l.beat.name, t: t - (l.start + (l.beat.at ?? 0)) } : null);
+
   // characters
   Object.values(rigs).forEach(r => { r.root.visible = false; });
   const frame = Math.min(timings.env.length - 1, Math.max(0, Math.round(t * FPS)));
@@ -92,7 +95,6 @@ async function drawFrame(t) {
   });
   if (!speakerRig && l.cast[0]) speakerRig = rigFor(l.cast[0].id, anchorOf(l, l.cast[0], 0).stance);
 
-  set.update(t, l.params, l.beat ? { name: l.beat.name, t: t - (l.start + (l.beat.at ?? 0)) } : null);
   scene.background = set.plate ? null : new THREE.Color(set.bg);   // after update: a set may change its sky per param (street `night`)
   scene.fog = set.fog && !set.plate ? new THREE.Fog(...set.fog) : null;
   scene.updateMatrixWorld(true);
