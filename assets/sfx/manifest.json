@@ -122,6 +122,28 @@
       "horn"
     ]
   },
+  "car-horn-short": {
+    "slug": "car-horn-short",
+    "file": "assets/sfx/car-horn-short.wav",
+    "kind": "sfx",
+    "source": "openverse",
+    "openverse_id": "f5fd5e50-1054-4cfa-b932-44447b6e8804",
+    "title": "car_horn.wav",
+    "creator": "KRAFTWERK2K1",
+    "creator_url": "https://freesound.org/people/KRAFTWERK2K1",
+    "landing_url": "https://freesound.org/people/KRAFTWERK2K1/sounds/32417",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "duration": 0.92,
+    "tags": [
+      "car",
+      "carhorn",
+      "environmental-sounds-research",
+      "honk",
+      "horn"
+    ]
+  },
   "car-start": {
     "slug": "car-start",
     "file": "assets/sfx/car-start.wav",

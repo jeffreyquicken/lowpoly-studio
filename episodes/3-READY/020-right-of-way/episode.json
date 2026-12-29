@@ -68,11 +68,9 @@
           "gain": -8
         },
         {
-          "id": "car-horn",
-          "beat": 1.05,
-          "gain": -10,
-          "dur": 0.7,
-          "fadeOut": 0.2
+          "id": "car-horn-short",
+          "beat": 1.0,
+          "gain": -5
         }
       ],
       "params": {
