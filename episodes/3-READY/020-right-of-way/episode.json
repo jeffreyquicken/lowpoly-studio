@@ -4,9 +4,8 @@
   "title": "Right of way",
   "format": "9:16",
   "voice": {
-    "provider": "say",
-    "voice": "Grandpa (English (UK))",
-    "rate": 150
+    "provider": "take",
+    "take": "takes/dirk-020.mp3"
   },
   "defaults": {
     "set": "crossroads",
@@ -118,7 +117,7 @@
       },
       "beat": {
         "name": "count",
-        "at": 0.5
+        "at": 1.6
       }
     },
     {

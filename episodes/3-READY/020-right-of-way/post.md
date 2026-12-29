@@ -1,10 +1,10 @@
 # Post: 020-right-of-way
 
-**Status:** NOT ready to post: the voice is the macOS `say` stand-in (38 s; expect ~28–30 s with his take). Needs his ElevenLabs take from `elevenlabs.md` (`inbox/` → `takes/dirk-020.mp3`), then re-render, move to `3-READY/`.
+**Status:** Ready to post. Jeffrey's ElevenLabs take (`takes/dirk-020.mp3`, 62/62 words aligned), 41 s (the take itself is 37.6 s; the target was ~30–35 s). Stills checked, not watched end to end, not listened to.
 Everything is CC0 or generated: no credits required (`out/credits.txt`). No real street, brand or number plate.
 
 ## 1. Video
-`episodes/2-NO-AUDIO/020-right-of-way/out/020-right-of-way.mp4` (1080x1920). Upload this file on every platform, never a download from another app (watermarks get pushed less).
+`episodes/3-READY/020-right-of-way/out/020-right-of-way.mp4` (1080x1920, 41 s). Upload this file on every platform, never a download from another app (watermarks get pushed less).
 
 ## 2. Cover (same on all three platforms)
 `out/cover.png` is ready: the top shot of the four stopped cars with **4 cars. / Nobody goes.** as big text (it is also frame 1 of the video). Send it to your phone together with the MP4.

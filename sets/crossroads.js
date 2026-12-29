@@ -4,7 +4,7 @@
 // Params: `night` 0/1 (dark sky, lamppost on, car interiors lit), `queue` 0/1 (six cars behind Dirk's), `counter` 0/1 (on-screen counter: 11 side streets, 400 m, 20 min),
 //   `south` 0/1 (default 1; 0 hides the south car so the low shots from the south arm are not blocked by it)
 // Beats: `shoot` (the tiny car crosses from the right, Dirk's car brakes hard, ~1.5 s), `crawl` (Dirk's car and the queue creep forward in stop-and-go steps),
-//        `count` (the counter ticks up in 2 s), `pigeon` (a pigeon walks across the junction, 2.4 s)
+//        `count` (the counter rows tick up one after the other: 1.3 s, from 1.5 s, from 3.3 s), `pigeon` (a pigeon walks across the junction, 2.4 s)
 // Anchors: `driver` (Dirk behind the wheel of the north car, car at rest), `center` (Marleen in the middle of the junction, cava in hand)
 // Shots: `top` (straight down on the four cars), `drive` (from the south: Dirk's car coming at the junction), `queue` (Dirk's car + the queue behind it), `count` (as queue, higher, counter on),
 //        `night` (Marleen in the junction, four lit cars), `end` (low, the pigeon crosses)
@@ -153,12 +153,13 @@ export function build(kit) {
   const hudTex = new THREE.CanvasTexture(cv); hudTex.colorSpace = THREE.SRGBColorSpace;
   const hud = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.29), new THREE.MeshBasicMaterial({ map: hudTex, transparent: true, depthTest: false, depthWrite: false, fog: false }));
   hud.renderOrder = 10; hud.visible = false; G.add(hud);
-  const drawHud = (k) => {
+  const drawHud = (ks) => {
     cvx.clearRect(0, 0, 768, 360);
     cvx.fillStyle = 'rgba(14,16,22,0.82)'; cvx.beginPath(); cvx.roundRect(0, 0, 768, 360, 34); cvx.fill();
-    const rows = [[Math.round(11 * k), 'side streets'], [Math.round(400 * k), 'meters'], [Math.round(20 * k), 'minutes']];
+    const rows = [[Math.round(11 * ks[0]), 'side streets', ks[0]], [Math.round(400 * ks[1]), 'meters', ks[1]], [Math.round(20 * ks[2]), 'minutes', ks[2]]];
     cvx.textBaseline = 'middle';
-    rows.forEach(([n, label], r) => {
+    rows.forEach(([n, label, k], r) => {
+      if (k <= 0) return;                                                                            // a row appears when its number starts counting
       const y = 62 + r * 118;
       cvx.font = 'bold 84px "Arial Black", Arial, sans-serif'; cvx.textAlign = 'right'; cvx.fillStyle = '#ffd23c'; cvx.fillText(String(n), 250, y);
       cvx.font = 'bold 58px "Arial Black", Arial, sans-serif'; cvx.textAlign = 'left'; cvx.fillStyle = '#ffffff'; cvx.fillText(label, 280, y + 4);
@@ -167,7 +168,7 @@ export function build(kit) {
   };
 
   // ------------------------------------------------------------------ lamppost + light
-  const LP = [ROAD + 0.35, 0, ROAD + 0.35];
+  const LP = [ROAD + 0.35, 0, -(ROAD + 0.35)];
   A(cyl(0.05, 0.06, 4.4, 8), '#4a4f55', [LP[0], 2.3, LP[2]]);
   A(box(0.5, 0.06, 0.06), '#4a4f55', [LP[0] - 0.2, 4.5, LP[2]]);
   const bulb = A(new THREE.SphereGeometry(0.13, 8, 6), new THREE.MeshLambertMaterial({ color: '#ddd', emissive: '#000' }), [LP[0] - 0.42, 4.42, LP[2]]);
@@ -238,8 +239,8 @@ export function build(kit) {
         pigeon.position.y = 0.01 * Math.abs(Math.sin(bt * 11));
       }
       // counter
-      hud.visible = (params.counter ?? 0) >= 1;
-      if (hud.visible) drawHud(beat?.name === 'count' ? smooth(bt / 2.0) : (beat ? 0 : 1));
+      hud.visible = (params.counter ?? 0) >= 1 && !(beat?.name === 'count' && beat.t <= 0);
+      if (hud.visible) drawHud(beat?.name === 'count' ? [smooth(bt / 1.3), smooth((bt - 1.5) / 1.3), smooth((bt - 3.3) / 1.1)] : [1, 1, 1]);
       // heads in the waiting cars look around (at the car on their right)
       for (const c of cars.concat(queue)) c.userData.heads.forEach((hd, i) => { hd.rotation.set(0.05, -0.55 + 0.12 * Math.sin(t * 0.9 + i + c.position.x), 0); });
       // night: dark sky, lamppost, lit interiors
